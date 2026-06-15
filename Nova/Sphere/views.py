@@ -8,8 +8,9 @@ from datetime import date
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .stk_push import initiate_stk_push
+from .forms import *
+from .models import *
 from django.contrib.auth import login
-from .forms import StudentRegistrationForm
 
 
 # Core pages
@@ -29,17 +30,26 @@ def IT_support(request):
 def software(request):
     return render(request, 'Sphere/software.html')
 
-def hardware(request):
-    return render(request, 'Sphere/hardware.html')
+def ussd(request):
+    return render(request, 'Sphere/ussd.html')
 
-def networking(request):
-    return render(request, 'Sphere/network.html')
+def SMS(request):
+    return render(request, 'Sphere/sms.html')
 
-def cybersec(request):
-    return render(request, 'Sphere/cybersec.html')
+def shortcode(request):
+    return render(request, 'Sphere/shortcode.html')
 
 def cloud(request):
     return render(request, 'Sphere/cloud.html')
+
+def cctv(request):
+    return render(request, 'Sphere/cctv.html')
+
+def AI(request):
+    return render(request, 'Sphere/AI.html')
+
+def IOT(request):
+    return render(request, 'Sphere/IOT.html')
 
 def events(request):
     today = date.today()
@@ -66,7 +76,7 @@ def register_event(request, event_id):
         messages.warning(request, "You are already registered for this event.")
         return redirect("events")
 
-    
+    # Register the user, but don't count them yet (not paid)
     EventRegistration.objects.create(event=event, user=request.user)
 
     messages.success(request, f"You have successfully registered for {event.name}! Please verify your payment.")
@@ -122,7 +132,7 @@ def contact(request):
                 fail_silently=False,
             )
 
-            messages.success(request, " Your message has been sent successfully!")
+            messages.success(request, "✅ Your message has been sent successfully!")
             return redirect('contact')
     else:
         form = ContactForm()
@@ -196,7 +206,7 @@ def pay_event(request, event_id):
         if "error" in response:
             messages.error(request, "Payment initiation failed. Try again.")
         else:
-            messages.success(request, " Payment request sent. Check your phone simulator.")
+            messages.success(request, "✅ Payment request sent. Check your phone simulator.")
 
         return redirect("pay_event", event_id=event.id)
 

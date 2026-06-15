@@ -4,9 +4,9 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-insecure-24^tcd4&2d81n0&94_l)081&-(h8ick!p7o52b_u9ytt69j1dx'
-DEBUG = True 
+DEBUG = True  # Change to False in production
 
-ALLOWED_HOSTS = ['127.0.0.1', 'novasphereitsolutions.co.ke', '192.168.100.26']
+ALLOWED_HOSTS = ['127.0.0.1', 'novasphereitsolutions.co.ke']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -90,15 +90,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'brianobanda08@gmail.com'
-EMAIL_HOST_PASSWORD = 'nqkg yewg gxwq anji'
+EMAIL_HOST_USER = 'novasphereitsolutions1@gmail.com'
+EMAIL_HOST_PASSWORD = 'dlmtfhkxosokbnmu'
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-CONTACT_EMAIL = 'brianobanda08@gmail.com'
-
-# ------------------------------
-# SWAS TASKS SETTINGS
-# ------------------------------
-LOGIN_URL = '/admin/login/'
-LOGIN_REDIRECT_URL = 'task_list'
-LOGOUT_REDIRECT_URL = 'homepage'
+CONTACT_EMAIL = 'novasphereitsolutions1@gmail.com'
