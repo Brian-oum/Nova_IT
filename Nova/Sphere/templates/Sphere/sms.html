@@ -1,0 +1,307 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}NovaSphere IT Solutions | Enterprise Bulk SMS Solutions & API Gateways{% endblock %}</title>
+
+  <meta name="description" content="NovaSphere IT Solutions provides high-throughput Bulk SMS marketing, automated transactional notifications, and secure SMS API gateways across Africa.">
+  <meta name="keywords" content="Bulk SMS Kenya, SMS gateway API, transactional SMS, SMS marketing, enterprise mobile communication, digital transformation">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="NovaSphere IT Solutions">
+  <link rel="canonical" href="https://novasphereitsolutions.co.ke/">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Box Icons-->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{% static 'Sphere/css/style1.css' %}" />
+  <link rel="icon" href="{% static 'Sphere/images/logo.jpg' %}" type="image/x-icon" />
+</head>
+<body>
+
+
+  <!-- 🔹 Subheader -->
+  <div class="subheader">
+    <div class="container subheader-content">
+      <div class="left-info">
+        <span>
+          <i class='bx bx-phone'></i> 
+          <a href="tel:+254714937625">+254 714 937 625</a> |
+          <a href="tel:+254 718 040 905">+254 718 040 905</a>
+        </span>
+        <span>
+          <i class='bx bx-envelope'></i> 
+          <a href="mailto:info@novasphereitsolutions.co.ke">info@novasphereitsolutions.co.ke</a>
+        </span>
+        <span>
+          <i class='bx bx-map'></i> 
+          <a href="https://www.google.com/maps?q=Nairobi,Kenya" target="_blank">Nairobi, Kenya</a>
+        </span>
+      </div>
+      <div class="right-socials">
+        <a href="#"><i class='bx bxl-facebook'></i></a>
+        <a href="#"><i class='bx bxl-twitter'></i></a>
+        <a href="#"><i class='bx bxl-instagram'></i></a>
+        <a href="#"><i class='bx bxl-linkedin'></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔹 Main Header -->
+  <header class="main-header">
+    <div class="container header-content">
+      <div class="logo">
+        <a href="{% url 'homepage' %}">
+          <img src="{% static 'Sphere/images/logo.jpg' %}" alt="NovaSphere IT Solutions">
+          <span class="logo-text">NovaSphere</span>
+        </a>
+      </div>
+      <!-- 🔹 Mobile Hamburger Menu -->
+      <div class="menu-toggle" id="menu-toggle">
+        <i class='bx bx-menu'></i>
+      </div>
+
+      <!-- 🔹 Navigation Menu -->
+      <nav class="navbar" id="navbar">
+        <ul>
+          <li><a href="{% url 'homepage' %}">Home</a></li>
+          <li><a href="{% url 'about' %}">About Us</a></li>
+          <li class="dropdown">
+            <a href="#">Solutions<i class='bx bx-chevron-down'></i></a>
+            <div class="mega-menu">
+              <div class="mega-column">
+                <h4>Our Solutions</h4>
+                  <a href="{% url 'IT_support' %}">ICT Consultancy</a>
+                  <a href="{% url 'software' %}">Software & Systems</a>
+                  <a href="{% url 'ussd' %}">USSD Solutions</a>
+                  <a href="{% url 'SMS' %}">Bulk SMS Solutions</a>
+                  <a href="{%url 'shortcode' %}">ShortCodes</a>
+                  <a href="{% url 'AI' %}">AI & Machine Learning Development</a>
+                  <a href="{% url 'IOT' %}">IoT Integration</a>
+              </div>
+            </div>
+          </li>
+          <li><a href="{% url 'events' %}">ICT Events</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 🔹 Hero Section -->
+  <section class="hzn-info" id="hzn-intro">
+    <div class="hzn-bg-layer"></div>
+    <div class="hzn-container">
+      <div class="hzn-header" data-animate>
+        <h2 class="hzn-title"><i class='bx bx-comment-detail'></i> Bulk SMS Solutions & API Integration</h2>
+        <p class="hzn-subtitle">
+          Drive instant engagement, alerts, and automated transactional messages directly to your customers' mobile phones with high deliverability rates.
+        </p>
+        <span class="hzn-line"></span>
+      </div>
+
+      <div class="hzn-content-grid" data-animate>
+        <div class="hzn-text">
+          <p>
+            <strong>NovaSphere IT Solutions</strong> provides high-performance, robust <strong>Bulk SMS solutions</strong> tailored to match the scale of growing enterprises, schools, financial institutions, and retail brands.
+          </p>
+          <p>
+            Whether you need to launch targeted promotional text campaigns, issue critical verification OTPs, or sync automated system alerts, our developer-friendly APIs and user-friendly web dashboard keep your customer communications flowing seamlessly.
+          </p>
+        </div>
+
+        <div class="hzn-image">
+          <img src="{% static 'Sphere/images/bulk1.webp' %}"  alt="Bulk SMS Solutions" style="height: 450px;">
+        </div>
+      </div>
+
+      <div class="hzn-divider" data-animate>
+        <i class='bx bx-dots-horizontal-rounded'></i>
+      </div>
+
+      <div class="hzn-choose" id="hzn-why" data-animate>
+        <h3><i class='bx bx-message-square-dots'></i> Why Choose Our Bulk SMS Services</h3>
+        <p class="hzn-lead">
+          Reliable messaging channels, direct carrier partnerships, and smart routing algorithms designed to maximize delivery speed.
+        </p>
+
+        <div class="hzn-features">
+          <div class="hzn-feature-box" data-animate>
+            <i class='bx bx-purchase-tag-alt'></i>
+            <h4>Branded Sender IDs</h4>
+            <p>Build instant brand authority by sending text messages customized with your business or organization name.</p>
+          </div>
+
+          <div class="hzn-feature-box" data-animate>
+            <i class='bx bx-code-alt'></i>
+            <h4>Developer-Friendly APIs</h4>
+            <p>Integrate our fast, secure HTTP/REST APIs directly into your custom apps, websites, CRMs, or core systems in minutes.</p>
+          </div>
+
+          <div class="hzn-feature-box" data-animate>
+            <i class='bx bx-time-five'></i>
+            <h4>Scheduled & Automated Campaigns</h4>
+            <p>Queue up broadcast marketing notifications or run real-time milestone messaging to perfectly match target timelines.</p>
+          </div>
+
+          <div class="hzn-feature-box" data-animate>
+            <i class='bx bx-bar-chart-square'></i>
+            <h4>Live Delivery Reports</h4>
+            <p>Track delivery status ratios, click rates, and timestamp logs instantly with comprehensive analytical tools.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Added CTA Section -->
+<section class="hzn-cta-section" data-animate>
+  <div class="container hzn-cta-container">
+    <h3 style="color: #ffffff; font-size: 2.2rem; font-weight: 700; margin-bottom: 15px; letter-spacing: -0.5px;">
+      Ready to Reach Thousands of Customers Instantly?
+    </h3>
+    <p style="color: #94a3b8; font-size: 1.15rem; max-width: 650px; margin: 0 auto 35px auto; line-height: 1.6;">
+      Whether you need to send urgent system alerts, verification OTPs, or localized marketing broadcasts, our high-throughput gateways are built to deliver. Let's configure your custom portal.
+    </p>
+    <a href="{% url 'contact' %}" class="hzn-cta-btn">
+      <i class='bx bx-rocket'></i> Start Messaging Today
+    </a>
+  </div>
+</section>
+  <!-- 🔹 Bulk SMS Framework -->
+  <section class="hzn-telematics" id="hzn-telematics">
+    <div class="telematics-bg"></div>
+
+    <div class="container" data-animate>
+      <h2 class="telematics-title">
+        <i class='bx bx-paper-plane'></i> Our Messaging Framework <i class='bx bx-slider-alt'></i>
+      </h2>
+
+      <div class="telematics-grid">
+        <div class="telematics-card" data-animate>
+          <div class="card-icon"><i class='bx bx-user-plus'></i></div>
+          <h3>Setup & Customization</h3>
+          <ul>
+            <li><strong>Sender ID Registration:</strong> Whitelist custom brand names across regional mobile network operators.</li>
+            <li><strong>Portal Configurations:</strong> Creating administrative accounts and defining API secure token keys.</li>
+          </ul>
+        </div>
+
+        <div class="telematics-card" data-animate>
+          <div class="card-icon"><i class='bx bx-data'></i></div>
+          <h3>List Management</h3>
+          <ul>
+            <li><strong>Contact Segments:</strong> Effortlessly import Excel/CSV files, manage opt-outs, and build clean user groups.</li>
+            <li><strong>Personalized Parameters:</strong> Use dynamic placeholders to embed unique names, balances, or codes automatically.</li>
+          </ul>
+        </div>
+
+        <div class="telematics-card" data-animate>
+          <div class="card-icon"><i class='bx bx-shield-alt-2'></i></div>
+          <h3>Delivery Optimization</h3>
+          <ul>
+            <li><strong>Smart Routing:</strong> Redundant carrier gateways route traffic around network dropouts dynamically.</li>
+            <li><strong>High Concurrency:</strong> Robust infrastructure capable of scaling to process thousands of texts per second.</li>
+          </ul>
+        </div>
+
+        <div class="telematics-card" data-animate>
+          <div class="card-icon"><i class='bx bx-support'></i></div>
+          <h3>Support & Auditing</h3>
+          <ul>
+            <li><strong>Message Logs:</strong> Auditing tools ensure tracking for all dispatched transactional histories.</li>
+            <li><strong>Technical Operations:</strong> 24/7 proactive monitoring keeps vital platform gateways functional and responsive.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <footer id="footer" class="footer-section">
+    <div class="footer-overlay"></div>
+    <div class="footer-glow"></div>
+
+    <div class="container footer-container">
+      <div class="footer-grid">
+        
+        <!-- Column 1: Logo & About -->
+        <div class="footer-about" data-animate="fade-up">
+          <h2 class="footer-logo">
+            <span class="highlight">NovaSphere</span> IT Solutions
+          </h2>
+          <p class="footer-desc">
+            Your trusted partner for comprehensive enterprise IT services, digital transformation, 
+            and technology innovation. We deliver solutions that drive business growth and operational excellence.
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-link"><i class="bx bxl-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="bx bxl-twitter"></i></a>
+            <a href="#" class="social-link"><i class="bx bxl-facebook"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-links" data-animate="fade-up" data-delay="200">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="{% url 'homepage' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="#how-we-do-it">Our Methodology</a></li>
+            <li><a href="#why-novasphere">Why Choose Us</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Services -->
+        <div class="footer-links" data-animate="fade-up" data-delay="400">
+          <h3>Our Services</h3>
+          <ul>
+            <li><a href="{% url 'IT_support' %}">ICT Consultancy</a></li>
+            <li><a href="{% url 'software' %}">Software & Systems</a></li>
+            <li><a href="{% url 'ussd' %}">USSD Solutions</a></li>
+            <li><a href="{% url 'SMS' %}">Bulk SMS Solutions</a></li>
+            <li><a href="{%url 'shortcode' %}">ShortCodes</a></li>
+            <li><a href="{% url 'IOT' %}">IoT Integration</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div class="footer-contact" data-animate="fade-up" data-delay="600">
+          <h3>Contact Info</h3>
+          <p><i class="bx bx-map"></i> Mpaka Plaza, Mpaka Road, Nairobi, Kenya</p>
+          <p><i class="bx bx-phone"></i> +254 714 937 625</p>
+          <p><i class="bx bx-phone"></i> +254 718 040 905</p>
+          <p><i class="bx bx-envelope"></i> info@novasphereitsolutions.co.ke</p>
+          <p><i class="bx bx-time-five"></i> Mon - Fri: 8:00am – 6:00pm</p>
+          <p><i class="bx bx-time-five"></i> Sat: 9:00am – 1:00pm</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {% now "Y" %} NovaSphere IT Solutions. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Icon (Bottom Left) -->
+  <a href="https://wa.me/254714937625" target="_blank" 
+     id="whatsapp-float" 
+     class="floating-icon whatsapp">
+    <i class='bx bxl-whatsapp'></i>
+  </a>
+
+
+
+  <!-- JavaScript -->
+  <script src="{% static 'Sphere/js/main1.js' %}"></script>
+</body>
+</html>

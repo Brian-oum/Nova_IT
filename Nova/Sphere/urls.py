@@ -20,13 +20,13 @@ urlpatterns = [
     # Solution pages
     path('solutions/it-support/', views.IT_support, name='IT_support'),
     path('solutions/software-systems/', views.software, name='software'),
-    path('solutions/hardware/', views.hardware, name='hardware'),
-    path('solutions/networking/', views.networking, name='networking'),
-    path('solutions/cybersec/', views.cybersec, name='cybersec'),
-    path('solutions/cloud/', views.cloud, name='cloud'),
+    path('solutions/ussd/', views.ussd, name='ussd'),
+    path('solutions/SMS/', views.SMS, name='SMS'),
+    path('solutions/shortcode/', views.shortcode, name='shortcode'),
+    path('solutions/AI/', views.AI, name='AI'),
+    path('solutions/IOT/', views.IOT, name='IOT'),
 
-
-    #SWAS Tasks paths
+     #SWAS Tasks paths
     path('tasks/', views.task_list, name='task_list'),
     path('tasks/post/', views.post_task, name='post_task'),
     path('tasks/<int:task_id>/', views.task_detail, name='task_detail'),
