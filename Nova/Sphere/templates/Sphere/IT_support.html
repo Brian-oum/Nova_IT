@@ -1,293 +1,296 @@
+{% extends "Sphere/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}NovaSphere IT Solutions | Enterprise IT Services & Digital Transformation{% endblock %}</title>
 
-  <meta name="description" content="NovaSphere IT Solutions provides comprehensive enterprise IT services, cybersecurity, cloud solutions, and digital transformation across Africa.">
-  <meta name="keywords" content="IT services, cybersecurity, cloud computing, enterprise software, networking, digital transformation">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="NovaSphere IT Solutions">
-  <link rel="canonical" href="https://novasphereitsolutions.co.ke/">
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+{% block title %}ICT Consultancy Services Kenya | Enterprise IT Strategy & Support | NovaSphere{% endblock %}
+{% block meta_description %}NovaSphere IT Solutions delivers expert ICT consultancy in Nairobi — IT strategy, network design, cloud deployment, cybersecurity and managed support tailored to Kenyan businesses. Get a free consultation.{% endblock %}
+{% block meta_keywords %}ICT consultancy Kenya, IT support Nairobi, enterprise IT consultancy, IT strategy Kenya, managed IT services Nairobi{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/ict-consultancy/{% endblock %}
 
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+{% block og_title %}ICT Consultancy Services Kenya | Enterprise IT Strategy & Support | NovaSphere{% endblock %}
+{% block og_description %}Align technology with business goals. NovaSphere IT Solutions provides ICT consultancy, network design, cloud deployment and cybersecurity for Kenyan enterprises.{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke/ict-consultancy/{% endblock %}
+{% block og_image %}https://novasphereitsolutions.co.ke/static/images/og-it-support.jpg{% endblock %}
 
-  <!-- Box Icons-->
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+{% block twitter_title %}ICT Consultancy Services Kenya | Enterprise IT Strategy & Support | NovaSphere{% endblock %}
+{% block twitter_description %}Align technology with business goals. NovaSphere IT Solutions provides ICT consultancy, network design, cloud deployment and cybersecurity for Kenyan enterprises.{% endblock %}
+{% block twitter_image %}https://novasphereitsolutions.co.ke/static/images/og-it-support.jpg{% endblock %}
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="{% static 'Sphere/css/style1.css' %}" />
-  <link rel="icon" href="{% static 'Sphere/images/logo.jpg' %}" type="image/x-icon" />
-</head>
-<body>
+{% block schema %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "ICT Consultancy",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "NovaSphere IT Solutions",
+    "url": "https://novasphereitsolutions.co.ke/"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Kenya"
+  },
+  "name": "ICT Consultancy & Enterprise IT Strategy",
+  "description": "ICT consultancy covering IT strategy, network design, cloud deployment and cybersecurity for Kenyan enterprises.",
+  "url": "https://novasphereitsolutions.co.ke/ict-consultancy/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://novasphereitsolutions.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Solutions",
+      "item": "https://novasphereitsolutions.co.ke/solutions/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ICT Consultancy",
+      "item": "https://novasphereitsolutions.co.ke/ict-consultancy/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does an ICT consultancy engagement with NovaSphere actually include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Engagements typically start with an IT audit of your current infrastructure, security posture and workflows, followed by a strategy roadmap covering network design, cloud adoption, cybersecurity and staff training \u2014 sequenced around your budget and business priorities rather than a generic checklist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you only do one-off consulting, or ongoing managed support too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. We support standalone strategy and implementation projects, as well as ongoing managed IT support with proactive monitoring, scheduled maintenance and a dedicated support line \u2014 so issues get caught and resolved before they interrupt your operations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you help us stay compliant with Kenya's Data Protection Act?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kenya's Data Protection Act (2019) requires most data controllers and processors to register with the Office of the Data Protection Commissioner (ODPC), process personal data on a lawful basis, and carry out impact assessments for higher-risk processing \u2014 with penalties that can reach KES 5 million or 1% of annual turnover for non-compliance. We build these obligations into your IT strategy and internal processes from the outset rather than treating them as a separate legal exercise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is cybersecurity a separate service, or part of every consultancy engagement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cybersecurity is built into every engagement by default \u2014 including risk assessments, multi-layered technical defenses, real-time monitoring and an incident response plan \u2014 rather than sold as an optional add-on after the fact, because a strategy that ignores security isn't a complete strategy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work with small businesses, or only larger enterprises?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. Our consultancy approach scales from a single-office SME running on a handful of laptops to a multi-branch enterprise with distributed teams \u2014 the audit and roadmap process is the same, just scoped differently to match your size and risk profile."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
 
+{% block content %}
+<!-- 🔹 Hero Section -->
+<section class="about-hero" id="solution-hero">
+    <img src="{% static 'images/optimized/digital-tablet-stylus-pen-laptop-desktop-close-up.webp' %}" loading="lazy" alt="ICT Consultancy Meeting" class="about-hero-bg">
+    <div class="about-hero-overlay"></div>
 
-  <!-- 🔹 Subheader -->
-  <div class="subheader">
-    <div class="container subheader-content">
-      <div class="left-info">
-        <span>
-          <i class='bx bx-phone'></i> 
-          <a href="tel:+254714937625">+254 714 937 625</a> |
-          <a href="tel:+254722339434">+254 722 339 434</a>
-        </span>
-        <span>
-          <i class='bx bx-envelope'></i> 
-          <a href="mailto:info@novasphereitsolutions.co.ke">info@novasphereitsolutions.co.ke</a>
-        </span>
-        <span>
-          <i class='bx bx-map'></i> 
-          <a href="https://www.google.com/maps?q=Nairobi,Kenya" target="_blank">Nairobi, Kenya</a>
-        </span>
+    <div class="container about-hero-top" data-animate>
+      <span class="about-hero-eyebrow">/ ICT Consultancy /</span>
+    </div>
+
+    <div class="container about-hero-bottom" data-animate>
+      <div class="about-hero-left">
+        <div class="about-hero-mv">
+          <h1 class="about-hero-title">ICT Consultancy</h1>
+          <p class="about-hero-desc">
+            NovaSphere IT Solutions provides comprehensive ICT consultancy tailored to help organizations align technology investments with business goals. We analyze, design, and implement ICT strategies that enhance efficiency, security, and scalability across every department.
+          </p>
+        </div>
+
+        <div class="about-hero-mv">
+          <h2 class="about-hero-subtitle">How We Deliver It</h2>
+          <p class="about-hero-desc">
+            Our consultants offer both technical and strategic insight — from infrastructure assessments and digital transformation planning to cloud adoption, cybersecurity, and network optimization — so every technology decision contributes directly to your business growth.
+          </p>
+        </div>
       </div>
-      <div class="right-socials">
-        <a href="#"><i class='bx bxl-facebook'></i></a>
-        <a href="#"><i class='bx bxl-twitter'></i></a>
-        <a href="#"><i class='bx bxl-instagram'></i></a>
-        <a href="#"><i class='bx bxl-linkedin'></i></a>
+
+      <div class="about-hero-right">
+        <div class="about-hero-item">Aligns technology spend with actual business priorities</div>
+        <div class="about-hero-item">Reduces risk with security built into every recommendation</div>
+        <div class="about-hero-item">Gives you a clear, sequenced roadmap instead of guesswork</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 🔹 Main Header -->
-  <header class="main-header">
-    <div class="container header-content">
-      <div class="logo">
-        <a href="{% url 'homepage' %}">
-          <img src="{% static 'Sphere/images/logo.jpg' %}" alt="NovaSphere IT Solutions">
-          <span class="logo-text">NovaSphere</span>
+  <!-- 🔹 What This Solution Covers -->
+  <section class="values-section" id="solution-coverage">
+    <div class="container">
+      <div class="values-header" data-animate>
+        <span class="values-overline">/ What We Cover /</span>
+        <h2 class="values-title">Where our ICT consultancy expertise applies.</h2>
+      </div>
+
+      <div class="values-grid" data-animate>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-network-chart'></i></div>
+          <h3>Strategic IT Planning</h3>
+          <p>Develop technology roadmaps that align with your long-term business objectives and market positioning.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-line-chart'></i></div>
+          <h3>System Assessment & Optimization</h3>
+          <p>Evaluate existing infrastructure, identify inefficiencies, and recommend targeted improvements for better performance.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-lock'></i></div>
+          <h3>Risk Management & Cyber Readiness</h3>
+          <p>Implement strategies to strengthen digital resilience and safeguard your ICT environment from evolving threats.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-cloud-upload'></i></div>
+          <h3>Digital Transformation</h3>
+          <p>Modernize operations through cloud integration, automation, and smart technology adoption for competitive advantage.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-headphone'></i></div>
+          <h3>Managed IT Support</h3>
+          <p>Proactive monitoring, scheduled maintenance, and a dedicated support line that resolves issues before they interrupt operations.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-shield-alt-2'></i></div>
+          <h3>Compliance & Data Protection Advisory</h3>
+          <p>Align your data handling and internal processes with Kenya's Data Protection Act from the outset.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Call To Action -->
+  <section id="cta-section" class="cta-section">
+    <div class="cta-banner">
+      <img src="{% static 'images/optimized/digital-tablet-stylus-pen-laptop-desktop-close-up.webp' %}"
+           loading="lazy" alt="ICT Consultancy" class="cta-bg">
+      <div class="cta-overlay"></div>
+
+      <div class="container cta-top" data-animate="fade-up">
+        <span class="cta-overline">/ Get In Touch /</span>
+        <h2 class="cta-title">Let's build your digital future.</h2>
+        <a href="{% url 'contact' %}" class="cta-btn">
+          Get In Touch <i class='bx bx-right-arrow-alt'></i>
         </a>
       </div>
-      <!-- 🔹 Mobile Hamburger Menu -->
-      <div class="menu-toggle" id="menu-toggle">
-        <i class='bx bx-menu'></i>
-      </div>
 
-      <!-- 🔹 Navigation Menu -->
-      <nav class="navbar" id="navbar">
-        <ul>
-          <li><a href="{% url 'homepage' %}">Home</a></li>
-          <li><a href="{% url 'about' %}">About Us</a></li>
-          <li class="dropdown">
-            <a href="#">Solutions<i class='bx bx-chevron-down'></i></a>
-            <div class="mega-menu">
-              <div class="mega-column">
-                <h4>Our Solutions</h4>
-                  <a href="{% url 'IT_support' %}">ICT Consultancy</a>
-                  <a href="{% url 'software' %}">Software & Systems</a>
-                  <a href="{% url 'ussd' %}">USSD Solutions</a>
-                  <a href="{% url 'SMS' %}">Bulk SMS Solutions</a>
-                  <a href="{%url 'shortcode' %}">ShortCodes</a>
-                  <a href="{% url 'AI' %}">AI & Machine Learning Development</a>
-                  <a href="{% url 'IOT' %}">IoT Integration</a>
-              </div>
-            </div>
-          </li>
-          <li><a href="{% url 'events' %}">ICT Events</a></li>
-          <li><a href="{% url 'contact' %}">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- 🔹 Hero Section -->
-  <section class="hzn-info" id="hzn-intro">
-    <div class="hzn-bg-layer"></div>
-    <div class="hzn-container">
-      <div class="hzn-header" data-animate>
-        <h2 class="hzn-title"><i class='bx bx-briefcase'></i> ICT Consultancy</h2>
-        <p class="hzn-subtitle">
-          Empower your organization with strategic technology guidance and end-to-end ICT solutions that drive innovation, scalability, and operational excellence.
+      <div class="container cta-bottom" data-animate="fade-up" data-delay="200">
+        <p class="cta-subtitle">
+          Stop letting outdated technology and inefficient processes hold your business back. Speak to our expert consultants and start your digital transformation journey.
         </p>
-        <span class="hzn-line"></span>
-      </div>
-
-      <div class="hzn-content-grid" data-animate>
-        <div class="hzn-text">
-          <p>
-            <strong>NovaSphere IT Solutions</strong> provides comprehensive <strong>ICT Consultancy Services</strong> tailored to help organizations align technology investments with business goals. We analyze, design, and implement ICT strategies that enhance efficiency, security, and scalability across all departments.
-          </p>
-          <p>
-            Our consultants offer both technical and strategic insights — from infrastructure assessments and digital transformation planning to cloud adoption, cybersecurity, and network optimization. We ensure that every technology decision contributes directly to your business growth.
-          </p>
-        </div>
-
-        <div class="hzn-image">
-          <img src="{% static 'Sphere/images/digital-tablet-stylus-pen-laptop-desktop-close-up.webp' %}" alt="ICT Consultancy Meeting">
-        </div>
-      </div>
-
-      <div class="hzn-divider" data-animate>
-        <i class='bx bx-dots-horizontal-rounded'></i>
-      </div>
-
-      <div class="hzn-choose" id="hzn-why" data-animate>
-        <h3><i class='bx bx-trophy'></i> Why Choose Our ICT Consultancy Service</h3>
-        <p class="hzn-lead">
-          We bridge the gap between business goals and technology solutions through innovation, expertise, and best practices.
-        </p>
-
-        <div class="hzn-features">
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-network-chart'></i>
-            <h4>Strategic IT Planning</h4>
-            <p>Develop technology roadmaps that align with your long-term business objectives and market positioning.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-line-chart'></i>
-            <h4>System Assessment & Optimization</h4>
-            <p>Evaluate existing infrastructure, identify inefficiencies, and recommend targeted improvements for better performance.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-lock'></i>
-            <h4>Risk Management & Cyber Readiness</h4>
-            <p>Implement strategies to strengthen digital resilience and safeguard your ICT environment from evolving threats.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-cloud-upload'></i>
-            <h4>Digital Transformation</h4>
-            <p>Modernize operations through cloud integration, automation, and smart technology adoption for competitive advantage.</p>
-          </div>
+        <div class="cta-socials">
+          <a href="https://www.facebook.com/share/183QdjAYZs/" target="_blank" class="cta-social-btn">Facebook</a>
+          <a href="https://x.com/Novasphereit1" target="_blank" class="cta-social-btn">X (Twitter)</a>
+          <a href="https://www.linkedin.com/company/novasphere-it-solutions-ltd/" target="_blank" class="cta-social-btn">LinkedIn</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 🔹 Consultancy Workflow -->
-  <section class="hzn-telematics" id="hzn-telematics">
-    <div class="telematics-bg"></div>
-
-    <div class="container" data-animate>
-      <h2 class="telematics-title">
-        <i class='bx bx-cog'></i> Our ICT Consultancy Approach <i class='bx bx-brain'></i>
-      </h2>
-
-      <div class="telematics-grid">
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-analyse'></i></div>
-          <h3>Needs Assessment</h3>
-          <ul>
-            <li><strong>Business Analysis:</strong> Understand current systems, workflows, and digital challenges.</li>
-            <li><strong>Technology Gap Review:</strong> Identify key areas requiring improvement or automation.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-brain'></i></div>
-          <h3>Solution Design</h3>
-          <ul>
-            <li><strong>Strategic Blueprint:</strong> Create customized ICT plans that fit organizational objectives.</li>
-            <li><strong>Integration Strategy:</strong> Ensure compatibility across infrastructure and digital systems.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-laptop'></i></div>
-          <h3>Implementation & Support</h3>
-          <ul>
-            <li><strong>Hands-on Deployment:</strong> Configure and deploy IT systems with minimal disruption.</li>
-            <li><strong>Ongoing Support:</strong> Provide technical assistance, training, and performance monitoring.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-pie-chart-alt'></i></div>
-          <h3>Performance Evaluation</h3>
-          <ul>
-            <li><strong>Continuous Review:</strong> Assess the ROI and performance of implemented solutions.</li>
-            <li><strong>Optimization Reports:</strong> Recommend enhancements for future ICT development.</li>
-          </ul>
-        </div>
+  <!-- 🔹 FAQs -->
+  <section id="faqs" class="faq-section">
+    <div class="container faq-container">
+      <div class="faq-header" data-animate="fade-up">
+        <span class="faq-overline">/ FAQs /</span>
+        <h2 class="faq-title">ICT Consultancy questions, answered.</h2>
       </div>
-    </div>
-  </section>
 
- <footer id="footer" class="footer-section">
-    <div class="footer-overlay"></div>
-    <div class="footer-glow"></div>
+      <div class="faq-list" data-animate="fade-up" data-delay="200">
 
-    <div class="container footer-container">
-      <div class="footer-grid">
-        
-        <!-- Column 1: Logo & About -->
-        <div class="footer-about" data-animate="fade-up">
-          <h2 class="footer-logo">
-            <span class="highlight">NovaSphere</span> IT Solutions
-          </h2>
-          <p class="footer-desc">
-            Your trusted partner for comprehensive enterprise IT services, digital transformation, 
-            and technology innovation. We deliver solutions that drive business growth and operational excellence.
-          </p>
-          <div class="footer-social">
-            <a href="#" class="social-link"><i class="bx bxl-linkedin"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-twitter"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-facebook"></i></a>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">01.</span>
+            <span class="faq-question-text">What does an ICT consultancy engagement with NovaSphere actually include?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Engagements typically start with an IT audit of your current infrastructure, security posture and workflows, followed by a strategy roadmap covering network design, cloud adoption, cybersecurity and staff training — sequenced around your budget and business priorities rather than a generic checklist.</p>
           </div>
         </div>
 
-        <!-- Column 2: Quick Links -->
-        <div class="footer-links" data-animate="fade-up" data-delay="200">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="{% url 'homepage' %}">Home</a></li>
-            <li><a href="{% url 'about' %}">About Us</a></li>
-            <li><a href="#how-we-do-it">Our Methodology</a></li>
-            <li><a href="#why-novasphere">Why Choose Us</a></li>
-            <li><a href="{% url 'contact' %}">Contact</a></li>
-          </ul>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">02.</span>
+            <span class="faq-question-text">Do you only do one-off consulting, or ongoing managed support too?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Both. We support standalone strategy and implementation projects, as well as ongoing managed IT support with proactive monitoring, scheduled maintenance and a dedicated support line — so issues get caught and resolved before they interrupt your operations.</p>
+          </div>
         </div>
 
-        <!-- Column 3: Services -->
-        <div class="footer-links" data-animate="fade-up" data-delay="400">
-          <h3>Our Services</h3>
-          <ul>
-            <li><a href="{% url 'IT_support' %}">ICT Consultancy</a></li>
-            <li><a href="{% url 'software' %}">Software & Systems</a></li>
-            <li><a href="{% url 'ussd' %}">USSD Solutions</a></li>
-            <li><a href="{% url 'SMS' %}">Bulk SMS Solutions</a></li>
-            <li><a href="{%url 'shortcode' %}">ShortCodes</a></li>
-            <li><a href="{% url 'IOT' %}">IoT Integration</a></li>
-          </ul>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">03.</span>
+            <span class="faq-question-text">How do you help us stay compliant with Kenya's Data Protection Act?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Kenya's Data Protection Act (2019) requires most data controllers and processors to register with the Office of the Data Protection Commissioner (ODPC), process personal data on a lawful basis, and carry out impact assessments for higher-risk processing — with penalties that can reach KES 5 million or 1% of annual turnover for non-compliance. We build these obligations into your IT strategy and internal processes from the outset rather than treating them as a separate legal exercise.</p>
+          </div>
         </div>
 
-        <!-- Column 4: Contact -->
-        <div class="footer-contact" data-animate="fade-up" data-delay="600">
-          <h3>Contact Info</h3>
-          <p><i class="bx bx-map"></i> Mpaka Plaza, Mpaka Road, Nairobi, Kenya</p>
-          <p><i class="bx bx-phone"></i> +254 714 937 625</p>
-          <p><i class="bx bx-phone"></i> +254 718 040 905</p>
-          <p><i class="bx bx-envelope"></i> info@novasphereitsolutions.co.ke</p>
-          <p><i class="bx bx-time-five"></i> Mon - Fri: 8:00am – 6:00pm</p>
-          <p><i class="bx bx-time-five"></i> Sat: 9:00am – 1:00pm</p>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">04.</span>
+            <span class="faq-question-text">Is cybersecurity a separate service, or part of every consultancy engagement?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Cybersecurity is built into every engagement by default — including risk assessments, multi-layered technical defenses, real-time monitoring and an incident response plan — rather than sold as an optional add-on after the fact, because a strategy that ignores security isn't a complete strategy.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">05.</span>
+            <span class="faq-question-text">Do you work with small businesses, or only larger enterprises?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Both. Our consultancy approach scales from a single-office SME running on a handful of laptops to a multi-branch enterprise with distributed teams — the audit and roadmap process is the same, just scoped differently to match your size and risk profile.</p>
+          </div>
         </div>
 
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <p>© {% now "Y" %} NovaSphere IT Solutions. All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Icon (Bottom Left) -->
-  <a href="https://wa.me/254714937625" target="_blank" 
-     id="whatsapp-float" 
-     class="floating-icon whatsapp">
-    <i class='bx bxl-whatsapp'></i>
-  </a>
-
-
-
-  <!-- JavaScript -->
-  <script src="{% static 'Sphere/js/main1.js' %}"></script>
-</body>
-</html>
+  </section>
+{% endblock %}

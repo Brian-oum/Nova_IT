@@ -1,0 +1,66 @@
+{% extends "Sphere/base.html" %}
+{% load static %}
+
+{% block title %}Blog | Insights on IT, Cybersecurity & Digital Transformation | NovaSphere{% endblock %}
+{% block meta_description %}Read the latest articles from NovaSphere IT Solutions on IT support, cybersecurity, cloud, AI, and digital transformation for African enterprises.{% endblock %}
+{% block meta_keywords %}NovaSphere blog, IT insights Kenya, cybersecurity articles, cloud computing Africa, tech news Nairobi{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/blog/{% endblock %}
+
+{% block og_title %}Blog | NovaSphere IT Solutions{% endblock %}
+{% block og_description %}Insights on IT support, cybersecurity, cloud, AI, and digital transformation from NovaSphere IT Solutions.{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke/blog/{% endblock %}
+{% block og_image %}https://novasphereitsolutions.co.ke/static/images/og-about.jpg{% endblock %}
+
+{% block content %}
+  <!-- 🔹 Blog Listing -->
+  <section class="blog-section" id="blog">
+    <div class="container" data-animate>
+
+      <div class="blog-page-header">
+        <span class="blog-eyebrow">/ Our Blog /</span>
+        <h1 class="blog-title">Insights &amp; news from NovaSphere.</h1>
+        <p class="blog-page-desc">
+          Practical guidance and updates on IT support, cybersecurity, cloud, AI, and the technologies
+          shaping business across Africa.
+        </p>
+      </div>
+
+      {% if featured_post %}
+      <a href="{% url 'blog_detail' featured_post.slug %}" class="blog-featured">
+        <div class="blog-featured-image">
+          <img src="{{ featured_post.image.url }}" alt="{{ featured_post.title }}" loading="lazy">
+        </div>
+        <div class="blog-featured-content">
+          <h3>{{ featured_post.title }}</h3>
+          <p>{{ featured_post.excerpt }}</p>
+          <div class="blog-meta">
+            <span class="blog-badge">{{ featured_post.get_category_display }}</span>
+            <span class="blog-date">{{ featured_post.published_date|date:"F j, Y"|upper }}</span>
+          </div>
+        </div>
+      </a>
+      <div class="blog-divider"></div>
+      {% endif %}
+
+      {% if posts %}
+      <div class="blog-grid">
+        {% for post in posts %}
+        <a href="{% url 'blog_detail' post.slug %}" class="blog-card">
+          <div class="blog-card-image">
+            <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
+          </div>
+          <h4>{{ post.title }}</h4>
+          <div class="blog-meta">
+            <span class="blog-badge">{{ post.get_category_display }}</span>
+            <span class="blog-date">{{ post.published_date|date:"F j, Y"|upper }}</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% elif not featured_post %}
+      <p class="admin-hint">No blog posts yet. Add one in the Django admin to see it here.</p>
+      {% endif %}
+
+    </div>
+  </section>
+{% endblock %}

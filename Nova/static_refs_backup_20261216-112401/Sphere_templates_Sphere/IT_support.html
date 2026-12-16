@@ -1,0 +1,296 @@
+{% extends "Sphere/base.html" %}
+{% load static %}
+
+{% block title %}ICT Consultancy Services Kenya | Enterprise IT Strategy & Support | NovaSphere{% endblock %}
+{% block meta_description %}NovaSphere IT Solutions delivers expert ICT consultancy in Nairobi — IT strategy, network design, cloud deployment, cybersecurity and managed support tailored to Kenyan businesses. Get a free consultation.{% endblock %}
+{% block meta_keywords %}ICT consultancy Kenya, IT support Nairobi, enterprise IT consultancy, IT strategy Kenya, managed IT services Nairobi{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/ict-consultancy/{% endblock %}
+
+{% block og_title %}ICT Consultancy Services Kenya | Enterprise IT Strategy & Support | NovaSphere{% endblock %}
+{% block og_description %}Align technology with business goals. NovaSphere IT Solutions provides ICT consultancy, network design, cloud deployment and cybersecurity for Kenyan enterprises.{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke/ict-consultancy/{% endblock %}
+{% block og_image %}https://novasphereitsolutions.co.ke/static/images/og-it-support.jpg{% endblock %}
+
+{% block twitter_title %}ICT Consultancy Services Kenya | Enterprise IT Strategy & Support | NovaSphere{% endblock %}
+{% block twitter_description %}Align technology with business goals. NovaSphere IT Solutions provides ICT consultancy, network design, cloud deployment and cybersecurity for Kenyan enterprises.{% endblock %}
+{% block twitter_image %}https://novasphereitsolutions.co.ke/static/images/og-it-support.jpg{% endblock %}
+
+{% block schema %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "ICT Consultancy",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "NovaSphere IT Solutions",
+    "url": "https://novasphereitsolutions.co.ke/"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Kenya"
+  },
+  "name": "ICT Consultancy & Enterprise IT Strategy",
+  "description": "ICT consultancy covering IT strategy, network design, cloud deployment and cybersecurity for Kenyan enterprises.",
+  "url": "https://novasphereitsolutions.co.ke/ict-consultancy/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://novasphereitsolutions.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Solutions",
+      "item": "https://novasphereitsolutions.co.ke/solutions/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ICT Consultancy",
+      "item": "https://novasphereitsolutions.co.ke/ict-consultancy/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does an ICT consultancy engagement with NovaSphere actually include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Engagements typically start with an IT audit of your current infrastructure, security posture and workflows, followed by a strategy roadmap covering network design, cloud adoption, cybersecurity and staff training \u2014 sequenced around your budget and business priorities rather than a generic checklist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you only do one-off consulting, or ongoing managed support too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. We support standalone strategy and implementation projects, as well as ongoing managed IT support with proactive monitoring, scheduled maintenance and a dedicated support line \u2014 so issues get caught and resolved before they interrupt your operations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you help us stay compliant with Kenya's Data Protection Act?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kenya's Data Protection Act (2019) requires most data controllers and processors to register with the Office of the Data Protection Commissioner (ODPC), process personal data on a lawful basis, and carry out impact assessments for higher-risk processing \u2014 with penalties that can reach KES 5 million or 1% of annual turnover for non-compliance. We build these obligations into your IT strategy and internal processes from the outset rather than treating them as a separate legal exercise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is cybersecurity a separate service, or part of every consultancy engagement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cybersecurity is built into every engagement by default \u2014 including risk assessments, multi-layered technical defenses, real-time monitoring and an incident response plan \u2014 rather than sold as an optional add-on after the fact, because a strategy that ignores security isn't a complete strategy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work with small businesses, or only larger enterprises?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. Our consultancy approach scales from a single-office SME running on a handful of laptops to a multi-branch enterprise with distributed teams \u2014 the audit and roadmap process is the same, just scoped differently to match your size and risk profile."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- 🔹 Hero Section -->
+<section class="about-hero" id="solution-hero">
+    <img src="{% static 'images/digital-tablet-stylus-pen-laptop-desktop-close-up.webp' %}" loading="lazy" alt="ICT Consultancy Meeting" class="about-hero-bg">
+    <div class="about-hero-overlay"></div>
+
+    <div class="container about-hero-top" data-animate>
+      <span class="about-hero-eyebrow">/ ICT Consultancy /</span>
+    </div>
+
+    <div class="container about-hero-bottom" data-animate>
+      <div class="about-hero-left">
+        <div class="about-hero-mv">
+          <h1 class="about-hero-title">ICT Consultancy</h1>
+          <p class="about-hero-desc">
+            NovaSphere IT Solutions provides comprehensive ICT consultancy tailored to help organizations align technology investments with business goals. We analyze, design, and implement ICT strategies that enhance efficiency, security, and scalability across every department.
+          </p>
+        </div>
+
+        <div class="about-hero-mv">
+          <h2 class="about-hero-subtitle">How We Deliver It</h2>
+          <p class="about-hero-desc">
+            Our consultants offer both technical and strategic insight — from infrastructure assessments and digital transformation planning to cloud adoption, cybersecurity, and network optimization — so every technology decision contributes directly to your business growth.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-hero-right">
+        <div class="about-hero-item">Aligns technology spend with actual business priorities</div>
+        <div class="about-hero-item">Reduces risk with security built into every recommendation</div>
+        <div class="about-hero-item">Gives you a clear, sequenced roadmap instead of guesswork</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 What This Solution Covers -->
+  <section class="values-section" id="solution-coverage">
+    <div class="container">
+      <div class="values-header" data-animate>
+        <span class="values-overline">/ What We Cover /</span>
+        <h2 class="values-title">Where our ICT consultancy expertise applies.</h2>
+      </div>
+
+      <div class="values-grid" data-animate>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-network-chart'></i></div>
+          <h3>Strategic IT Planning</h3>
+          <p>Develop technology roadmaps that align with your long-term business objectives and market positioning.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-line-chart'></i></div>
+          <h3>System Assessment & Optimization</h3>
+          <p>Evaluate existing infrastructure, identify inefficiencies, and recommend targeted improvements for better performance.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-lock'></i></div>
+          <h3>Risk Management & Cyber Readiness</h3>
+          <p>Implement strategies to strengthen digital resilience and safeguard your ICT environment from evolving threats.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-cloud-upload'></i></div>
+          <h3>Digital Transformation</h3>
+          <p>Modernize operations through cloud integration, automation, and smart technology adoption for competitive advantage.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-headphone'></i></div>
+          <h3>Managed IT Support</h3>
+          <p>Proactive monitoring, scheduled maintenance, and a dedicated support line that resolves issues before they interrupt operations.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-shield-alt-2'></i></div>
+          <h3>Compliance & Data Protection Advisory</h3>
+          <p>Align your data handling and internal processes with Kenya's Data Protection Act from the outset.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Call To Action -->
+  <section id="cta-section" class="cta-section">
+    <div class="cta-banner">
+      <img src="{% static 'images/digital-tablet-stylus-pen-laptop-desktop-close-up.webp' %}"
+           loading="lazy" alt="ICT Consultancy" class="cta-bg">
+      <div class="cta-overlay"></div>
+
+      <div class="container cta-top" data-animate="fade-up">
+        <span class="cta-overline">/ Get In Touch /</span>
+        <h2 class="cta-title">Let's build your digital future.</h2>
+        <a href="{% url 'contact' %}" class="cta-btn">
+          Get In Touch <i class='bx bx-right-arrow-alt'></i>
+        </a>
+      </div>
+
+      <div class="container cta-bottom" data-animate="fade-up" data-delay="200">
+        <p class="cta-subtitle">
+          Stop letting outdated technology and inefficient processes hold your business back. Speak to our expert consultants and start your digital transformation journey.
+        </p>
+        <div class="cta-socials">
+          <a href="https://www.facebook.com/share/183QdjAYZs/" target="_blank" class="cta-social-btn">Facebook</a>
+          <a href="https://x.com/Novasphereit1" target="_blank" class="cta-social-btn">X (Twitter)</a>
+          <a href="https://www.linkedin.com/company/novasphere-it-solutions-ltd/" target="_blank" class="cta-social-btn">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 FAQs -->
+  <section id="faqs" class="faq-section">
+    <div class="container faq-container">
+      <div class="faq-header" data-animate="fade-up">
+        <span class="faq-overline">/ FAQs /</span>
+        <h2 class="faq-title">ICT Consultancy questions, answered.</h2>
+      </div>
+
+      <div class="faq-list" data-animate="fade-up" data-delay="200">
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">01.</span>
+            <span class="faq-question-text">What does an ICT consultancy engagement with NovaSphere actually include?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Engagements typically start with an IT audit of your current infrastructure, security posture and workflows, followed by a strategy roadmap covering network design, cloud adoption, cybersecurity and staff training — sequenced around your budget and business priorities rather than a generic checklist.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">02.</span>
+            <span class="faq-question-text">Do you only do one-off consulting, or ongoing managed support too?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Both. We support standalone strategy and implementation projects, as well as ongoing managed IT support with proactive monitoring, scheduled maintenance and a dedicated support line — so issues get caught and resolved before they interrupt your operations.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">03.</span>
+            <span class="faq-question-text">How do you help us stay compliant with Kenya's Data Protection Act?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Kenya's Data Protection Act (2019) requires most data controllers and processors to register with the Office of the Data Protection Commissioner (ODPC), process personal data on a lawful basis, and carry out impact assessments for higher-risk processing — with penalties that can reach KES 5 million or 1% of annual turnover for non-compliance. We build these obligations into your IT strategy and internal processes from the outset rather than treating them as a separate legal exercise.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">04.</span>
+            <span class="faq-question-text">Is cybersecurity a separate service, or part of every consultancy engagement?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Cybersecurity is built into every engagement by default — including risk assessments, multi-layered technical defenses, real-time monitoring and an incident response plan — rather than sold as an optional add-on after the fact, because a strategy that ignores security isn't a complete strategy.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">05.</span>
+            <span class="faq-question-text">Do you work with small businesses, or only larger enterprises?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Both. Our consultancy approach scales from a single-office SME running on a handful of laptops to a multi-branch enterprise with distributed teams — the audit and roadmap process is the same, just scoped differently to match your size and risk profile.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+{% endblock %}

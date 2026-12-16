@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NovaSphere IT Solutions — XML Sitemap
+  Generated as part of the SEO audit fix pass, 24 July 2026.
+  Addresses: Critical Issue #3 "No XML Sitemap Submitted" (NS-SEO-2026-001)
+
+  NOTE: The two /tasks/ URLs below use the most likely Django URL paths based on
+  the {% url 'task_list' %} / {% url 'post_task' %} tags found in the templates.
+  Confirm the exact resolved paths against urls.py before submitting to Search
+  Console, and correct if different.
+
+  Once served at novasphereitsolutions.co.ke/sitemap.xml, submit this file in:
+  - Google Search Console → Indexing → Sitemaps
+  - Bing Webmaster Tools → Sitemaps
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/about/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/contact/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/ict-consultancy/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/software-development/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/ussd-solutions/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/bulk-sms/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/short-codes/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/ai-machine-learning/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/iot-integration/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/events/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Estimated paths — confirm against urls.py -->
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/tasks/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://novasphereitsolutions.co.ke/tasks/post/</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>

@@ -1,102 +1,22 @@
+{% extends "Sphere/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}NovaSphere IT Solutions | Enterprise IT Services & Digital Transformation{% endblock %}</title>
 
-  <meta name="description" content="NovaSphere IT Solutions provides comprehensive enterprise IT services, cybersecurity, cloud solutions, and digital transformation across Africa.">
-  <meta name="keywords" content="IT services, cybersecurity, cloud computing, enterprise software, networking, digital transformation">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="NovaSphere IT Solutions">
-  <link rel="canonical" href="https://novasphereitsolutions.co.ke/">
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+{% block title %}ICT Events Kenya | Technology Workshops & Conferences | NovaSphere IT Solutions{% endblock %}
+{% block meta_description %}Explore upcoming ICT events, technology workshops, and digital innovation conferences organized by NovaSphere IT Solutions in Nairobi, Kenya. Register and secure your spot today.{% endblock %}
+{% block meta_keywords %}ICT events Kenya, technology conferences Nairobi, digital innovation workshops Africa, IT events 2025{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/events/{% endblock %}
 
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+{% block og_title %}ICT Events Kenya | Technology Workshops & Conferences | NovaSphere IT Solutions{% endblock %}
+{% block og_description %}Join NovaSphere IT Solutions' ICT events in Nairobi — technology workshops, seminars, and digital innovation conferences shaping the future of business in Africa.{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke/events/{% endblock %}
+{% block og_image %}https://novasphereitsolutions.co.ke/static/images/og-events.jpg{% endblock %}
 
-  <!-- Box Icons-->
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+{% block twitter_title %}ICT Events Kenya | Technology Workshops & Conferences | NovaSphere IT Solutions{% endblock %}
+{% block twitter_description %}Join NovaSphere IT Solutions' ICT events in Nairobi — technology workshops, seminars, and digital innovation conferences shaping the future of business in Africa.{% endblock %}
+{% block twitter_image %}https://novasphereitsolutions.co.ke/static/images/og-events.jpg{% endblock %}
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="{% static 'Sphere/css/style1.css' %}" />
-  <link rel="icon" href="{% static 'Sphere/images/logo.jpg' %}" type="image/x-icon" />
-</head>
-<body>
-
-
-  <!-- 🔹 Subheader -->
-  <div class="subheader">
-    <div class="container subheader-content">
-      <div class="left-info">
-        <span>
-          <i class='bx bx-phone'></i> 
-          <a href="tel:+254714937625">+254 714 937 625</a> |
-          <a href="tel:+254 718 040 905">+254 718 040 905</a>
-        </span>
-        <span>
-          <i class='bx bx-envelope'></i> 
-          <a href="mailto:info@novasphereitsolutions.co.ke">info@novasphereitsolutions.co.ke</a>
-        </span>
-        <span>
-          <i class='bx bx-map'></i> 
-          <a href="https://www.google.com/maps?q=Nairobi,Kenya" target="_blank">Nairobi, Kenya</a>
-        </span>
-      </div>
-      <div class="right-socials">
-        <a href="#"><i class='bx bxl-facebook'></i></a>
-        <a href="#"><i class='bx bxl-twitter'></i></a>
-        <a href="#"><i class='bx bxl-instagram'></i></a>
-        <a href="#"><i class='bx bxl-linkedin'></i></a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 🔹 Main Header -->
-  <header class="main-header">
-    <div class="container header-content">
-      <div class="logo">
-        <a href="{% url 'homepage' %}">
-          <img src="{% static 'Sphere/images/logo.jpg' %}" alt="NovaSphere IT Solutions">
-          <span class="logo-text">NovaSphere</span>
-        </a>
-      </div>
-      <!-- 🔹 Mobile Hamburger Menu -->
-      <div class="menu-toggle" id="menu-toggle">
-        <i class='bx bx-menu'></i>
-      </div>
-
-      <!-- 🔹 Navigation Menu -->
-      <nav class="navbar" id="navbar">
-        <ul>
-          <li><a href="{% url 'homepage' %}">Home</a></li>
-          <li><a href="{% url 'about' %}">About Us</a></li>
-          <li class="dropdown">
-            <a href="#">Solutions<i class='bx bx-chevron-down'></i></a>
-            <div class="mega-menu">
-              <div class="mega-column">
-                <h4>Our Solutions</h4>
-                  <a href="{% url 'IT_support' %}">ICT Consultancy</a>
-                  <a href="{% url 'software' %}">Software & Systems</a>
-                  <a href="{% url 'ussd' %}">USSD Solutions</a>
-                  <a href="{% url 'SMS' %}">Bulk SMS Solutions</a>
-                  <a href="{%url 'shortcode' %}">ShortCodes</a>
-                  <a href="{% url 'AI' %}">AI & Machine Learning Development</a>
-                  <a href="{% url 'IOT' %}">IoT Integration</a>
-              </div>
-            </div>
-          </li>
-          <li><a href="{% url 'events' %}">ICT Events</a></li>
-          <li><a href="{% url 'contact' %}">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hzn-info" id="hzn-intro">
+{% block content %}
+<section class="hzn-info" id="hzn-intro">
   <div class="hzn-bg-layer"></div>
   <div class="hzn-container">
     <div class="hzn-header" data-animate>
@@ -117,22 +37,47 @@
     <div class="events-container" id="upcomingEvents" data-animate>
       {% for event in upcoming_events %}
       <div class="event-card">
-        {% if event.image %}
-        <img src="{{ event.image.url }}" alt="{{ event.name }}">
-        {% else %}
-        <img src="{% static 'Sphere/images/default_event.webp' %}" alt="Event">
-        {% endif %}
+        <div class="event-poster">
+          {% if event.image %}
+          <img src="{{ event.image.url }}" alt="{{ event.name }}" loading="lazy">
+          {% else %}
+          <img src="{% static 'images/default_event.webp' %}" alt="Event" loading="lazy">
+          {% endif %}
+          <span class="event-date-badge">{{ event.event_date|date:"M d" }}</span>
+        </div>
 
         <div class="event-content">
-          <h3>{{ event.name }}</h3>
-          <p>{{ event.short_detail }}</p>
-          <p><strong>Date:</strong> {{ event.event_date|date:"M d, Y" }}</p>
-          {% if event.start_time and event.end_time %}
-            <p><strong>Time:</strong> {{ event.event_duration }}</p>
-          {% endif %}
-          <p><strong>Location:</strong> {{ event.location }}</p>
-          <p><strong>Participants:</strong> {{ event.people_required }}</p>
-          <p><strong>Registration Fee:</strong> KES {{ event.registration_fee }}</p>
+          <h3 class="event-title"
+              tabindex="0"
+              data-name="{{ event.name }}"
+              data-desc="{{ event.short_detail }}"
+              data-date="{{ event.event_date|date:'M d, Y' }}"
+              data-duration="{% if event.start_time and event.end_time %}{{ event.event_duration }}{% endif %}"
+              data-location="{{ event.location }}"
+              data-fee="{{ event.registration_fee }}"
+              data-spots="{{ event.people_required }}"
+              data-image="{% if event.image %}{{ event.image.url }}{% else %}{% static 'images/default_event.webp' %}{% endif %}"
+              data-status="upcoming"
+              data-url="{% url 'verify_payment' event.id %}"
+              onclick="openEventModal(this)"
+              onkeypress="if(event.key==='Enter'){openEventModal(this)}">
+            {{ event.name }}
+          </h3>
+          <p class="event-desc">{{ event.short_detail }}</p>
+
+          <div class="event-meta">
+            <span><i class='bx bx-calendar'></i> {{ event.event_date|date:"M d, Y" }}</span>
+            {% if event.start_time and event.end_time %}
+            <span><i class='bx bx-time-five'></i> {{ event.event_duration }}</span>
+            {% endif %}
+            <span><i class='bx bx-map-pin'></i> {{ event.location }}</span>
+            <span><i class='bx bx-group'></i> {{ event.people_required }} spots</span>
+          </div>
+
+          <div class="event-footer">
+            <span class="event-fee">KES {{ event.registration_fee }}</span>
+            <a href="{% url 'verify_payment' event.id %}" class="btn-register">Register</a>
+          </div>
         </div>
       </div>
       {% empty %}
@@ -140,26 +85,51 @@
       {% endfor %}
     </div>
 
-    <!-- 🔹 Past Events -->
+    <!--  Past Events -->
     <div class="events-container hidden" id="pastEvents" data-animate>
       {% for event in past_events %}
-      <div class="event-card">
-        {% if event.image %}
-        <img src="{{ event.image.url }}" alt="{{ event.name }}">
-        {% else %}
-        <img src="{% static 'Sphere/images/default_event.webp' %}" alt="Event">
-        {% endif %}
+      <div class="event-card event-card-past">
+        <div class="event-poster">
+          {% if event.image %}
+          <img src="{{ event.image.url }}" alt="{{ event.name }}" loading="lazy">
+          {% else %}
+          <img src="{% static 'images/default_event.webp' %}" alt="Event" loading="lazy">
+          {% endif %}
+          <span class="event-date-badge event-date-badge-past">{{ event.event_date|date:"M d" }}</span>
+        </div>
 
         <div class="event-content">
-          <h3>{{ event.name }}</h3>
-          <p>{{ event.short_detail }}</p>
-          <p><strong>Date:</strong> {{ event.event_date|date:"M d, Y" }}</p>
-          {% if event.start_time and event.end_time %}
-            <p><strong>Time:</strong> {{ event.event_duration }}</p>
-          {% endif %}
-          <p><strong>Location:</strong> {{ event.location }}</p>
-          <p><strong>Participants:</strong> {{ event.people_required }}</p>
-          <p><strong>Registration Fee:</strong> KES {{ event.registration_fee }}</p>
+          <h3 class="event-title"
+              tabindex="0"
+              data-name="{{ event.name }}"
+              data-desc="{{ event.short_detail }}"
+              data-date="{{ event.event_date|date:'M d, Y' }}"
+              data-duration="{% if event.start_time and event.end_time %}{{ event.event_duration }}{% endif %}"
+              data-location="{{ event.location }}"
+              data-fee="{{ event.registration_fee }}"
+              data-spots="{{ event.people_required }}"
+              data-image="{% if event.image %}{{ event.image.url }}{% else %}{% static 'images/default_event.webp' %}{% endif %}"
+              data-status="past"
+              data-url=""
+              onclick="openEventModal(this)"
+              onkeypress="if(event.key==='Enter'){openEventModal(this)}">
+            {{ event.name }}
+          </h3>
+          <p class="event-desc">{{ event.short_detail }}</p>
+
+          <div class="event-meta">
+            <span><i class='bx bx-calendar'></i> {{ event.event_date|date:"M d, Y" }}</span>
+            {% if event.start_time and event.end_time %}
+            <span><i class='bx bx-time-five'></i> {{ event.event_duration }}</span>
+            {% endif %}
+            <span><i class='bx bx-map-pin'></i> {{ event.location }}</span>
+            <span><i class='bx bx-group'></i> {{ event.people_required }} spots</span>
+          </div>
+
+          <div class="event-footer">
+            <span class="event-fee">KES {{ event.registration_fee }}</span>
+            <span class="event-ended">Event Ended</span>
+          </div>
         </div>
       </div>
       {% empty %}
@@ -169,177 +139,600 @@
   </div>
 </section>
 
- <footer id="footer" class="footer-section">
-    <div class="footer-overlay"></div>
-    <div class="footer-glow"></div>
+<!-- 🔹 Event Details Modal -->
+<div class="event-modal-overlay" id="eventModalOverlay" onclick="closeEventModal(event)">
+  <div class="event-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="event.stopPropagation()">
+    <button class="event-modal-close" onclick="closeEventModal()" aria-label="Close">&times;</button>
 
-    <div class="container footer-container">
-      <div class="footer-grid">
-        
-        <!-- Column 1: Logo & About -->
-        <div class="footer-about" data-animate="fade-up">
-          <h2 class="footer-logo">
-            <span class="highlight">NovaSphere</span> IT Solutions
-          </h2>
-          <p class="footer-desc">
-            Your trusted partner for comprehensive enterprise IT services, digital transformation, 
-            and technology innovation. We deliver solutions that drive business growth and operational excellence.
-          </p>
-          <div class="footer-social">
-            <a href="#" class="social-link"><i class="bx bxl-linkedin"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-twitter"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-facebook"></i></a>
-          </div>
-        </div>
+    <div class="event-modal-poster">
+      <img id="modalImage" src="" alt="">
+    </div>
 
-        <!-- Column 2: Quick Links -->
-        <div class="footer-links" data-animate="fade-up" data-delay="200">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="{% url 'homepage' %}">Home</a></li>
-            <li><a href="{% url 'about' %}">About Us</a></li>
-            <li><a href="#how-we-do-it">Our Methodology</a></li>
-            <li><a href="#why-novasphere">Why Choose Us</a></li>
-            <li><a href="{% url 'contact' %}">Contact</a></li>
-          </ul>
-        </div>
+    <div class="event-modal-body">
+      <h2 id="modalTitle"></h2>
 
-        <!-- Column 3: Services -->
-        <div class="footer-links" data-animate="fade-up" data-delay="400">
-          <h3>Our Services</h3>
-          <ul>
-            <li><a href="{% url 'IT_support' %}">ICT Consultancy</a></li>
-            <li><a href="{% url 'software' %}">Software & Systems</a></li>
-            <li><a href="{% url 'ussd' %}">USSD Solutions</a></li>
-            <li><a href="{% url 'SMS' %}">Bulk SMS Solutions</a></li>
-            <li><a href="{%url 'shortcode' %}">ShortCodes</a></li>
-            <li><a href="{% url 'IOT' %}">IoT Integration</a></li>
-          </ul>
-        </div>
+      <div class="event-modal-meta">
+        <span id="modalDate"><i class='bx bx-calendar'></i></span>
+        <span id="modalDuration"><i class='bx bx-time-five'></i></span>
+        <span id="modalLocation"><i class='bx bx-map-pin'></i></span>
+        <span id="modalSpots"><i class='bx bx-group'></i></span>
+      </div>
 
-        <!-- Column 4: Contact -->
-        <div class="footer-contact" data-animate="fade-up" data-delay="600">
-          <h3>Contact Info</h3>
-          <p><i class="bx bx-map"></i> Mpaka Plaza, Mpaka Road, Nairobi, Kenya</p>
-          <p><i class="bx bx-phone"></i> +254 714 937 625</p>
-          <p><i class="bx bx-phone"></i> +254 718 040 905</p>
-          <p><i class="bx bx-envelope"></i> info@novasphereitsolutions.co.ke</p>
-          <p><i class="bx bx-time-five"></i> Mon - Fri: 8:00am – 6:00pm</p>
-          <p><i class="bx bx-time-five"></i> Sat: 9:00am – 1:00pm</p>
-        </div>
+      <p id="modalDesc" class="event-modal-desc"></p>
 
+      <div class="event-modal-footer">
+        <span class="event-fee" id="modalFee"></span>
+        <a href="#" id="modalRegisterBtn" class="btn-register">Register</a>
       </div>
     </div>
+  </div>
+</div>
+{% endblock %}
 
-    <div class="footer-bottom">
-      <p>© {% now "Y" %} NovaSphere IT Solutions. All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Icon (Bottom Left) -->
-  <a href="https://wa.me/254714937625" target="_blank" 
-     id="whatsapp-float" 
-     class="floating-icon whatsapp">
-    <i class='bx bxl-whatsapp'></i>
-  </a>
-
-
-
-  <!-- JavaScript -->
-  <script src="{% static 'Sphere/js/main1.js' %}"></script>
-  <script>
+{% block extra_js %}
+<script>
   const upcomingBtn = document.getElementById('upcomingBtn');
   const pastBtn = document.getElementById('pastBtn');
   const upcomingEvents = document.getElementById('upcomingEvents');
   const pastEvents = document.getElementById('pastEvents');
 
-  upcomingBtn.addEventListener('click', () => {
-    upcomingBtn.classList.add('active');
-    pastBtn.classList.remove('active');
-    upcomingEvents.classList.remove('hidden');
-    pastEvents.classList.add('hidden');
-  });
+  if (upcomingBtn && pastBtn && upcomingEvents && pastEvents) {
+    upcomingBtn.addEventListener('click', () => {
+      upcomingBtn.classList.add('active');
+      pastBtn.classList.remove('active');
+      upcomingEvents.classList.remove('hidden');
+      pastEvents.classList.add('hidden');
+    });
 
-  pastBtn.addEventListener('click', () => {
-    pastBtn.classList.add('active');
-    upcomingBtn.classList.remove('active');
-    pastEvents.classList.remove('hidden');
-    upcomingEvents.classList.add('hidden');
+    pastBtn.addEventListener('click', () => {
+      pastBtn.classList.add('active');
+      upcomingBtn.classList.remove('active');
+      pastEvents.classList.remove('hidden');
+      upcomingEvents.classList.add('hidden');
+    });
+  }
+
+  // 🔹 Event Details Modal
+  function openEventModal(el) {
+    document.getElementById('modalImage').src = el.dataset.image;
+    document.getElementById('modalImage').alt = el.dataset.name;
+    document.getElementById('modalTitle').textContent = el.dataset.name;
+    document.getElementById('modalDesc').textContent = el.dataset.desc;
+    document.getElementById('modalDate').innerHTML =
+      `<i class='bx bx-calendar'></i> ${el.dataset.date}`;
+    document.getElementById('modalLocation').innerHTML =
+      `<i class='bx bx-map-pin'></i> ${el.dataset.location}`;
+    document.getElementById('modalSpots').innerHTML =
+      `<i class='bx bx-group'></i> ${el.dataset.spots} spots`;
+    document.getElementById('modalFee').textContent = `KES ${el.dataset.fee}`;
+
+    const durationEl = document.getElementById('modalDuration');
+    if (el.dataset.duration) {
+      durationEl.innerHTML = `<i class='bx bx-time-five'></i> ${el.dataset.duration}`;
+      durationEl.style.display = 'flex';
+    } else {
+      durationEl.style.display = 'none';
+    }
+
+    const registerBtn = document.getElementById('modalRegisterBtn');
+    if (el.dataset.status === 'upcoming') {
+      registerBtn.href = el.dataset.url;
+      registerBtn.style.display = 'inline-block';
+    } else {
+      registerBtn.style.display = 'none';
+    }
+
+    document.getElementById('eventModalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeEventModal() {
+    document.getElementById('eventModalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeEventModal();
   });
 </script>
 
 <!-- 🔹 CSS Styling -->
 <style>
+  /* ===============================
+     INTRO / HERO SECTION
+  =============================== */
+  .hzn-info {
+    position: relative;
+    padding: 130px 0 90px;
+    background: var(--color-light-bg);
+    overflow: hidden;
+    font-family: var(--font-family);
+  }
+
+  .hzn-bg-layer {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(0, 194, 209, 0.08), transparent 55%),
+      radial-gradient(circle at 88% 85%, rgba(255, 107, 53, 0.08), transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hzn-container {
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hzn-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .hzn-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.8rem;
+  }
+
+  .hzn-title i {
+    color: var(--color-accent);
+    font-size: 1.9rem;
+  }
+
+  .hzn-subtitle {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--color-text);
+    opacity: 0.8;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .hzn-line {
+    display: block;
+    width: 70px;
+    height: 4px;
+    margin: 1.2rem auto 0;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
+  }
+
+  /* ===============================
+     TOGGLE BUTTONS
+  =============================== */
   .event-toggle {
     display: flex;
     justify-content: center;
     gap: 1rem;
-    margin: 2rem 0;
+    margin: 0 0 3rem;
   }
 
   .toggle-btn {
-    padding: 0.7rem 1.5rem;
-    border: 2px solid var(--accent-color, #0078ff);
+    padding: 0.7rem 1.8rem;
+    border: 1.8px solid var(--color-primary);
     background: transparent;
-    color: var(--text-color, #222);
+    color: var(--color-primary);
     font-weight: 600;
-    border-radius: 30px;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    border-radius: 40px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: var(--transition);
+  }
+
+  .toggle-btn:hover {
+    background: rgba(10, 36, 99, 0.08);
   }
 
   .toggle-btn.active {
-    background: var(--accent-color, #0078ff);
-    color: #fff;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 4px 12px rgba(10, 36, 99, 0.25);
+  }
+
+  .toggle-btn.active:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
   }
 
   .events-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 2rem;
+    align-items: stretch;
   }
 
   .hidden {
     display: none;
   }
 
+  /* ===============================
+     EVENT CARD
+  =============================== */
   .event-card {
-    background: #fff;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
   }
 
   .event-card:hover {
     transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(10, 36, 99, 0.14);
   }
 
-  .event-card img {
+  /* 🔹 Poster: shows the top portion of the image as a preview, fading into the card */
+  .event-poster {
+    position: relative;
     width: 100%;
-    height: 200px;
+    height: 160px;
+    background: var(--color-light-bg);
+    overflow: hidden;
+  }
+
+  .event-poster img {
+    width: 100%;
+    height: 220px;
     object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .event-poster::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--color-white));
+    pointer-events: none;
+  }
+
+  .event-date-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+  }
+
+  .event-date-badge-past {
+    background: #6c757d;
   }
 
   .event-content {
-    padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.5rem 1.4rem 1.4rem;
+  position: relative; /* Added: Ensures children z-index values stack relative to this container */
   }
 
   .event-content h3 {
     margin-bottom: 0.5rem;
-    color: var(--accent-color, #0078ff);
+    color: var(--color-primary);
+    font-size: 1.15rem;
+    line-height: 1.35;
   }
 
-  .event-content p {
-    margin-bottom: 0.5rem;
-    line-height: 1.6;
+.event-title {
+  cursor: pointer;
+  transition: color 0.2s ease;
+  position: relative;
+  z-index: 2;        /* Low relative z-index */
+  display: block;     /* Clear block formatting context */
+}
+
+  .event-title:hover,
+  .event-title:focus {
+    color: var(--color-accent);
+    text-decoration: underline;
+    outline: none;
+  }
+
+  /* 🔹 Event Details Modal */
+  .event-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 36, 99, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 1000;
+  }
+
+  .event-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .event-modal {
+    background: var(--color-white);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.25s ease;
+  }
+
+  .event-modal-overlay.active .event-modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .event-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--color-text);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: var(--transition);
+    z-index: 2;
+  }
+
+  .event-modal-close:hover {
+    background: var(--color-white);
+    color: var(--color-accent);
+    transform: rotate(90deg);
+  }
+
+  .event-modal-poster {
+    width: 100%;
+    max-height: 320px;
+    overflow: hidden;
+    background: var(--color-light-bg);
+    border-radius: 18px 18px 0 0;
+  }
+
+  .event-modal-poster img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    background: var(--color-light-bg);
+  }
+
+  .event-modal-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+
+  .event-modal-body h2 {
+    color: var(--color-primary);
+    margin-bottom: 0.9rem;
+    font-size: 1.4rem;
+    line-height: 1.3;
+  }
+
+  .event-modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid #eee;
+  }
+
+  .event-modal-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    opacity: 0.85;
+  }
+
+  .event-modal-meta i {
+    color: var(--color-secondary);
+    font-size: 1.05rem;
+  }
+
+  .event-modal-desc {
+    color: var(--color-text);
+    opacity: 0.85;
+    line-height: 1.7;
+    font-size: 0.96rem;
+    margin-bottom: 1.4rem;
+    white-space: pre-line;
+  }
+
+  .event-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .event-desc {
+    color: var(--color-text);
+    opacity: 0.75;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .event-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid #eee;
+  }
+
+  .event-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--color-text);
+    opacity: 0.85;
+  }
+
+  .event-meta i {
+    color: var(--color-secondary);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* Ensure the footer container builds a stacking layout block */
+.event-footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  position: relative; /* Added: Establishes local coordinate positioning layer */
+  z-index: 5;         /* Elevated overlay priority */
+}
+
+  .event-fee {
+    background: rgba(10, 36, 99, 0.08);
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+/* Force the registration button to accept pointer click actions cleanly */
+.btn-register {
+  display: inline-block !important; /* FIX: anchors default to display:inline, which gives
+                             padding no real hit-box — clicks on the top/bottom
+                             padding were silently missing the button. */
+  position: relative;
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  transition: var(--transition);
+  white-space: nowrap;
+  cursor: pointer !important;
+  pointer-events: auto !important; /* defensive: guarantees no ancestor/global rule can disable clicks */
+  z-index: 10;
+}
+  .btn-register:hover {
+    background: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .event-ended {
+    color: #999;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  .event-card-past {
+    opacity: 0.9;
+  }
+
+  .event-card-past .event-fee {
+    background: rgba(108, 117, 125, 0.12);
+    color: #6c757d;
   }
 
   .no-events {
+    grid-column: 1 / -1;
     text-align: center;
-    color: #353535;
+    color: var(--color-text);
+    opacity: 0.7;
     font-style: italic;
+    padding: 2rem 0;
   }
+/* Decorative overlays must never capture taps */
+.hzn-bg-layer,
+.footer-overlay,
+.footer-glow {
+  pointer-events: none;
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+@media (max-width: 768px) {
+  .hzn-info { padding: 100px 0 60px; }
+  .hzn-title { font-size: 1.8rem; }
+  .hzn-subtitle { font-size: 0.92rem; }
+  .event-toggle { gap: 0.6rem; }
+  .toggle-btn { padding: 0.6rem 1.3rem; font-size: 0.85rem; }
+}
+
+/* Force the registration wrapper into an absolute foreground stacking context on mobile */
+@media (max-width: 480px) {
+  .hzn-title { font-size: 1.5rem; flex-direction: column; gap: 0.3rem; }
+
+  .event-card {
+    position: relative; /* Isolates the entire card workspace */
+  }
+
+  .event-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 20;       /* Higher than header actions */
+    background: var(--color-white);  /* Blocks any hidden overflow text from behind it */
+  }
+
+  .btn-register {
+    display: inline-block;
+    position: relative;
+    z-index: 30;       /* Maximum foreground priority inside the card wrapper */
+    pointer-events: auto !important; /* Overrides any unintended inherited suppression */
+  }
+}
+
 </style>
-</body>
-</html>
+{% endblock %}

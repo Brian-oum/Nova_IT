@@ -1,123 +1,65 @@
+{% extends "Sphere/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}NovaSphere IT Solutions | Enterprise IT Services & Digital Transformation{% endblock %}</title>
 
-  <meta name="description" content="NovaSphere IT Solutions provides comprehensive enterprise IT services, cybersecurity, cloud solutions, and digital transformation across Africa.">
-  <meta name="keywords" content="IT services, cybersecurity, cloud computing, enterprise software, networking, digital transformation">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="NovaSphere IT Solutions">
-  <link rel="canonical" href="https://novasphereitsolutions.co.ke/">
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+{% block title %}NovaSphere IT Solutions | Enterprise IT Services in Kenya & Africa{% endblock %}
+{% block meta_description %}NovaSphere IT Solutions delivers enterprise IT consultancy, custom software, USSD, Bulk SMS, AI/ML, and IoT integration services across Kenya and Africa. Get expert digital transformation support today.{% endblock %}
+{% block meta_keywords %}IT services Kenya, enterprise IT solutions Nairobi, digital transformation Africa, IT consultancy Kenya, USSD development, bulk SMS Kenya{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/{% endblock %}
 
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+{% block og_title %}NovaSphere IT Solutions | Enterprise IT Services in Kenya & Africa{% endblock %}
+{% block og_description %}Comprehensive enterprise IT services, digital transformation, cybersecurity, custom software, USSD, Bulk SMS, AI/ML, and IoT integration across Kenya and Africa.{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke/{% endblock %}
+{% block og_image %}https://novasphereitsolutions.co.ke/static/images/og-homepage.jpg{% endblock %}
 
-  <!-- Box Icons-->
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+{% block twitter_title %}NovaSphere IT Solutions | Enterprise IT Services in Kenya & Africa{% endblock %}
+{% block twitter_description %}Comprehensive enterprise IT services, digital transformation, cybersecurity, custom software, USSD, Bulk SMS, AI/ML, and IoT integration across Kenya and Africa.{% endblock %}
+{% block twitter_image %}https://novasphereitsolutions.co.ke/static/images/og-homepage.jpg{% endblock %}
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="{% static 'Sphere/css/style1.css' %}" />
-  <link rel="icon" href="{% static 'Sphere/images/logo.jpg' %}" type="image/x-icon" />
-</head>
-<body>
-
-
-  <!-- 🔹 Subheader -->
-  <div class="subheader">
-    <div class="container subheader-content">
-      <div class="left-info">
-        <span>
-          <i class='bx bx-phone'></i> 
-          <a href="tel:+254714937625">+254 714 937 625</a> |
-          <a href="tel:+254722339434">+254 718 040 905</a>
-        </span>
-        <span>
-          <i class='bx bx-envelope'></i> 
-          <a href="mailto:info@novasphereitsolutions.co.ke">info@novasphereitsolutions.co.ke</a>
-        </span>
-        <span>
-          <i class='bx bx-map'></i> 
-          <a href="https://www.google.com/maps?q=Nairobi,Kenya" target="_blank">Nairobi, Kenya</a>
-        </span>
+{% block preloader %}
+<div id="preloader">
+  <div class="laptop-loader">
+    <div class="laptop">
+      <div class="laptop-screen">
+        <div class="screen-inner">
+          <div class="screen-glow"></div>
+          <div class="scanline"></div>
+          <div class="loading-logo">
+            <img src="{% static 'images/optimized/nova_logo.webp' %}" loading="lazy" alt="Company Logo">
+          </div>
+          <p class="boot-line" id="boot-line">Booting system...</p>
+          <div class="loading-bar-track">
+            <div class="loading-bar-fill"></div>
+          </div>
+          <span class="loading-percent">0%</span>
+        </div>
       </div>
-      <div class="right-socials">
-        <a href="#"><i class='bx bxl-facebook'></i></a>
-        <a href="#"><i class='bx bxl-twitter'></i></a>
-        <a href="#"><i class='bx bxl-instagram'></i></a>
-        <a href="#"><i class='bx bxl-linkedin'></i></a>
+      <div class="laptop-base">
+        <div class="laptop-keys"></div>
+        <div class="laptop-trackpad"></div>
       </div>
+      <div class="laptop-shadow"></div>
     </div>
+    <p class="loader-text">Loading<span class="dots">...</span></p>
   </div>
+</div>
+{% endblock %}
 
-  <!-- 🔹 Main Header -->
-  <header class="main-header">
-    <div class="container header-content">
-      <div class="logo">
-        <a href="{% url 'homepage' %}">
-          <img src="{% static 'Sphere/images/logo.jpg' %}" alt="NovaSphere IT Solutions">
-          <span class="logo-text">NovaSphere</span>
-        </a>
-      </div>
-      <!-- 🔹 Mobile Hamburger Menu -->
-      <div class="menu-toggle" id="menu-toggle">
-        <i class='bx bx-menu'></i>
-      </div>
-
-      <!-- 🔹 Navigation Menu -->
-      <nav class="navbar" id="navbar">
-        <ul>
-          <li><a href="{% url 'homepage' %}">Home</a></li>
-          <li><a href="{% url 'about' %}">About Us</a></li>
-          <li class="dropdown">
-            <a href="#">Solutions<i class='bx bx-chevron-down'></i></a>
-            <div class="mega-menu">
-              <div class="mega-column">
-                <h4>Our Solutions</h4>
-                  <a href="{% url 'IT_support' %}">ICT Consultancy</a>
-                  <a href="{% url 'software' %}">Software & Systems</a>
-                  <a href="{% url 'ussd' %}">USSD Solutions</a>
-                  <a href="{% url 'SMS' %}">Bulk SMS Solutions</a>
-                  <a href="{%url 'shortcode' %}">ShortCodes</a>
-                  <a href="{% url 'AI' %}">AI & Machine Learning Development</a>
-                  <a href="{% url 'IOT' %}">IoT Integration</a>
-              </div>
-            </div>
-          </li>
-          <li><a href="{% url 'events' %}">ICT Events</a></li>
-          <li class="dropdown">
-            <a href="#">Tasks<i class='bx bx-chevron-down'></i></a>
-            <div class="mega-menu">
-              <div class="mega-column">
-                <h4>Tasks</h4>
-                  <a href="{% url 'task_list' %}">Browse Tasks</a>
-                  <a href="{% url 'post_task' %}">Post a Task</a>
-                  {% if user.is_authenticated %}
-                    <a href="{% url 'dashboard' %}">My Dashboard</a>
-                  {% endif %}
-              </div>
-            </div>
-          </li>
-          <li><a href="{% url 'contact' %}">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <!-- Main Content Block -->
+{% block content %}
+<!-- Main Content Block -->
   <section id="hero-slider" class="hero-slider">
     <div class="slider__wrapper">
       
       <!-- Slide 1 -->
       <div class="slider__slide active" data-index="0">
         <div class="slider__overlay"></div>
-        <img src="{% static 'Sphere/images/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai.webp' %}" 
-             alt="Enterprise IT Solutions & Digital Transformation" class="slider__bg">
-        <div class="slider__content container">
+        <img src="{% static 'images/optimized/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai.webp' %}"
+             srcset="{% static 'images/optimized/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai-800.webp' %} 800w,
+                     {% static 'images/optimized/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai-1200.webp' %} 1200w,
+                     {% static 'images/optimized/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai-1600.webp' %} 1600w,
+                     {% static 'images/optimized/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai.webp' %} 1920w"
+     sizes="100vw" width="1920" height="1280"
+     alt="Enterprise IT Solutions & Digital Transformation"
+     loading="eager" fetchpriority="high" class="slider__bg">
           <h1 class="slider__title">
             Enterprise <span class="slider__highlight">IT Solutions</span> & Digital Transformation
           </h1>
@@ -130,17 +72,19 @@
             <li>Custom software development and system integration</li>
           </ul>
           <div class="slider__cta">
-            <a href="{% url 'about' %}" class="btn btn--primary">Learn More</a>
+            <a href="{% url 'about' %}" class="btn btn--primary">
+              Learn More <span class="visually-hidden">about NovaSphere IT Solutions</span>
+            </a>
             <a href="{% url 'contact' %}" class="btn btn--outline">Contact Us</a>
           </div>
         </div>
       </div>
 
       <!-- Slide 2 -->
-<div class="slider__slide" data-index="2">
+<div class="slider__slide" data-index="1">
   <div class="slider__overlay"></div>
-  <img src="{% static 'Sphere/images/shortcode1.webp' %}" 
-       alt="Short Codes & USSD Solutions" 
+  <img src="{% static 'images/optimized/shortcode1.webp' %}" 
+       alt="Short Codes & USSD Solutions" loading="lazy"
        class="slider__bg">
   <div class="slider__content container">
     <h1 class="slider__title">
@@ -161,10 +105,10 @@
   </div>
 </div>
 
-      <!-- Slide 4 -->
-      <div class="slider__slide" data-index="3">
+      <!-- Slide 3 -->
+      <div class="slider__slide" data-index="2">
         <div class="slider__overlay"></div>
-        <img src="{% static 'Sphere/images/v627-aew-47-technologybackground.webp' %}" 
+        <img src="{% static 'images/optimized/v627-aew-47-technologybackground.webp' %}" loading="lazy"
              alt="Custom Software Development" class="slider__bg">
         <div class="slider__content container">
           <h1 class="slider__title">
@@ -185,10 +129,10 @@
         </div>
       </div>
 
-      <!-- Slide 5 -->
-      <div class="slider__slide" data-index="4">
+      <!-- Slide 4 -->
+      <div class="slider__slide" data-index="3">
   <div class="slider__overlay"></div>
-  <img src="{% static 'Sphere/images/bulk2.webp' %}" 
+  <img src="{% static 'images/optimized/bulk2.webp' %}" loading="lazy" 
        alt="Networking Solutions" class="slider__bg">
   <div class="slider__content container">
     <h1 class="slider__title">
@@ -209,377 +153,440 @@
   </div>
 </div>
 
-
-    </div>
-
     <!-- Dots Navigation -->
     <div class="slider__dots"></div>
-  </section>
-
-  <section id="about-novasphere" class="about-section">
-    <div class="bg-overlay"></div>
-    <div class="animated-bg"></div>
-
-    <div class="container about-grid">
-      <!-- About Text -->
-      <div class="about-text" data-animate="fade-up">
-        <h2 class="about-title">
-          About <span class="highlight">NovaSphere IT Solutions</span>
-        </h2>
-        <p class="about-description">
-          NovaSphere IT Solutions is a leading provider of comprehensive enterprise IT services 
-          and digital transformation solutions across East Africa. We specialize in delivering 
-          strategic IT consulting, cutting-edge technology implementation, and ongoing support 
-          services that empower businesses to thrive in the digital age.
-        </p>
-        <p class="about-description">
-          Our team of certified professionals brings decades of combined experience in enterprise 
-          architecture, software development, Bulk SMS, and ICT Consultancy. We partner with 
-          organizations to align technology with business objectives, driving efficiency, innovation, 
-          and sustainable growth.
-        </p>
-        <p class="about-description">
-          From initial technology assessment to full-scale digital transformation, we provide 
-          end-to-end solutions that include custom software development, infrastructure optimization, 
-          cybersecurity protection, and strategic IT planning tailored to your unique business needs.
-        </p>
-      </div>
-
-      <!-- Portfolio Cards -->
-      <div class="features-grid">
-        <div class="feature-card" data-animate="fade-up">
-          <i class="bx bx-network-chart feature-icon"></i>
-          <h3>IT Infrastructure</h3>
-          <p>
-            Comprehensive network design, implementation, and management services for robust, 
-            scalable enterprise infrastructure.
-          </p>
-        </div>
-
-        <div class="feature-card" data-animate="fade-up">
-          <i class="bx bx-shield-alt feature-icon"></i>
-          <h3>Cybersecurity</h3>
-          <p>
-            Enterprise-grade security solutions including threat detection, vulnerability management, 
-            and compliance assurance.
-          </p>
-        </div>
-
-        <div class="feature-card" data-animate="fade-up">
-          <i class="bx bx-cloud feature-icon"></i>
-          <h3>Cloud Services</h3>
-          <p>
-            End-to-end cloud solutions including migration, management, and optimization across 
-            public, private, and hybrid environments.
-          </p>
-        </div>
-
-        <div class="feature-card" data-animate="fade-up">
-          <i class="bx bx-code-alt feature-icon"></i>
-          <h3>Software Development</h3>
-          <p>
-            Custom enterprise applications, web solutions, and mobile apps built with modern 
-            technologies and best practices.
-          </p>
-        </div>
-
-        <div class="feature-card" data-animate="fade-up">
-          <i class="bx bx-cog feature-icon"></i>
-          <h3>Managed IT Services</h3>
-          <p>
-            Proactive monitoring, maintenance, and support services to ensure your IT 
-            infrastructure operates at peak performance.
-          </p>
-        </div>
-
-        <div class="feature-card" data-animate="fade-up">
-          <i class="bx bx-brain feature-icon"></i>
-          <h3>IT Consulting</h3>
-          <p>
-            Strategic technology advisory services to help you make informed decisions and 
-            maximize your IT investments.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how-we-do-it" class="process-section">
-    <div class="process-overlay"></div>
-
-    <div class="container process-wrapper">
-      <div class="process-header" data-animate="fade-up">
-        <h2 class="process-title">
-          Our <span class="highlight">Methodology</span>
-        </h2>
-        <p class="process-subtitle">
-          We follow a proven, collaborative approach to deliver technology solutions that drive 
-          measurable business outcomes and sustainable digital transformation.
-        </p>
-      </div>
-
-      <div class="process-grid">
-        <!-- Step 1 -->
-        <div class="process-card" data-animate="fade-up">
-          <div class="process-icon-box">
-            <i class="bx bx-search-alt process-icon"></i>
-          </div>
-          <h3 class="process-step-title">1. Discover & Analyze</h3>
-          <p class="process-step-desc">
-            We begin with comprehensive discovery sessions to understand your business objectives, 
-            technical requirements, and strategic goals through detailed analysis and assessment.
-          </p>
-          <img src="{% static 'Sphere/images/elevated-view-pen-notebook-wooden-desk.webp' %}"
-               alt="IT consulting and business analysis" class="process-img">
-        </div>
-
-        <!-- Step 2 -->
-        <div class="process-card" data-animate="fade-up" data-delay="200">
-          <div class="process-icon-box">
-            <i class="bx bx-arch process-icon"></i>
-          </div>
-          <h3 class="process-step-title">2. Design & Plan</h3>
-          <p class="process-step-desc">
-            Our architects design robust technology solutions and create detailed implementation 
-            plans that align with your business strategy and technical requirements.
-          </p>
-          <img src="{% static 'Sphere/images/digital-tablet-stylus-pen-laptop-desktop-close-up.webp' %}"
-               alt="Technology architecture and solution design" class="process-img">
-        </div>
-
-        <!-- Step 3 -->
-        <div class="process-card" data-animate="fade-up" data-delay="400">
-          <div class="process-icon-box">
-            <i class="bx bx-cog process-icon"></i>
-          </div>
-          <h3 class="process-step-title">3. Implement & Integrate</h3>
-          <p class="process-step-desc">
-            We execute the planned solution with precision, ensuring seamless integration with 
-            existing systems and minimal disruption to your business operations.
-          </p>
-          <img src="{% static 'Sphere/images/Blog-Secrets-to-Building-a-Career-in-Cybersecurity-in-2023-1.webp' %}"
-               alt="IT implementation and system integration" class="process-img">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="why-horizon" class="why-section">
-  <div class="why-overlay"></div>
-  <div class="why-animated-bg"></div>
-
-  <div class="container why-container">
-    <div class="why-header" data-animate="fade-up">
-      <h2 class="why-title">Why Choose <span class="highlight">NovaSphere IT Solutions</span></h2>
-      <p class="why-subtitle">
-        We deliver smart, secure, and innovative IT solutions that empower businesses to stay connected, efficient, and future-ready.
-      </p>
-    </div>
-
-    <div class="why-grid">
-
-      <!-- Card 1 -->
-      <div class="why-card" data-animate="fade-up">
-        <div class="why-icon">
-          <!-- Circular pulse animation -->
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="26" stroke="#007bff" stroke-width="3" opacity="0.5">
-              <animate attributeName="r" values="26;30;26" dur="2.5s" repeatCount="indefinite" />
-            </circle>
-            <path d="M20 33L28 41L44 25" stroke="#FF6B35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-              <animate attributeName="stroke-dasharray" from="0,50" to="50,0" dur="2s" fill="freeze" repeatCount="indefinite" />
-            </path>
-          </svg>
-        </div>
-        <h3>Trusted Reliability</h3>
-        <p>Our IT infrastructure solutions guarantee 99.9% uptime, ensuring your systems and networks run smoothly around the clock.</p>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="why-card" data-animate="fade-up" data-delay="200">
-        <div class="why-icon">
-          <!-- Rotating cube effect -->
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <rect x="12" y="12" width="40" height="40" stroke="#007bff" stroke-width="3" fill="none">
-              <animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="6s" repeatCount="indefinite" />
-            </rect>
-            <circle cx="32" cy="32" r="6" fill="#FF6B35">
-              <animate attributeName="r" values="6;8;6" dur="2s" repeatCount="indefinite" />
-            </circle>
-          </svg>
-        </div>
-        <h3>Innovative Technology</h3>
-        <p>We leverage cloud computing, automation, and AI-driven tools to deliver next-generation IT solutions tailored to your business.</p>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="why-card" data-animate="fade-up" data-delay="400">
-        <div class="why-icon">
-          <!-- Shield with pulsing center -->
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 6L10 16V32C10 48 22 56 32 58C42 56 54 48 54 32V16L32 6Z"
-              stroke="#007bff" stroke-width="3" fill="none">
-              <animate attributeName="stroke-dasharray" from="0,300" to="300,0" dur="3s" repeatCount="indefinite" />
-            </path>
-            <circle cx="32" cy="32" r="6" fill="#FF6B35">
-              <animate attributeName="r" values="6;9;6" dur="2s" repeatCount="indefinite" />
-            </circle>
-          </svg>
-        </div>
-        <h3>Security & Scalability</h3>
-        <p>We implement top-tier cybersecurity frameworks and scalable IT infrastructure designed for growing organizations.</p>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="why-card" data-animate="fade-up" data-delay="600">
-        <div class="why-icon">
-          <!-- Custom dynamic triangle animation -->
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="32,8 56,56 8,56" stroke="#007bff" stroke-width="3" fill="none">
-              <animate attributeName="stroke-dashoffset" from="150" to="0" dur="3s" repeatCount="indefinite" />
-            </polygon>
-            <circle cx="32" cy="40" r="4" fill="#FF6B35">
-              <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="1.8s" repeatCount="indefinite" />
-            </circle>
-          </svg>
-        </div>
-        <h3>Tailored IT Solutions</h3>
-        <p>We customize every IT project — from networking to enterprise software — to fit your business objectives and workflow.</p>
-      </div>
-
-      <!-- Card 5 -->
-      <div class="why-card" data-animate="fade-up" data-delay="800">
-        <div class="why-icon">
-          <!-- Data flow animation -->
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 32H54" stroke="#007bff" stroke-width="3" stroke-linecap="round">
-              <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="2.5s" repeatCount="indefinite" />
-            </path>
-            <circle cx="32" cy="32" r="8" stroke="#FF6B35" stroke-width="3" fill="none">
-              <animate attributeName="r" values="8;10;8" dur="1.8s" repeatCount="indefinite" />
-            </circle>
-          </svg>
-        </div>
-        <h3>Insightful Data Management</h3>
-        <p>Turn data into action with advanced analytics dashboards, cloud storage, and reporting tools that drive informed decisions.</p>
-      </div>
-
-      <!-- Card 6 -->
-      <div class="why-card" data-animate="fade-up" data-delay="1000">
-        <div class="why-icon">
-          <!-- Connected nodes animation -->
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="16" cy="32" r="5" fill="#007bff">
-              <animate attributeName="r" values="5;7;5" dur="1.6s" repeatCount="indefinite" />
-            </circle>
-            <circle cx="48" cy="32" r="5" fill="#FF6B35">
-              <animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.8s" repeatCount="indefinite" />
-            </circle>
-            <line x1="16" y1="32" x2="48" y2="32" stroke="#007bff" stroke-width="3">
-              <animate attributeName="stroke-dasharray" values="0,70;70,0" dur="3s" repeatCount="indefinite" />
-            </line>
-          </svg>
-        </div>
-        <h3>24/7 IT Support</h3>
-        <p>Our expert technicians are available around the clock to resolve issues, manage systems, and ensure business continuity.</p>
-      </div>
-    </div>
   </div>
-</section>
 
+  <!-- 🔹 Hero Stats Bar -->
+    <div class="hero-stats" id="stats">
+      <div class="container stats-card" data-animate="fade-up">
+        <div class="stat-item">
+          <i class='bx bx-briefcase-alt-2 stat-icon'></i>
+          <span class="stat-number" data-target="80" data-suffix="+">0</span>
+          <p class="stat-label">Projects Completed</p>
+        </div>
+        <div class="stat-item">
+          <i class='bx bx-happy-heart-eyes stat-icon'></i>
+          <span class="stat-number" data-target="50" data-suffix="+">0</span>
+          <p class="stat-label">Happy Clients</p>
+        </div>
+        <div class="stat-item">
+          <i class='bx bx-calendar-check stat-icon'></i>
+          <span class="stat-number" data-target="5" data-suffix="+">0</span>
+          <p class="stat-label">Years of Experience</p>
+        </div>
+        <div class="stat-item">
+          <i class='bx bx-support stat-icon'></i>
+          <span class="stat-number" data-target="24" data-suffix="/7">0</span>
+          <p class="stat-label">Support Availability</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <footer id="footer" class="footer-section">
-    <div class="footer-overlay"></div>
-    <div class="footer-glow"></div>
+  <section id="about-novasphere" class="capabilities-section">
+    <div class="container capabilities-grid">
 
-    <div class="container footer-container">
-      <div class="footer-grid">
-        
-        <!-- Column 1: Logo & About -->
-        <div class="footer-about" data-animate="fade-up">
-          <h2 class="footer-logo">
-            <span class="highlight">NovaSphere</span> IT Solutions
-          </h2>
-          <p class="footer-desc">
-            Your trusted partner for comprehensive enterprise IT services, digital transformation, 
-            and technology innovation. We deliver solutions that drive business growth and operational excellence.
-          </p>
-          <div class="footer-social">
-            <a href="#" class="social-link"><i class="bx bxl-linkedin"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-twitter"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-facebook"></i></a>
+      <!-- Visual Panel -->
+      <div class="capabilities-visual" data-animate="fade-up">
+        <span class="capabilities-badge">
+          <i class='bx bx-sitemap'></i> Enterprise IT Coordination
+        </span>
+
+        <div class="capabilities-orb">
+          <div class="orb-rays"></div>
+          <div class="orb-core">
+            <i class='bx bx-server'></i>
           </div>
         </div>
 
-        <!-- Column 2: Quick Links -->
-        <div class="footer-links" data-animate="fade-up" data-delay="200">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="{% url 'homepage' %}">Home</a></li>
-            <li><a href="{% url 'about' %}">About Us</a></li>
-            <li><a href="#how-we-do-it">Our Methodology</a></li>
-            <li><a href="#why-novasphere">Why Choose Us</a></li>
-            <li><a href="{% url 'contact' %}">Contact</a></li>
-          </ul>
+        <div class="capabilities-pills">
+          <span class="pill"><i class='bx bx-data'></i> Infrastructure</span>
+          <span class="pill"><i class='bx bx-shield-alt-2'></i> Cybersecurity</span>
+          <span class="pill"><i class='bx bx-cloud'></i> Cloud & Data</span>
+        </div>
+      </div>
+
+      <!-- Text Panel -->
+      <div class="capabilities-content" data-animate="fade-up" data-delay="200">
+        <span class="capabilities-overline">/ What Makes NovaSphere Different /</span>
+        <h2 class="capabilities-title">
+          Bridging technology and business outcomes.
+        </h2>
+
+        <div class="capabilities-details">
+          <p class="capabilities-desc">
+            NovaSphere IT Solutions brings infrastructure, security, and custom software together
+            under one strategic partner, so every technology decision translates directly into
+            measurable business results — uptime, efficiency, and growth.
+          </p>
+          <a href="{% url 'about' %}" class="capabilities-cta">
+            Explore Solutions <i class='bx bx-right-arrow-alt'></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 🔹 Our Solutions Carousel -->
+  <section id="our-solutions" class="solutions-section">
+    <div class="container solutions-header" data-animate="fade-up">
+      <span class="solutions-overline">/ Solutions /</span>
+      <h2 class="solutions-title">Our solutions.</h2>
+    </div>
+
+    <div class="container solutions-carousel" data-animate="fade-up" data-delay="200">
+      <div class="solutions-track">
+
+        <!-- Slide 1: ICT Consultancy -->
+        <div class="solution-slide active" data-index="0">
+          <div class="solution-info">
+            <h3 class="solution-name">ICT Consultancy &amp; Support</h3>
+            <p class="solution-desc">
+              Strategic technology advisory and hands-on IT support that keeps your
+              infrastructure secure, reliable, and ready to scale.
+            </p>
+            <ul class="solution-benefits">
+              <li>Minimizes operational disruption</li>
+              <li>Extends the life of existing systems</li>
+              <li>Keeps your team mission-ready</li>
+            </ul>
+          </div>
+
+          <a href="{% url 'IT_support' %}" class="solution-visual">
+            <img src="{% static 'images/optimized/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai.webp' %}"
+                 loading="lazy" alt="ICT Consultancy & Support">
+            <div class="solution-overlay"></div>
+            <div class="solution-stats">
+              <div class="solution-stat-card">
+                <div class="stat-card-head">
+                  <span>Avg. response time</span>
+                  <i class='bx bx-dots-horizontal-rounded'></i>
+                </div>
+                <p class="stat-card-value">2 hrs</p>
+              </div>
+              <div class="solution-stat-card">
+                <div class="stat-card-head">
+                  <span>Client uptime</span>
+                  <i class='bx bx-dots-horizontal-rounded'></i>
+                </div>
+                <p class="stat-card-value">99.8%</p>
+              </div>
+            </div>
+          </a>
         </div>
 
-        <!-- Column 3: Services -->
-        <div class="footer-links" data-animate="fade-up" data-delay="400">
-          <h3>Our Services</h3>
-          <ul>
-            <li><a href="{% url 'IT_support' %}">ICT Consultancy</a></li>
-            <li><a href="{% url 'software' %}">Software & Systems</a></li>
-            <li><a href="{% url 'ussd' %}">USSD Solutions</a></li>
-            <li><a href="{% url 'SMS' %}">Bulk SMS Solutions</a></li>
-            <li><a href="{%url 'shortcode' %}">ShortCodes</a></li>
-            <li><a href="{% url 'IOT' %}">IoT Integration</a></li>
-          </ul>
+        <!-- Slide 2: Software & Systems -->
+        <div class="solution-slide" data-index="1">
+          <div class="solution-info">
+            <h3 class="solution-name">Custom Software &amp; Systems</h3>
+            <p class="solution-desc">
+              Enterprise applications and web platforms engineered around your exact
+              workflows, built to scale as your business grows.
+            </p>
+            <ul class="solution-benefits">
+              <li>Built around your exact workflow</li>
+              <li>Scales as your business grows</li>
+              <li>Integrates with existing systems</li>
+            </ul>
+          </div>
+
+          <a href="{% url 'software' %}" class="solution-visual">
+            <img src="{% static 'images/optimized/v627-aew-47-technologybackground.webp' %}"
+                 loading="lazy" alt="Custom Software & Systems">
+            <div class="solution-overlay"></div>
+            <div class="solution-stats">
+              <div class="solution-stat-card">
+                <div class="stat-card-head">
+                  <span>Projects delivered</span>
+                  <i class='bx bx-dots-horizontal-rounded'></i>
+                </div>
+                <p class="stat-card-value">80+</p>
+              </div>
+              <div class="solution-stat-card">
+                <div class="stat-card-head">
+                  <span>On-time delivery</span>
+                  <i class='bx bx-dots-horizontal-rounded'></i>
+                </div>
+                <p class="stat-card-value">96%</p>
+              </div>
+            </div>
+          </a>
         </div>
 
-        <!-- Column 4: Contact -->
-        <div class="footer-contact" data-animate="fade-up" data-delay="600">
-          <h3>Contact Info</h3>
-          <p><i class="bx bx-map"></i> Mpaka Plaza, Mpaka Road, Nairobi, Kenya</p>
-          <p><i class="bx bx-phone"></i> +254 714 937 625</p>
-          <p><i class="bx bx-phone"></i> +254 718 040 905</p>
-          <p><i class="bx bx-envelope"></i> info@novasphereitsolutions.co.ke</p>
-          <p><i class="bx bx-time-five"></i> Mon - Fri: 8:00am – 6:00pm</p>
-          <p><i class="bx bx-time-five"></i> Sat: 9:00am – 1:00pm</p>
+        <!-- Slide 3: Bulk SMS -->
+        <div class="solution-slide" data-index="2">
+          <div class="solution-info">
+            <h3 class="solution-name">Bulk SMS Solutions</h3>
+            <p class="solution-desc">
+              Reach customers instantly with branded, high-deliverability messaging and
+              automated transactional alerts at scale.
+            </p>
+            <ul class="solution-benefits">
+              <li>Reaches customers instantly</li>
+              <li>Branded Sender IDs</li>
+              <li>Automated alerts &amp; campaigns</li>
+            </ul>
+          </div>
+
+          <a href="{% url 'SMS' %}" class="solution-visual">
+            <img src="{% static 'images/optimized/bulk2.webp' %}"
+                 loading="lazy" alt="Bulk SMS Solutions">
+            <div class="solution-overlay"></div>
+            <div class="solution-stats">
+              <div class="solution-stat-card">
+                <div class="stat-card-head">
+                  <span>Messages delivered</span>
+                  <i class='bx bx-dots-horizontal-rounded'></i>
+                </div>
+                <p class="stat-card-value">10M+/mo</p>
+              </div>
+              <div class="solution-stat-card">
+                <div class="stat-card-head">
+                  <span>Delivery rate</span>
+                  <i class='bx bx-dots-horizontal-rounded'></i>
+                </div>
+                <p class="stat-card-value">98.5%</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Slide 4: Short Codes -->
+        <div class="solution-slide" data-index="3">
+          <div class="solution-info">
+            <h3 class="solution-name">Premium Short Codes</h3>
+            <p class="solution-desc">
+              Memorable short codes with custom keyword routing for voting, surveys,
+              and automated revenue-share billing.
+            </p>
+            <ul class="solution-benefits">
+              <li>Memorable 4–5 digit numbers</li>
+              <li>Custom keyword routing</li>
+              <li>Automated revenue share</li>
+            </ul>
+          </div>
+
+          <a href="{% url 'shortcode' %}" class="solution-visual">
+            <img src="{% static 'images/optimized/shortcode1.webp' %}"
+                 loading="lazy" alt="Premium Short Codes">
+            <div class="solution-overlay"></div>
+            <div class="solution-stats">
+              <div class="solution-stat-card">
+                <div class="stat-card-head">
+                  <span>Active short codes</span>
+                  <i class='bx bx-dots-horizontal-rounded'></i>
+                </div>
+                <p class="stat-card-value">25+</p>
+              </div>
+              <div class="solution-stat-card">
+                <div class="stat-card-head">
+                  <span>Uptime</span>
+                  <i class='bx bx-dots-horizontal-rounded'></i>
+                </div>
+                <p class="stat-card-value">99.9%</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Index + Nav -->
+      <div class="solutions-side">
+        <span class="solutions-index"><span class="index-current">01</span>.</span>
+        <div class="solutions-nav">
+          <button type="button" class="solutions-prev" aria-label="Previous solution">
+            <i class='bx bx-chevron-left'></i>
+          </button>
+          <button type="button" class="solutions-next" aria-label="Next solution">
+            <i class='bx bx-chevron-right'></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  Our Benefits -->
+  <section id="our-benefits" class="benefits-section">
+    <div class="container benefits-header" data-animate="fade-up">
+      <div class="benefits-heading">
+        <span class="benefits-overline">/ NovaSphere Benefits /</span>
+        <h2 class="benefits-title">Our benefits.</h2>
+      </div>
+      <a href="{% url 'contact' %}" class="benefits-cta">Work with us</a>
+    </div>
+
+    <div class="container benefits-grid">
+
+      <!-- Card 1: Scalable Architecture -->
+      <div class="benefit-card" data-animate="fade-up">
+        <div class="benefit-visual">
+          <div class="mock-stats-row">
+            <div class="mock-stat-card">
+              <div class="mock-stat-head">
+                <span>Active systems</span>
+                <i class='bx bx-dots-horizontal-rounded'></i>
+              </div>
+              <p class="mock-stat-value">120+</p>
+              <span class="mock-stat-delta up">+18% <small>vs last month</small></span>
+            </div>
+            <div class="mock-stat-card">
+              <div class="mock-stat-head">
+                <span>Open tickets</span>
+                <i class='bx bx-dots-horizontal-rounded'></i>
+              </div>
+              <p class="mock-stat-value">6</p>
+              <span class="mock-stat-delta down">-12% <small>vs last month</small></span>
+            </div>
+          </div>
+          <div class="mock-status-bar">
+            <div>
+              <p class="mock-status-title">Network integrity status</p>
+              <span class="mock-status-sub">Uptime monitor</span>
+            </div>
+            <span class="mock-status-btn">Connect</span>
+          </div>
+        </div>
+        <h3 class="benefit-title">Scalable Architecture</h3>
+        <p class="benefit-desc">
+          Infrastructure designed to grow with you — from a single office to
+          multi-branch operations — without costly re-platforming.
+        </p>
+      </div>
+
+      <!-- Card 2: Real-Time Insights -->
+      <div class="benefit-card" data-animate="fade-up" data-delay="200">
+        <div class="benefit-visual">
+          <p class="mock-donut-title">Service distribution</p>
+          <div class="mock-donut-wrap">
+            <div class="mock-donut"></div>
+            <ul class="mock-donut-legend">
+              <li><span class="dot dot-1"></span>45% Infrastructure</li>
+              <li><span class="dot dot-2"></span>25% Software</li>
+              <li><span class="dot dot-3"></span>20% Security</li>
+              <li><span class="dot dot-4"></span>10% Support</li>
+            </ul>
+          </div>
+        </div>
+        <h3 class="benefit-title">Real-Time Insights</h3>
+        <p class="benefit-desc">
+          Live dashboards turn scattered system data into clear, actionable
+          reporting your team can act on immediately.
+        </p>
+      </div>
+
+      <!-- Card 3: Trusted Support -->
+      <div class="benefit-card" data-animate="fade-up" data-delay="400">
+        <div class="benefit-visual">
+          <div class="mock-chat">
+            <div class="mock-bubble mock-bubble--in">
+              Hi Alex, can NovaSphere monitor our servers and network security at the same time?
+            </div>
+            <div class="mock-bubble mock-bubble--out">
+              <span class="mock-bubble-time">09:41</span>
+              Hi Grace — yes, our unified dashboard tracks both, with real-time alerts and automated response.
+            </div>
+            <div class="mock-bubble mock-bubble--in">
+              Great, can it also integrate with our ticketing system?
+            </div>
+          </div>
+        </div>
+        <h3 class="benefit-title">Trusted Support</h3>
+        <p class="benefit-desc">
+          A dedicated team on call around the clock, ready to resolve issues
+          before they impact your business.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 🔹 Call To Action -->
+  <section id="cta-section" class="cta-section">
+    <div class="cta-banner">
+      <img src="{% static 'images/optimized/v617batch2-bb-01-technology.webp' %}"
+           loading="lazy" alt="NovaSphere IT Solutions" class="cta-bg">
+      <div class="cta-overlay"></div>
+
+      <div class="container cta-top" data-animate="fade-up">
+        <span class="cta-overline">/ Get In Touch /</span>
+        <h2 class="cta-title">Be part of a smarter, more secure future.</h2>
+        <a href="{% url 'contact' %}" class="cta-btn">
+          Get In Touch <i class='bx bx-right-arrow-alt'></i>
+        </a>
+      </div>
+
+      <div class="container cta-bottom" data-animate="fade-up" data-delay="200">
+        <p class="cta-subtitle">
+          Partner with NovaSphere IT Solutions to modernize your infrastructure,
+          secure your data, and unlock new operational efficiency for your business.
+        </p>
+        <div class="cta-socials">
+          <a href="https://www.facebook.com/share/183QdjAYZs/" target="_blank" class="cta-social-btn">Facebook</a>
+          <a href="https://x.com/Novasphereit1" target="_blank" class="cta-social-btn">X (Twitter)</a>
+          <a href="https://www.linkedin.com/company/novasphere-it-solutions-ltd/" target="_blank" class="cta-social-btn">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 FAQs -->
+  <section id="faqs" class="faq-section">
+    <div class="container faq-container">
+      <div class="faq-header" data-animate="fade-up">
+        <span class="faq-overline">/ FAQs /</span>
+        <h2 class="faq-title">Frequently asked questions.</h2>
+      </div>
+
+      <div class="faq-list" data-animate="fade-up" data-delay="200">
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">01.</span>
+            <span class="faq-question-text">How quickly can you respond to IT support requests?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Our support team typically responds within minutes during business hours, and critical issues are triaged immediately through our 24/7 support line to keep your operations running.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">02.</span>
+            <span class="faq-question-text">Do you work with businesses that already have an in-house IT team?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely. We regularly partner with in-house teams to extend capacity, provide specialist expertise, or manage specific projects like security audits, migrations, or system integrations.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">03.</span>
+            <span class="faq-question-text">How secure are the solutions you implement?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Security is built into every solution from the ground up, following industry best practices and compliance frameworks, with ongoing monitoring to protect your data and infrastructure.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">04.</span>
+            <span class="faq-question-text">Can your solutions scale as our business grows?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, every system we design is built with scalability in mind, so your infrastructure, software, and support can grow alongside your business without costly rework.</p>
+          </div>
         </div>
 
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <p>© {% now "Y" %} NovaSphere IT Solutions. All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Icon (Bottom Left) -->
-  <a href="https://wa.me/254714937625" target="_blank" 
-     id="whatsapp-float" 
-     class="floating-icon whatsapp">
-    <i class='bx bxl-whatsapp'></i>
-  </a>
-
-
-
-  <!-- JavaScript -->
-  <script src="{% static 'Sphere/js/main1.js' %}"></script>
-  
-  <!-- Django-specific JavaScript -->
-  <script>
-    // Django CSRF token setup for AJAX
-    const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
-    
-    // Django static URL
-    const staticUrl = "{% static '' %}";
-    
-    // Django URLs (you can add more as needed)
-    const urls = {
-      contact: "{% url 'contact' %}",
-      homepage: "{% url 'homepage' %}"
-    };
-  </script>
-</body>
-</html>
+  </section>
+{% endblock %}

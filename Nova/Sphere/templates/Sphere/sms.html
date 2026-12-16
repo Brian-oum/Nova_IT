@@ -1,307 +1,296 @@
+{% extends "Sphere/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}NovaSphere IT Solutions | Enterprise Bulk SMS Solutions & API Gateways{% endblock %}</title>
 
-  <meta name="description" content="NovaSphere IT Solutions provides high-throughput Bulk SMS marketing, automated transactional notifications, and secure SMS API gateways across Africa.">
-  <meta name="keywords" content="Bulk SMS Kenya, SMS gateway API, transactional SMS, SMS marketing, enterprise mobile communication, digital transformation">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="NovaSphere IT Solutions">
-  <link rel="canonical" href="https://novasphereitsolutions.co.ke/">
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+{% block title %}Bulk SMS Kenya | High-Deliverability SMS Gateway & API | NovaSphere IT Solutions{% endblock %}
+{% block meta_description %}Send high-volume transactional and marketing SMS across Kenya with NovaSphere's Bulk SMS platform — instant delivery, branded sender IDs, API integration, and real-time analytics.{% endblock %}
+{% block meta_keywords %}bulk SMS Kenya, SMS gateway API Kenya, transactional SMS Nairobi, SMS marketing Africa, enterprise SMS platform Kenya{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/bulk-sms/{% endblock %}
 
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+{% block og_title %}Bulk SMS Kenya | High-Deliverability SMS Gateway & API | NovaSphere IT Solutions{% endblock %}
+{% block og_description %}NovaSphere's Bulk SMS platform delivers high-throughput marketing and transactional messages across Kenya with branded sender IDs, robust API, and real-time reporting.{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke/bulk-sms/{% endblock %}
+{% block og_image %}https://novasphereitsolutions.co.ke/static/images/og-sms.jpg{% endblock %}
 
-  <!-- Box Icons-->
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+{% block twitter_title %}Bulk SMS Kenya | High-Deliverability SMS Gateway & API | NovaSphere IT Solutions{% endblock %}
+{% block twitter_description %}NovaSphere's Bulk SMS platform delivers high-throughput marketing and transactional messages across Kenya with branded sender IDs, robust API, and real-time reporting.{% endblock %}
+{% block twitter_image %}https://novasphereitsolutions.co.ke/static/images/og-sms.jpg{% endblock %}
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="{% static 'Sphere/css/style1.css' %}" />
-  <link rel="icon" href="{% static 'Sphere/images/logo.jpg' %}" type="image/x-icon" />
-</head>
-<body>
+{% block schema %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Bulk SMS Gateway & API",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "NovaSphere IT Solutions",
+    "url": "https://novasphereitsolutions.co.ke/"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Kenya"
+  },
+  "name": "Bulk SMS API & Messaging Solutions",
+  "description": "High-deliverability bulk SMS gateway and API services with two-way messaging for Kenyan businesses.",
+  "url": "https://novasphereitsolutions.co.ke/bulk-sms/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://novasphereitsolutions.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Solutions",
+      "item": "https://novasphereitsolutions.co.ke/solutions/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Bulk SMS Solutions",
+      "item": "https://novasphereitsolutions.co.ke/bulk-sms/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does bulk SMS actually cost in Kenya?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pricing is driven mainly by your monthly volume and destination network. Market rates for Kenyan bulk SMS commonly range from roughly KES 0.25 to just over KES 1 per message, with heavier senders unlocking meaningfully lower per-message rates. Rather than quote a flat number, we scope pricing to your expected volume and message mix (transactional vs promotional) so you're not overpaying for capacity you won't use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to register a sender ID, and how long does that take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes \u2014 to send from your business name instead of a long shared number, you register a custom alphanumeric sender ID separately with each network (Safaricom, Airtel, Telkom). This is a one-time registration per network, regulated by CAK, and typically takes a few business days once submitted. A registered sender ID is worth the wait: recognisable senders see noticeably better open and response rates than messages from unfamiliar numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the compliance rules I need to follow for SMS marketing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under Kenya's Data Protection Act (2019) and CAK guidelines, you need explicit consent before adding a number to a marketing list, a clear opt-out on every promotional message that you honour permanently once used, and promotional sends are restricted to daytime hours (broadly 7am-8pm). We build these safeguards into your messaging setup by default rather than leaving compliance to chance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the SMS platform integrate with the systems I already use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our SMS API integrates with CRMs, e-commerce platforms, ERPs and custom-built applications via REST endpoints, with sample code and developer support to speed up integration. We also support two-way SMS, so customers can reply to confirm bookings, respond to surveys, or opt out \u2014 not just receive one-way broadcasts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What delivery rates should I expect, and can I track them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Delivery depends on network routing, message type and how well the sender ID is recognised, but reliable routes to Safaricom, Airtel and Telkom typically achieve strong deliverability with most messages read within minutes of arrival. You get real-time delivery reports per message so you can monitor performance and troubleshoot any network-specific delivery issues quickly."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
 
+{% block content %}
+<!-- 🔹 Hero Section -->
+<section class="about-hero" id="solution-hero">
+    <img src="{% static 'images/optimized/bulk1.webp' %}" loading="lazy" alt="Bulk SMS Solutions" class="about-hero-bg">
+    <div class="about-hero-overlay"></div>
 
-  <!-- 🔹 Subheader -->
-  <div class="subheader">
-    <div class="container subheader-content">
-      <div class="left-info">
-        <span>
-          <i class='bx bx-phone'></i> 
-          <a href="tel:+254714937625">+254 714 937 625</a> |
-          <a href="tel:+254 718 040 905">+254 718 040 905</a>
-        </span>
-        <span>
-          <i class='bx bx-envelope'></i> 
-          <a href="mailto:info@novasphereitsolutions.co.ke">info@novasphereitsolutions.co.ke</a>
-        </span>
-        <span>
-          <i class='bx bx-map'></i> 
-          <a href="https://www.google.com/maps?q=Nairobi,Kenya" target="_blank">Nairobi, Kenya</a>
-        </span>
+    <div class="container about-hero-top" data-animate>
+      <span class="about-hero-eyebrow">/ Bulk SMS Solutions /</span>
+    </div>
+
+    <div class="container about-hero-bottom" data-animate>
+      <div class="about-hero-left">
+        <div class="about-hero-mv">
+          <h1 class="about-hero-title">Bulk SMS Solutions & API Integration</h1>
+          <p class="about-hero-desc">
+            NovaSphere IT Solutions provides high-performance, robust bulk SMS solutions tailored to match the scale of growing enterprises, schools, financial institutions, and retail brands, driving instant engagement, alerts, and automated transactional messages.
+          </p>
+        </div>
+
+        <div class="about-hero-mv">
+          <h2 class="about-hero-subtitle">How We Deliver It</h2>
+          <p class="about-hero-desc">
+            Whether you need to launch targeted promotional campaigns, issue critical verification OTPs, or sync automated system alerts, our developer-friendly APIs and web dashboard keep your customer communications flowing seamlessly with high deliverability rates.
+          </p>
+        </div>
       </div>
-      <div class="right-socials">
-        <a href="#"><i class='bx bxl-facebook'></i></a>
-        <a href="#"><i class='bx bxl-twitter'></i></a>
-        <a href="#"><i class='bx bxl-instagram'></i></a>
-        <a href="#"><i class='bx bxl-linkedin'></i></a>
+
+      <div class="about-hero-right">
+        <div class="about-hero-item">Reaches customers instantly, even without internet access</div>
+        <div class="about-hero-item">Builds brand recognition through a registered sender ID</div>
+        <div class="about-hero-item">Plugs straight into the CRM or app you already run</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 🔹 Main Header -->
-  <header class="main-header">
-    <div class="container header-content">
-      <div class="logo">
-        <a href="{% url 'homepage' %}">
-          <img src="{% static 'Sphere/images/logo.jpg' %}" alt="NovaSphere IT Solutions">
-          <span class="logo-text">NovaSphere</span>
+  <!-- 🔹 What This Solution Covers -->
+  <section class="values-section" id="solution-coverage">
+    <div class="container">
+      <div class="values-header" data-animate>
+        <span class="values-overline">/ What We Cover /</span>
+        <h2 class="values-title">Where our bulk SMS expertise applies.</h2>
+      </div>
+
+      <div class="values-grid" data-animate>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-purchase-tag-alt'></i></div>
+          <h3>Branded Sender IDs</h3>
+          <p>Build instant brand authority by sending text messages customized with your business or organization name.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-code-alt'></i></div>
+          <h3>Developer-Friendly APIs</h3>
+          <p>Integrate our fast, secure HTTP/REST APIs directly into your custom apps, websites, CRMs, or core systems in minutes.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-time-five'></i></div>
+          <h3>Scheduled & Automated Campaigns</h3>
+          <p>Queue up broadcast marketing notifications or run real-time milestone messaging to perfectly match target timelines.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-bar-chart-square'></i></div>
+          <h3>Live Delivery Reports</h3>
+          <p>Track delivery status ratios, click rates, and timestamp logs instantly with comprehensive analytical tools.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-conversation'></i></div>
+          <h3>Two-Way SMS & Customer Replies</h3>
+          <p>Let customers reply to confirm bookings, respond to surveys, or opt out, not just receive one-way broadcasts.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-lock-alt'></i></div>
+          <h3>OTP & Transactional Messaging</h3>
+          <p>Fast, reliable delivery of verification codes, alerts, and system notifications your business depends on.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Call To Action -->
+  <section id="cta-section" class="cta-section">
+    <div class="cta-banner">
+      <img src="{% static 'images/optimized/bulk1.webp' %}"
+           loading="lazy" alt="Bulk SMS Solutions" class="cta-bg">
+      <div class="cta-overlay"></div>
+
+      <div class="container cta-top" data-animate="fade-up">
+        <span class="cta-overline">/ Get In Touch /</span>
+        <h2 class="cta-title">Ready to reach thousands of customers instantly?</h2>
+        <a href="{% url 'contact' %}" class="cta-btn">
+          Get In Touch <i class='bx bx-right-arrow-alt'></i>
         </a>
       </div>
-      <!-- 🔹 Mobile Hamburger Menu -->
-      <div class="menu-toggle" id="menu-toggle">
-        <i class='bx bx-menu'></i>
-      </div>
 
-      <!-- 🔹 Navigation Menu -->
-      <nav class="navbar" id="navbar">
-        <ul>
-          <li><a href="{% url 'homepage' %}">Home</a></li>
-          <li><a href="{% url 'about' %}">About Us</a></li>
-          <li class="dropdown">
-            <a href="#">Solutions<i class='bx bx-chevron-down'></i></a>
-            <div class="mega-menu">
-              <div class="mega-column">
-                <h4>Our Solutions</h4>
-                  <a href="{% url 'IT_support' %}">ICT Consultancy</a>
-                  <a href="{% url 'software' %}">Software & Systems</a>
-                  <a href="{% url 'ussd' %}">USSD Solutions</a>
-                  <a href="{% url 'SMS' %}">Bulk SMS Solutions</a>
-                  <a href="{%url 'shortcode' %}">ShortCodes</a>
-                  <a href="{% url 'AI' %}">AI & Machine Learning Development</a>
-                  <a href="{% url 'IOT' %}">IoT Integration</a>
-              </div>
-            </div>
-          </li>
-          <li><a href="{% url 'events' %}">ICT Events</a></li>
-          <li><a href="{% url 'contact' %}">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- 🔹 Hero Section -->
-  <section class="hzn-info" id="hzn-intro">
-    <div class="hzn-bg-layer"></div>
-    <div class="hzn-container">
-      <div class="hzn-header" data-animate>
-        <h2 class="hzn-title"><i class='bx bx-comment-detail'></i> Bulk SMS Solutions & API Integration</h2>
-        <p class="hzn-subtitle">
-          Drive instant engagement, alerts, and automated transactional messages directly to your customers' mobile phones with high deliverability rates.
+      <div class="container cta-bottom" data-animate="fade-up" data-delay="200">
+        <p class="cta-subtitle">
+          Whether you need to send urgent system alerts, verification OTPs, or localized marketing broadcasts, our high-throughput gateways are built to deliver. Let's configure your custom portal.
         </p>
-        <span class="hzn-line"></span>
-      </div>
-
-      <div class="hzn-content-grid" data-animate>
-        <div class="hzn-text">
-          <p>
-            <strong>NovaSphere IT Solutions</strong> provides high-performance, robust <strong>Bulk SMS solutions</strong> tailored to match the scale of growing enterprises, schools, financial institutions, and retail brands.
-          </p>
-          <p>
-            Whether you need to launch targeted promotional text campaigns, issue critical verification OTPs, or sync automated system alerts, our developer-friendly APIs and user-friendly web dashboard keep your customer communications flowing seamlessly.
-          </p>
-        </div>
-
-        <div class="hzn-image">
-          <img src="{% static 'Sphere/images/bulk1.webp' %}"  alt="Bulk SMS Solutions" style="height: 450px;">
-        </div>
-      </div>
-
-      <div class="hzn-divider" data-animate>
-        <i class='bx bx-dots-horizontal-rounded'></i>
-      </div>
-
-      <div class="hzn-choose" id="hzn-why" data-animate>
-        <h3><i class='bx bx-message-square-dots'></i> Why Choose Our Bulk SMS Services</h3>
-        <p class="hzn-lead">
-          Reliable messaging channels, direct carrier partnerships, and smart routing algorithms designed to maximize delivery speed.
-        </p>
-
-        <div class="hzn-features">
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-purchase-tag-alt'></i>
-            <h4>Branded Sender IDs</h4>
-            <p>Build instant brand authority by sending text messages customized with your business or organization name.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-code-alt'></i>
-            <h4>Developer-Friendly APIs</h4>
-            <p>Integrate our fast, secure HTTP/REST APIs directly into your custom apps, websites, CRMs, or core systems in minutes.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-time-five'></i>
-            <h4>Scheduled & Automated Campaigns</h4>
-            <p>Queue up broadcast marketing notifications or run real-time milestone messaging to perfectly match target timelines.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-bar-chart-square'></i>
-            <h4>Live Delivery Reports</h4>
-            <p>Track delivery status ratios, click rates, and timestamp logs instantly with comprehensive analytical tools.</p>
-          </div>
+        <div class="cta-socials">
+          <a href="https://www.facebook.com/share/183QdjAYZs/" target="_blank" class="cta-social-btn">Facebook</a>
+          <a href="https://x.com/Novasphereit1" target="_blank" class="cta-social-btn">X (Twitter)</a>
+          <a href="https://www.linkedin.com/company/novasphere-it-solutions-ltd/" target="_blank" class="cta-social-btn">LinkedIn</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 🔹 Added CTA Section -->
-<section class="hzn-cta-section" data-animate>
-  <div class="container hzn-cta-container">
-    <h3 style="color: #ffffff; font-size: 2.2rem; font-weight: 700; margin-bottom: 15px; letter-spacing: -0.5px;">
-      Ready to Reach Thousands of Customers Instantly?
-    </h3>
-    <p style="color: #94a3b8; font-size: 1.15rem; max-width: 650px; margin: 0 auto 35px auto; line-height: 1.6;">
-      Whether you need to send urgent system alerts, verification OTPs, or localized marketing broadcasts, our high-throughput gateways are built to deliver. Let's configure your custom portal.
-    </p>
-    <a href="{% url 'contact' %}" class="hzn-cta-btn">
-      <i class='bx bx-rocket'></i> Start Messaging Today
-    </a>
-  </div>
-</section>
-  <!-- 🔹 Bulk SMS Framework -->
-  <section class="hzn-telematics" id="hzn-telematics">
-    <div class="telematics-bg"></div>
-
-    <div class="container" data-animate>
-      <h2 class="telematics-title">
-        <i class='bx bx-paper-plane'></i> Our Messaging Framework <i class='bx bx-slider-alt'></i>
-      </h2>
-
-      <div class="telematics-grid">
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-user-plus'></i></div>
-          <h3>Setup & Customization</h3>
-          <ul>
-            <li><strong>Sender ID Registration:</strong> Whitelist custom brand names across regional mobile network operators.</li>
-            <li><strong>Portal Configurations:</strong> Creating administrative accounts and defining API secure token keys.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-data'></i></div>
-          <h3>List Management</h3>
-          <ul>
-            <li><strong>Contact Segments:</strong> Effortlessly import Excel/CSV files, manage opt-outs, and build clean user groups.</li>
-            <li><strong>Personalized Parameters:</strong> Use dynamic placeholders to embed unique names, balances, or codes automatically.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-shield-alt-2'></i></div>
-          <h3>Delivery Optimization</h3>
-          <ul>
-            <li><strong>Smart Routing:</strong> Redundant carrier gateways route traffic around network dropouts dynamically.</li>
-            <li><strong>High Concurrency:</strong> Robust infrastructure capable of scaling to process thousands of texts per second.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-support'></i></div>
-          <h3>Support & Auditing</h3>
-          <ul>
-            <li><strong>Message Logs:</strong> Auditing tools ensure tracking for all dispatched transactional histories.</li>
-            <li><strong>Technical Operations:</strong> 24/7 proactive monitoring keeps vital platform gateways functional and responsive.</li>
-          </ul>
-        </div>
+  <!-- 🔹 FAQs -->
+  <section id="faqs" class="faq-section">
+    <div class="container faq-container">
+      <div class="faq-header" data-animate="fade-up">
+        <span class="faq-overline">/ FAQs /</span>
+        <h2 class="faq-title">Bulk SMS questions, answered.</h2>
       </div>
-    </div>
-  </section>
 
- <footer id="footer" class="footer-section">
-    <div class="footer-overlay"></div>
-    <div class="footer-glow"></div>
+      <div class="faq-list" data-animate="fade-up" data-delay="200">
 
-    <div class="container footer-container">
-      <div class="footer-grid">
-        
-        <!-- Column 1: Logo & About -->
-        <div class="footer-about" data-animate="fade-up">
-          <h2 class="footer-logo">
-            <span class="highlight">NovaSphere</span> IT Solutions
-          </h2>
-          <p class="footer-desc">
-            Your trusted partner for comprehensive enterprise IT services, digital transformation, 
-            and technology innovation. We deliver solutions that drive business growth and operational excellence.
-          </p>
-          <div class="footer-social">
-            <a href="#" class="social-link"><i class="bx bxl-linkedin"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-twitter"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-facebook"></i></a>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">01.</span>
+            <span class="faq-question-text">How much does bulk SMS actually cost in Kenya?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Pricing is driven mainly by your monthly volume and destination network. Market rates for Kenyan bulk SMS commonly range from roughly KES 0.25 to just over KES 1 per message, with heavier senders unlocking meaningfully lower per-message rates. Rather than quote a flat number, we scope pricing to your expected volume and message mix (transactional vs promotional) so you're not overpaying for capacity you won't use.</p>
           </div>
         </div>
 
-        <!-- Column 2: Quick Links -->
-        <div class="footer-links" data-animate="fade-up" data-delay="200">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="{% url 'homepage' %}">Home</a></li>
-            <li><a href="{% url 'about' %}">About Us</a></li>
-            <li><a href="#how-we-do-it">Our Methodology</a></li>
-            <li><a href="#why-novasphere">Why Choose Us</a></li>
-            <li><a href="{% url 'contact' %}">Contact</a></li>
-          </ul>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">02.</span>
+            <span class="faq-question-text">Do I need to register a sender ID, and how long does that take?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes — to send from your business name instead of a long shared number, you register a custom alphanumeric sender ID separately with each network (Safaricom, Airtel, Telkom). This is a one-time registration per network, regulated by CAK, and typically takes a few business days once submitted. A registered sender ID is worth the wait: recognisable senders see noticeably better open and response rates than messages from unfamiliar numbers.</p>
+          </div>
         </div>
 
-        <!-- Column 3: Services -->
-        <div class="footer-links" data-animate="fade-up" data-delay="400">
-          <h3>Our Services</h3>
-          <ul>
-            <li><a href="{% url 'IT_support' %}">ICT Consultancy</a></li>
-            <li><a href="{% url 'software' %}">Software & Systems</a></li>
-            <li><a href="{% url 'ussd' %}">USSD Solutions</a></li>
-            <li><a href="{% url 'SMS' %}">Bulk SMS Solutions</a></li>
-            <li><a href="{%url 'shortcode' %}">ShortCodes</a></li>
-            <li><a href="{% url 'IOT' %}">IoT Integration</a></li>
-          </ul>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">03.</span>
+            <span class="faq-question-text">What are the compliance rules I need to follow for SMS marketing?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Under Kenya's Data Protection Act (2019) and CAK guidelines, you need explicit consent before adding a number to a marketing list, a clear opt-out on every promotional message that you honour permanently once used, and promotional sends are restricted to daytime hours (broadly 7am-8pm). We build these safeguards into your messaging setup by default rather than leaving compliance to chance.</p>
+          </div>
         </div>
 
-        <!-- Column 4: Contact -->
-        <div class="footer-contact" data-animate="fade-up" data-delay="600">
-          <h3>Contact Info</h3>
-          <p><i class="bx bx-map"></i> Mpaka Plaza, Mpaka Road, Nairobi, Kenya</p>
-          <p><i class="bx bx-phone"></i> +254 714 937 625</p>
-          <p><i class="bx bx-phone"></i> +254 718 040 905</p>
-          <p><i class="bx bx-envelope"></i> info@novasphereitsolutions.co.ke</p>
-          <p><i class="bx bx-time-five"></i> Mon - Fri: 8:00am – 6:00pm</p>
-          <p><i class="bx bx-time-five"></i> Sat: 9:00am – 1:00pm</p>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">04.</span>
+            <span class="faq-question-text">Can the SMS platform integrate with the systems I already use?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Our SMS API integrates with CRMs, e-commerce platforms, ERPs and custom-built applications via REST endpoints, with sample code and developer support to speed up integration. We also support two-way SMS, so customers can reply to confirm bookings, respond to surveys, or opt out — not just receive one-way broadcasts.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">05.</span>
+            <span class="faq-question-text">What delivery rates should I expect, and can I track them?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Delivery depends on network routing, message type and how well the sender ID is recognised, but reliable routes to Safaricom, Airtel and Telkom typically achieve strong deliverability with most messages read within minutes of arrival. You get real-time delivery reports per message so you can monitor performance and troubleshoot any network-specific delivery issues quickly.</p>
+          </div>
         </div>
 
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <p>© {% now "Y" %} NovaSphere IT Solutions. All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Icon (Bottom Left) -->
-  <a href="https://wa.me/254714937625" target="_blank" 
-     id="whatsapp-float" 
-     class="floating-icon whatsapp">
-    <i class='bx bxl-whatsapp'></i>
-  </a>
-
-
-
-  <!-- JavaScript -->
-  <script src="{% static 'Sphere/js/main1.js' %}"></script>
-</body>
-</html>
+  </section>
+{% endblock %}

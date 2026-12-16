@@ -1,0 +1,60 @@
+{% extends "Sphere/base.html" %}
+{% load static %}
+
+{% block title %}{{ post.title }} | NovaSphere IT Solutions Blog{% endblock %}
+{% block meta_description %}{{ post.excerpt }}{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/blog/{{ post.slug }}/{% endblock %}
+
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.excerpt }}{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke/blog/{{ post.slug }}/{% endblock %}
+{% block og_image %}{{ post.image.url }}{% endblock %}
+{% block og_type %}article{% endblock %}
+
+{% block content %}
+  <!-- 🔹 Article Hero -->
+  <section class="blog-detail-hero" id="blog-detail-hero">
+    <img src="{{ post.image.url }}" loading="lazy" alt="{{ post.title }}" class="blog-detail-hero-bg">
+    <div class="blog-detail-hero-overlay"></div>
+    <div class="container blog-detail-hero-content" data-animate>
+      <a href="{% url 'blog_list' %}" class="blog-back-link"><i class='bx bx-left-arrow-alt'></i> Back to Blog</a>
+      <span class="blog-badge">{{ post.get_category_display }}</span>
+      <h1 class="blog-detail-title">{{ post.title }}</h1>
+      <span class="blog-date">{{ post.published_date|date:"F j, Y"|upper }}</span>
+    </div>
+  </section>
+
+  <!-- 🔹 Article Body + Related Posts -->
+  <section class="blog-detail-section" id="blog-detail-body">
+    <div class="container" data-animate>
+      <div class="blog-detail-layout">
+
+        <div class="blog-detail-content">
+          {% if post.content %}
+            {{ post.content|safe }}
+          {% else %}
+            <p>{{ post.excerpt }}</p>
+          {% endif %}
+        </div>
+
+        {% if related_posts %}
+        <aside class="blog-detail-sidebar" aria-label="Related posts">
+          <span class="blog-sidebar-eyebrow">Related posts</span>
+          {% for related in related_posts %}
+          <a href="{% url 'blog_detail' related.slug %}" class="blog-sidebar-card">
+            <div class="blog-sidebar-card-image">
+              <img src="{{ related.image.url }}" alt="{{ related.title }}" loading="lazy">
+            </div>
+            <div class="blog-sidebar-card-text">
+              <h4>{{ related.title }}</h4>
+              <span class="blog-date">{{ related.published_date|date:"F j, Y"|upper }}</span>
+            </div>
+          </a>
+          {% endfor %}
+        </aside>
+        {% endif %}
+
+      </div>
+    </div>
+  </section>
+{% endblock %}

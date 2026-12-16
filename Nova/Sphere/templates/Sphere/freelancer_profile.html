@@ -1,0 +1,344 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ task.title }}  SWAS Tasks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+  :root {
+    --navy: #0a0f1e; --navy2: #111827; --accent: #00c2ff; --accent2: #0077b6;
+    --green: #00e096; --red: #ff5c5c; --yellow: #ffc107;
+    --text: #e2e8f0; --muted: #94a3b8; --card: #161f35; --border: rgba(0,194,255,0.12);
+  }
+   * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--navy); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; }
+  nav { background:rgba(10,15,30,0.97); border-bottom:1px solid var(--border); padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:70px; position:sticky; top:0; z-index:100; backdrop-filter:blur(12px); }
+    .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; color:#fff; text-decoration:none; }
+    .nav-logo span { color:var(--accent); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--accent); }
+    .nav-cta { display:flex; gap:0.75rem; }
+    .btn { padding:0.55rem 1.2rem; border-radius:6px; font-size:0.88rem; font-weight:600; cursor:pointer; text-decoration:none; transition:all 0.2s; font-family:'DM Sans',sans-serif; display:inline-block; border:none; }
+    .btn-primary { background:var(--accent); color:var(--navy); }
+    .btn-primary:hover { background:#00a8e0; }
+    .btn-outline { border:1px solid var(--accent); color:var(--accent); background:transparent; }
+    .btn-outline:hover { background:var(--accent); color:var(--navy); }
+    .btn-green { background:var(--green); color:var(--navy); }
+    .btn-green:hover { background:#00c47e; }
+    .btn-red { background:transparent; border:1px solid var(--red); color:var(--red); }
+    .btn-sm { padding:0.35rem 0.9rem; font-size:0.8rem; }
+    /* USER DROPDOWN COMPONENT */
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+  align-self: center;
+  margin-right: 0.5rem;
+}
+
+.dropdown-trigger {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.2s;
+}
+
+.dropdown-trigger:hover {
+  color: #fff;
+}
+
+.dropdown-trigger .chevron {
+  font-size: 0.6rem;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+
+/* Hover state interaction */
+.user-dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.user-dropdown:hover .dropdown-trigger .chevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu Container */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 160px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0;
+  margin-top: 0.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  z-index: 200;
+  
+  /* Smooth Fade & Slide Animation */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dropdown Items */
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  text-align: left;
+  border: none;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dropdown-item:hover {
+  background: rgba(0, 194, 255, 0.08);
+  color: var(--accent);
+}
+
+.dropdown-item.logout-btn {
+  color: var(--red);
+}
+
+.dropdown-item.logout-btn:hover {
+  background: rgba(255, 92, 92, 0.08);
+  color: var(--red);
+}
+
+.dropdown-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0.4rem 0;
+}
+
+.dropdown-form {
+  margin: 0;
+  padding: 0;
+}
+ 
+
+ .profile-layout { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; align-items: start; }
+  
+  /* LEFT SIDEBAR */
+  .profile-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+  .profile-card-main { text-align: center; }
+  
+  .profile-photo-wrapper { width: 130px; height: 130px; margin: 0 auto 1.2rem; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, var(--accent), var(--green)); }
+  .profile-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: var(--navy); }
+  .profile-photo-placeholder { width: 100%; height: 100%; border-radius: 50%; background: rgba(255,255,255,0.04); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: var(--muted); }
+
+  .profile-name { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 0.3rem; }
+  .profile-profession { color: var(--accent); font-size: 0.95rem; font-weight: 500; margin-bottom: 1rem; }
+  
+  /* RIGHT MAIN CONTENT */
+  .profile-main { display: flex; flex-direction: column; gap: 1.5rem; }
+  
+  /* CARDS & UTILITIES */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .card-title { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--accent); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.78rem; }
+  
+  .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .meta-box { background: rgba(0,194,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+  .meta-box .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+  .meta-box .value { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .meta-box .value.green { color: var(--green); }
+  .meta-box .value.yellow { color: var(--yellow); }
+
+  .profile-bio { color: var(--muted); line-height: 1.8; font-size: 0.95rem; }
+  
+  /* LINKS & BUTTONS */
+  .links-list { display: flex; flex-direction: column; gap: 0.75rem; width: 100%; margin-top: 0.5rem; }
+  .link-item { display: flex; align-items: center; gap: 0.6rem; color: var(--text); text-decoration: none; font-size: 0.88rem; padding: 0.6rem 0.8rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 6px; transition: all 0.2s; text-align: left; }
+  .link-item:hover { border-color: var(--accent); background: rgba(0,194,255,0.04); color: var(--accent); }
+  
+  .btn { padding: 0.55rem 1.2rem; border-radius: 6px; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; font-family: 'DM Sans', sans-serif; display: inline-block; border: none; text-align: center; }
+  .btn-primary { background: var(--accent); color: var(--navy); }
+  .btn-primary:hover { background: #00a8e0; }
+  .btn-outline { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
+  .btn-outline:hover { background: var(--accent); color: var(--navy); }
+  .btn-green { background: var(--green); color: var(--navy); }
+  .btn-green:hover { background: #00c47e; }
+  .btn-yellow { background: var(--yellow); color: var(--navy); }
+  .btn-yellow:hover { background: #e0a800; }
+
+  .education-block { background: rgba(255,255,255,0.02); border-left: 3px solid var(--accent); padding: 0.8rem 1.2rem; border-radius: 0 8px 8px 0; }
+  .education-title { font-weight: 600; color: #fff; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .education-inst { color: var(--muted); font-size: 0.88rem; }
+
+  @media(max-width: 768px) {
+    .profile-layout { grid-template-columns: 1fr; }
+  }
+</style>
+  </style>
+</head>
+<body>
+ 
+
+<nav>
+  <a href="{% url 'homepage' %}" class="nav-logo">Nova<span>Sphere</span></a>
+  
+  <ul class="nav-links">
+    <li><a href="{% url 'homepage' %}">Home</a></li>
+    <li><a href="{% url 'task_list' %}">Tasks</a></li>
+    <li><a href="{% url 'events' %}">Events</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    {% if user.is_authenticated %}
+    <div class="user-dropdown">
+      <button class="dropdown-trigger" type="button">
+        Hi, <strong>{{ user.username }}</strong> <span class="chevron">▼</span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="{% url 'freelancer_profile' user.username %}" class="dropdown-item">👤 View Profile</a>
+        <hr class="dropdown-divider">
+        <form action="{% url 'logout' %}" method="post" class="dropdown-form">
+        {% csrf_token %}
+           <button type="submit" class="dropdown-item logout-btn">🚪 Logout</button>
+        </form>
+      </div>
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="btn btn-outline btn-sm">Dashboard</a>
+    <a href="{% url 'post_task' %}" class="btn btn-primary btn-sm">Post Task</a>
+    {% else %}
+      <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Join Now</a>
+      <a href="{% url 'login' %}" class="btn btn-outline btn-sm">Login</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="container" style="max-width:1100px; margin: 2.5rem auto; padding: 0 5%;">
+  <div class="profile-layout">
+    
+    <div class="profile-sidebar">
+      <div class="card profile-card-main">
+        <div class="profile-photo-wrapper">
+          {% if profile.profile_photo %}
+            <img src="{{ profile.profile_photo.url }}" class="profile-photo" alt="Profile Photo">
+          {% else %}
+            <div class="profile-photo-placeholder">👤</div>
+          {% endif %}
+        </div>
+        
+        <div class="profile-name">{{ freelancer.get_full_name|default:freelancer.username }}</div>
+        <div class="profile-profession">{{ profile.profession|default:"Freelancer" }}</div>
+        
+        <div class="links-list">
+          {% if profile.portfolio %}
+            <a href="{{ profile.portfolio }}" target="_blank" class="link-item">🌐 Portfolio</a>
+          {% endif %}
+          
+          {% if profile.github %}
+            <a href="{{ profile.github }}" target="_blank" class="link-item">💻 GitHub</a>
+          {% endif %}
+          
+          {% if profile.linkedin %}
+            <a href="{{ profile.linkedin }}" target="_blank" class="link-item">🤝 LinkedIn</a>
+          {% endif %}
+        </div>
+
+        {% if user == freelancer %}
+          <div style="margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border);">
+            <a href="{% url 'edit_profile' %}" class="btn btn-yellow" style="width: 100%;">Edit Profile</a>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if profile.cv or profile.certificate %}
+      <div class="card">
+        <div class="card-title">Verified Documents</div>
+        <div class="links-list">
+          {% if profile.cv %}
+            <a href="{{ profile.cv.url }}" target="_blank" class="link-item" style="border-color: rgba(0,224,150,0.25); color: var(--green);">📄 Download CV</a>
+          {% endif %}
+          {% if profile.certificate %}
+            <a href="{{ profile.certificate.url }}" target="_blank" class="link-item" style="border-color: rgba(0,194,255,0.25); color: var(--accent);">📜 View Certificate</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="profile-main">
+      
+      <div class="card">
+        <div class="card-title">Platform Performance</div>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="label">Completed Jobs</div>
+            <div class="value green">{{ profile.completed_jobs|default:"0" }} Tasks</div>
+          </div>
+          <div class="meta-box">
+            <div class="label">Rating</div>
+            <div class="value yellow">⭐ {{ profile.rating|default:"0.0" }} / 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">About</div>
+        <div class="profile-bio">
+          {{ profile.bio|default:"No details provided yet."|linebreaksbr }}
+        </div>
+      </div>
+
+      {% if profile.skills %}
+      <div class="card">
+        <div class="card-title">Skills</div>
+        <div class="profile-bio">
+          {{ profile.skills }}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="card">
+        <div class="card-title">Experience & Education</div>
+        <div class="meta-grid" style="grid-template-columns: 1fr; gap: 1.25rem;">
+          
+          <div class="meta-box" style="display: flex; align-items: center; justify-content: space-between; padding: 1.1rem;">
+            <div>
+              <div class="label" style="margin-bottom: 0.1rem;">Track Record</div>
+              <div class="profile-bio" style="font-size: 0.88rem;">Years of Active Experience</div>
+            </div>
+            <div class="value green" style="font-size: 1.3rem;">{{ profile.years_of_experience|default:"0" }} Years</div>
+          </div>
+
+          {% if profile.highest_qualification or profile.institution %}
+          <div class="education-block">
+            <div class="label" style="font-size: 0.68rem; color: var(--accent); margin-bottom: 0.4rem;">Academic Profile</div>
+            <div class="education-title">{{ profile.highest_qualification|default:"Not Listed" }}</div>
+            <div class="education-inst">{{ profile.institution|default:"No Institution Specified" }}</div>
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+{% extends "Sphere/base.html" %}
+{% load static %}
+
+{% block title %}About NovaSphere IT Solutions | Our Mission, Values & Leadership Team{% endblock %}
+{% block meta_description %}Learn who we are at NovaSphere IT Solutions — our mission to empower African enterprises through technology, our core values, and the experienced team driving digital transformation from Nairobi, Kenya.{% endblock %}
+{% block meta_keywords %}about NovaSphere, IT company Kenya, technology company Nairobi, enterprise IT team Africa{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/about/{% endblock %}
+
+{% block og_title %}About NovaSphere IT Solutions | Our Mission, Values & Leadership Team{% endblock %}
+{% block og_description %}Discover the story behind NovaSphere IT Solutions — a Nairobi-based technology company empowering businesses across Africa with enterprise-grade IT services.{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke/about/{% endblock %}
+{% block og_image %}https://novasphereitsolutions.co.ke/static/images/og-about.jpg{% endblock %}
+
+{% block twitter_title %}About NovaSphere IT Solutions | Our Mission, Values & Leadership Team{% endblock %}
+{% block twitter_description %}Discover the story behind NovaSphere IT Solutions — a Nairobi-based technology company empowering businesses across Africa with enterprise-grade IT services.{% endblock %}
+{% block twitter_image %}https://novasphereitsolutions.co.ke/static/images/og-about.jpg{% endblock %}
+
+{% block content %}
+<!-- 🔹 About Hero -->
+  <section class="about-hero" id="about-hero">
+    <img src="{% static 'images/still-life-books-versus-technology.webp' %}" loading="lazy"
+         alt="NovaSphere IT Solutions team at work" class="about-hero-bg">
+    <div class="about-hero-overlay"></div>
+
+    <div class="container about-hero-top" data-animate>
+      <span class="about-hero-eyebrow">/ Who We Are /</span>
+    </div>
+
+    <div class="container about-hero-bottom" data-animate>
+      <div class="about-hero-left">
+        <div class="about-hero-mv">
+          <h1 class="about-hero-title">Our Mission</h1>
+          <p class="about-hero-desc">
+            To deliver cutting-edge IT solutions that empower businesses to achieve their full potential
+            through innovative technology, reliable services, and strategic partnerships that drive
+            digital transformation across East Africa.
+          </p>
+        </div>
+
+        <div class="about-hero-mv">
+          <h2 class="about-hero-subtitle">Our Vision</h2>
+          <p class="about-hero-desc">
+            To be East Africa's premier IT solutions provider, recognized for excellence in digital
+            innovation, trusted partnerships, and transformative technologies that shape the future
+            of business in the digital age.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-hero-right">
+        <div class="about-hero-item">Reduces operational downtime</div>
+        <div class="about-hero-item">Strengthens data security</div>
+        <div class="about-hero-item">Accelerates digital transformation</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Core Values -->
+  <section class="values-section" id="our-values">
+    <div class="container">
+      <div class="values-header" data-animate>
+        <span class="values-overline">/ Our Values /</span>
+        <h2 class="values-title">The values that drive everything we do.</h2>
+      </div>
+
+      <div class="values-grid" data-animate>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-bulb'></i></div>
+          <h3>Innovative Thinking</h3>
+          <p>We constantly push boundaries and embrace emerging technologies to deliver cutting-edge solutions that keep our clients ahead.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-user'></i></div>
+          <h3>Customer Focus</h3>
+          <p>Every solution we build starts with understanding our clients' goals, so we can deliver technology that truly serves their business.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-category'></i></div>
+          <h3>Agile Adaptation</h3>
+          <p>We adapt quickly to new challenges and technologies, ensuring our clients stay ahead in a fast-changing digital landscape.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-group'></i></div>
+          <h3>Collaborative Spirit</h3>
+          <p>We believe in the power of teamwork and strategic partnerships to achieve extraordinary results for our clients and community.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-bar-chart-alt-2'></i></div>
+          <h3>Continuous Improvement</h3>
+          <p>We consistently refine our processes and tools, ensuring our solutions grow smarter and more effective over time.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-gem'></i></div>
+          <h3>Relentless Excellence</h3>
+          <p>We strive for perfection in every project, delivering quality solutions that exceed expectations and set new standards.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Client Stories & Testimonials -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="testimonials-bg"></div>
+    <div class="container" data-animate>
+      <span class="testimonials-eyebrow">/ Client Stories /</span>
+      <h2 class="testimonials-title">What our clients say.</h2>
+
+      <div class="testimonial-slider">
+        <div class="testimonial-track">
+          {% if testimonials %}
+            {% for t in testimonials %}
+            <div class="testimonial-slide{% if forloop.first %} active{% endif %}">
+              <div class="testimonial-icon"><i class='bx bxs-quote-alt-left'></i></div>
+              <p class="testimonial-quote">&ldquo;{{ t.quote }}&rdquo;</p>
+              <div class="testimonial-author">
+                {% if t.photo %}
+                  <img src="{{ t.photo.url }}" alt="{{ t.client_name }}" class="testimonial-avatar" loading="lazy">
+                {% else %}
+                  <span class="testimonial-avatar testimonial-avatar-placeholder"><i class='bx bx-user'></i></span>
+                {% endif %}
+                <div class="testimonial-author-text">
+                  <span class="testimonial-name">{{ t.client_name }}</span>
+                  {% if t.client_role %}<span class="testimonial-role">{{ t.client_role }}</span>{% endif %}
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <!-- Placeholder shown until an admin adds testimonials in Django admin -->
+            <div class="testimonial-slide active">
+              <div class="testimonial-icon"><i class='bx bxs-quote-alt-left'></i></div>
+              <p class="testimonial-quote">&ldquo;NovaSphere transformed how our team manages IT operations. Their support is fast, reliable, and genuinely proactive.&rdquo;</p>
+              <div class="testimonial-author">
+                <span class="testimonial-avatar testimonial-avatar-placeholder"><i class='bx bx-user'></i></span>
+                <div class="testimonial-author-text">
+                  <span class="testimonial-name">Sample Client</span>
+                  <span class="testimonial-role">Operations Manager</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="testimonial-icon"><i class='bx bxs-quote-alt-left'></i></div>
+              <p class="testimonial-quote">&ldquo;From cloud migration to cybersecurity, NovaSphere delivered exactly what our business needed to scale confidently.&rdquo;</p>
+              <div class="testimonial-author">
+                <span class="testimonial-avatar testimonial-avatar-placeholder"><i class='bx bx-user'></i></span>
+                <div class="testimonial-author-text">
+                  <span class="testimonial-name">Sample Client</span>
+                  <span class="testimonial-role">Head of IT</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="testimonial-icon"><i class='bx bxs-quote-alt-left'></i></div>
+              <p class="testimonial-quote">&ldquo;Their team's responsiveness and technical depth make them one of the best IT partners we've worked with.&rdquo;</p>
+              <div class="testimonial-author">
+                <span class="testimonial-avatar testimonial-avatar-placeholder"><i class='bx bx-user'></i></span>
+                <div class="testimonial-author-text">
+                  <span class="testimonial-name">Sample Client</span>
+                  <span class="testimonial-role">CEO</span>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="testimonial-dots">
+          {% if testimonials %}
+            {% for t in testimonials %}
+            <button class="dot{% if forloop.first %} active{% endif %}" aria-label="Show testimonial {{ forloop.counter }}"></button>
+            {% endfor %}
+          {% else %}
+            <button class="dot active" aria-label="Show testimonial 1"></button>
+            <button class="dot" aria-label="Show testimonial 2"></button>
+            <button class="dot" aria-label="Show testimonial 3"></button>
+          {% endif %}
+        </div>
+      </div>
+      {% if not testimonials %}
+      <p class="admin-hint">Add testimonials in the Django admin to replace this sample content.</p>
+      {% endif %}
+    </div>
+  </section>
+
+
+  <!-- 🔹 Partners -->
+  <section class="hzn-clients" id="hzn-clients">
+    <div class="clients-bg"></div>
+    <div class="container" data-animate>
+      <h2 class="clients-title">Our Partners</h2>
+      <div class="clients-slider">
+        <div class="clients-track">
+          <div class="client-slide"><img src="{% static 'images/horizon.jpg' %}" loading="lazy" alt="Horizon" /></div>
+          <div class="client-slide"><img src="{% static 'images/energex.png' %}" loading="lazy" alt="Energex" /></div>
+          <div class="client-slide"><img src="{% static 'images/etsirbella.jpeg' %}" alt="Etsirbella" loading="lazy" /></div>
+          <div class="client-slide"><img src="{% static 'images/Dfl.jpg' %}" alt="DFL" loading="lazy" /></div>
+          <div class="client-slide"><img src="{% static 'images/mindchamps.jpeg' %}" loading="lazy" alt="MindChamps Events" /></div>
+          <div class="client-slide"><img src="{% static 'images/mindchamps_kitchen.jpeg' %}" loading="lazy" alt="MindChamps Kitchen" /></div>
+          <div class="client-slide"><img src="{% static 'images/geoken.png' %}" alt="Geoken" loading="lazy"/></div>
+          <div class="client-slide"><img src="{% static 'images/nike.jpg' %}" loading="lazy" alt="Nike" /></div>
+          <div class="client-slide"><img src="{% static 'images/fixkona.jpeg' %}" alt="FixKona Solutions" loading="lazy"/></div>
+        </div>
+      </div>
+      <div class="clients-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Blog / Latest News -->
+  <section class="blog-section" id="blog">
+    <div class="container" data-animate>
+      <div class="blog-header">
+        <span class="blog-eyebrow">/ Blog /</span>
+        <h2 class="blog-title">Our latest news.</h2>
+        <a href="{% url 'blog_list' %}" class="blog-view-all">View all articles <i class='bx bx-right-arrow-alt'></i></a>
+      </div>
+
+      {% if featured_post %}
+      <a href="{% url 'blog_detail' featured_post.slug %}" class="blog-featured">
+        <div class="blog-featured-image">
+          <img src="{{ featured_post.image.url }}" alt="{{ featured_post.title }}" loading="lazy">
+        </div>
+        <div class="blog-featured-content">
+          <h3>{{ featured_post.title }}</h3>
+          <p>{{ featured_post.excerpt }}</p>
+          <div class="blog-meta">
+            <span class="blog-badge">{{ featured_post.get_category_display }}</span>
+            <span class="blog-date">{{ featured_post.published_date|date:"F j, Y"|upper }}</span>
+          </div>
+        </div>
+      </a>
+      {% else %}
+      <!-- Placeholder shown until an admin adds a featured post in Django admin -->
+      <div class="blog-featured">
+        <div class="blog-featured-image">
+          <img src="{% static 'images/still-life-books-versus-technology.webp' %}" alt="Enterprise cybersecurity" loading="lazy">
+        </div>
+        <div class="blog-featured-content">
+          <h3>Strengthening cybersecurity for modern enterprises</h3>
+          <p>How layered defenses, real-time monitoring, and proactive incident response keep growing businesses secure and compliant.</p>
+          <div class="blog-meta">
+            <span class="blog-badge">Cybersecurity</span>
+            <span class="blog-date">SAMPLE POST</span>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="blog-divider"></div>
+      <div class="blog-grid">
+        {% if latest_posts %}
+          {% for post in latest_posts %}
+          <a href="{% url 'blog_detail' post.slug %}" class="blog-card">
+            <div class="blog-card-image">
+              <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
+            </div>
+            <h4>{{ post.title }}</h4>
+            <div class="blog-meta">
+              <span class="blog-badge">{{ post.get_category_display }}</span>
+              <span class="blog-date">{{ post.published_date|date:"F j, Y"|upper }}</span>
+            </div>
+          </a>
+          {% endfor %}
+        {% else %}
+          <div class="blog-card">
+            <div class="blog-card-image">
+              <img src="{% static 'images/still-life-books-versus-technology.webp' %}" alt="Cloud migration" loading="lazy">
+            </div>
+            <h4>Migrating to the cloud: a practical guide for growing businesses</h4>
+            <div class="blog-meta">
+              <span class="blog-badge">Cloud</span>
+              <span class="blog-date">SAMPLE POST</span>
+            </div>
+          </div>
+          <div class="blog-card">
+            <div class="blog-card-image">
+              <img src="{% static 'images/still-life-books-versus-technology.webp' %}" alt="AI in IT support" loading="lazy">
+            </div>
+            <h4>How AI is transforming IT support and helpdesk operations</h4>
+            <div class="blog-meta">
+              <span class="blog-badge">AI & Machine Learning</span>
+              <span class="blog-date">SAMPLE POST</span>
+            </div>
+          </div>
+          <div class="blog-card">
+            <div class="blog-card-image">
+              <img src="{% static 'images/still-life-books-versus-technology.webp' %}" alt="IoT integration" loading="lazy">
+            </div>
+            <h4>Why IoT integration is the future of smart business operations</h4>
+            <div class="blog-meta">
+              <span class="blog-badge">IoT</span>
+              <span class="blog-date">SAMPLE POST</span>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+      {% if not featured_post and not latest_posts %}
+      <p class="admin-hint">Add blog posts in the Django admin to replace this sample content.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

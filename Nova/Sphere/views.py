@@ -11,6 +11,8 @@ from .stk_push import initiate_stk_push
 from .forms import *
 from .models import *
 from django.contrib.auth import login
+from .paystack import Paystack
+from django.utils import timezone
 
 
 # Core pages
@@ -18,7 +20,49 @@ def homepage(request):
     return render(request, 'Sphere/homepage.html')
 
 def about(request):
-    return render(request, 'Sphere/about.html')
+    testimonials = Testimonial.objects.filter(is_active=True)
+
+    published_posts = BlogPost.objects.filter(is_published=True)
+    featured_post = published_posts.filter(is_featured=True).first()
+    if featured_post:
+        latest_posts = published_posts.exclude(pk=featured_post.pk)[:3]
+    else:
+        # No post explicitly marked featured — fall back to the most recent one.
+        posts = list(published_posts[:4])
+        featured_post = posts[0] if posts else None
+        latest_posts = posts[1:4]
+
+    return render(request, 'Sphere/about.html', {
+        'testimonials': testimonials,
+        'featured_post': featured_post,
+        'latest_posts': latest_posts,
+    })
+
+def blog_list(request):
+    published_posts = BlogPost.objects.filter(is_published=True)
+    featured_post = published_posts.filter(is_featured=True).first()
+    if featured_post:
+        other_posts = published_posts.exclude(pk=featured_post.pk)
+    else:
+        posts = list(published_posts)
+        featured_post = posts[0] if posts else None
+        other_posts = posts[1:]
+
+    return render(request, 'Sphere/blog.html', {
+        'featured_post': featured_post,
+        'posts': other_posts,
+    })
+
+def blog_detail(request, slug):
+    post = get_object_or_404(BlogPost, slug=slug, is_published=True)
+    related_posts = BlogPost.objects.filter(
+        is_published=True, category=post.category
+    ).exclude(pk=post.pk)[:3]
+
+    return render(request, 'Sphere/blog_detail.html', {
+        'post': post,
+        'related_posts': related_posts,
+    })
 
 def contact(request):
     return render(request, 'Sphere/contact.html')
@@ -50,21 +94,19 @@ def AI(request):
 
 def IOT(request):
     return render(request, 'Sphere/IOT.html')
-
 def events(request):
     today = date.today()
 
-    # Upcoming events (today or future)
     upcoming_events = Event.objects.filter(event_date__gte=today).order_by('event_date')
-
-    # Past events (before today)
     past_events = Event.objects.filter(event_date__lt=today).order_by('-event_date')
 
     return render(request, "Sphere/events.html", {
-        "events": upcoming_events,
+        "upcoming_events": upcoming_events,
         "past_events": past_events,
     })
 
+def privacy_policy(request):
+    return render(request, "Sphere/privacy-policy.html")
 def register_event(request, event_id):
     event = get_object_or_404(Event, id=event_id)
 
@@ -79,72 +121,105 @@ def register_event(request, event_id):
     # Register the user, but don't count them yet (not paid)
     EventRegistration.objects.create(event=event, user=request.user)
 
-    messages.success(request, f"You have successfully registered for {event.name}! Please verify your payment.")
-    return redirect("events")
+    messages.success(request, f"You have successfully registered for {event.name}! Please pay via M-Pesa and verify your payment below.")
+    return redirect("verify_payment", event_id=event.id)
 
 def payment_instructions(request, event_id):
     event = get_object_or_404(Event, id=event_id)
     return render(request, "Sphere/payment_instructions.html", {"event": event})
 
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.core.mail import send_mail
+from django.conf import settings
+from urllib.parse import quote
+
 def contact(request):
-    if request.method == 'POST':
+    if request.method == "POST":
+
         form = ContactForm(request.POST)
+
         if form.is_valid():
-            contact_message = form.save()  # save message to DB
 
-            # Admin notification email
-            subject = f"New Contact Message: {contact_message.subject}"
-            body = f"""
-            You have received a new message from {contact_message.name} ({contact_message.email}).
+            name = form.cleaned_data["name"]
+            email = form.cleaned_data["email"]
+            phone = form.cleaned_data["phone"]
+            subject = form.cleaned_data["subject"]
+            message = form.cleaned_data["message"]
 
-            Subject: {contact_message.subject}
-            Message:
-            {contact_message.message}
+            # Require minimum 200 characters
+            if len(message.strip()) < 200:
+                messages.error(
+                    request,
+                    "Your message must contain at least 200 characters."
+                )
+                return render(
+                    request,
+                    "Sphere/contact.html",
+                    {"form": form}
+                )
+
+            # Send auto-reply email
+            try:
+                send_mail(
+                    subject="Thank You for Contacting NovaSphere",
+                    message=f"""
+Hi {name},
+
+Thank you for contacting NovaSphere IT Solutions.
+
+We have successfully received your inquiry regarding:
+
+{subject}
+
+Our team will review your request and get back to you shortly.
+
+Regards,
+NovaSphere IT Solutions
+Phone: +254 714 937 625
+Email: info@novasphereitsolutions.co.ke
+                    """,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[email],
+                    fail_silently=False,
+                )
+
+            except Exception as e:
+                print("Email Error:", e)
+
+            # WhatsApp Message
+            whatsapp_message = f"""
+NEW WEBSITE INQUIRY | NOVASPHERE
+
+Client Name: {name}
+Email: {email}
+Phone: {phone}
+
+Subject:
+{subject}
+
+Project Information:
+{message}
             """
 
-            send_mail(
-                subject,
-                body,
-                settings.DEFAULT_FROM_EMAIL,
-                [settings.CONTACT_EMAIL],
-                fail_silently=False,
+            whatsapp_url = (
+                "https://wa.me/254714937625?text="
+                + quote(whatsapp_message)
             )
 
-            # Confirmation email to user
-            user_subject = "We Received Your Message - NovaSphere"
-            user_body = f"""
-            Hi {contact_message.name},
+            return redirect(whatsapp_url)
 
-            Thank you for reaching out to us. We have received your message and will get back to you shortly.
-
-            Your Message:
-            {contact_message.message}
-
-            Best regards,
-            NovaSphere Team
-            """
-
-            send_mail(
-                user_subject,
-                user_body,
-                settings.DEFAULT_FROM_EMAIL,
-                [contact_message.email],
-                fail_silently=False,
-            )
-
-            messages.success(request, "✅ Your message has been sent successfully!")
-            return redirect('contact')
     else:
         form = ContactForm()
 
-    return render(request, 'Sphere/contact.html', {'form': form})
-
+    return render(
+        request,
+        "Sphere/contact.html",
+        {"form": form}
+    )
 
 def verify_payment(request, event_id=None):
-    # Get the specific event if provided in URL
     event = get_object_or_404(Event, id=event_id) if event_id else None
-
-    # Fetch all events for dropdown
     all_events = Event.objects.all().order_by('event_date')
 
     if request.method == "POST":
@@ -153,25 +228,48 @@ def verify_payment(request, event_id=None):
             mpesa_code = form.cleaned_data['mpesa_code'].strip().upper()
             selected_event_id = request.POST.get("event_id")
 
-            # Ensure an event is selected
             if not selected_event_id:
                 messages.error(request, "Please select an event to verify payment for.")
                 return redirect('verify_payment', event_id=event.id if event else all_events.first().id)
 
             selected_event = get_object_or_404(Event, id=selected_event_id)
 
-            # Prevent duplicate M-Pesa submissions
             if PaymentVerification.objects.filter(mpesa_code=mpesa_code).exists():
                 messages.error(request, "This M-Pesa code has already been submitted.")
                 return redirect('verify_payment', event_id=selected_event.id)
 
-            # Create record
+            # Create and save verification record
             verification = form.save(commit=False)
             verification.event = selected_event
-            verification.verified = False  # Manual admin verification
+            verification.verified = False  
             verification.save()
 
-            messages.success(request, "Payment submitted successfully! Check your email for the access link.")
+            # --- Notify admin that a new payment needs verification ---
+            try:
+                send_mail(
+                    subject="🔔 New Payment Verification Request Submitted",
+                    message=f"""Hello Admin,
+
+A new event payment verification request has been submitted.
+
+Details:
+- Client Name: {verification.full_name}
+- Phone: {verification.phone_number}
+- Email: {verification.email}
+- Event: {selected_event.name}
+- M-Pesa Code: {mpesa_code}
+
+Please log in to the Django Admin panel to verify this payment and release the meeting link.
+""",
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[settings.ADMIN_NOTIFICATION_EMAIL],
+                    fail_silently=True,  # don't break the user's flow if SMTP has a hiccup
+                )
+            except Exception as e:
+                import logging
+                logging.getLogger(__name__).error(f"Admin notification email failed: {e}")
+
+            messages.success(request, "Payment submitted successfully! Admin will verify it shortly.")
             return redirect('verify_payment', event_id=selected_event.id)
         else:
             messages.error(request, "Please check your input and try again.")
@@ -234,28 +332,223 @@ def task_list(request):
     return render(request, 'Sphere/task_list.html', {'tasks': tasks})
 
 
+from decimal import Decimal
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.shortcuts import render, redirect
+
+
 @login_required
 def post_task(request):
-    if request.method == 'POST':
-        title = request.POST.get('title')
-        description = request.POST.get('description')
-        budget = request.POST.get('budget')
-        deadline = request.POST.get('deadline')
-        attachment = request.FILES.get('attachment')
 
-        Task.objects.create(
-            client=request.user,
-            title=title,
-            description=description,
-            budget=budget,
-            deadline=deadline,
-            attachment=attachment,
+    if request.method == "POST":
+
+        title = request.POST.get("title")
+        description = request.POST.get("description")
+        budget = request.POST.get("budget")
+        deadline = request.POST.get("deadline")
+        phone = request.POST.get("phone")
+        attachment = request.FILES.get("attachment")
+
+        # ------------------------
+        # Basic validation
+        # ------------------------
+
+        if not phone:
+            messages.error(request, "Please enter your M-Pesa phone number.")
+            return redirect("post_task")
+
+        try:
+            budget = Decimal(budget)
+        except:
+            messages.error(request, "Invalid budget amount.")
+            return redirect("post_task")
+
+        # ------------------------
+        # Save data temporarily
+        # ------------------------
+
+        # Save task temporarily
+        request.session["pending_task"] = {
+           "title": title,
+           "description": description,
+           "budget": str(budget),
+           "deadline": deadline,
+           "phone": phone,
+        }
+
+        # Initialize Paystack transaction
+        response = Paystack.initialize_payment(
+            email=request.user.email,
+            amount=budget
         )
-        messages.success(request, ' Task posted successfully!')
-        return redirect('task_list')
 
-    return render(request, 'Sphere/post_task.html')
+        print(response)  # <-- For debugging
 
+        if not response.get("status"):
+            messages.error(
+                request,
+                response.get("message", "Unable to initialize payment.")
+            )
+            return redirect("post_task")
+
+        data = response["data"]
+
+        TaskPayment.objects.create(
+            user=request.user,
+            amount=budget,
+            phone=phone,
+            reference=data["reference"],
+            access_code=data["access_code"],
+            status="pending"
+        )
+
+        return redirect(data["authorization_url"])
+
+    return render(request, "Sphere/post_task.html")
+
+@login_required
+def verify_task_payment(request):
+    """
+    Handles Paystack callback after payment.
+    """
+
+    reference = request.GET.get("reference")
+
+    if not reference:
+        messages.error(request, "Missing payment reference.")
+        return redirect("post_task")
+
+    # Verify transaction with Paystack
+    response = Paystack.verify_payment(reference)
+
+    if not response.get("status"):
+        messages.error(request, "Unable to verify payment.")
+        return redirect("post_task")
+
+    payment_data = response.get("data", {})
+
+    if payment_data.get("status") != "success":
+        messages.error(request, "Payment was not successful.")
+        return redirect("post_task")
+
+    # Get the pending payment
+    payment = get_object_or_404(
+        TaskPayment,
+        reference=reference,
+        user=request.user
+    )
+
+    # Prevent duplicate task creation
+    if payment.status == "success":
+        messages.info(request, "This payment has already been processed.")
+        return redirect("task_list")
+
+    # Mark payment as successful
+    payment.status = "success"
+    payment.paid_at = timezone.now()
+    payment.save()
+
+    # Retrieve task details from the session
+    task_data = request.session.get("pending_task")
+
+    if not task_data:
+        messages.error(request, "Task information could not be found.")
+        return redirect("post_task")
+
+    # Create the task
+    Task.objects.create(
+        client=request.user,
+        title=task_data["title"],
+        description=task_data["description"],
+        budget=Decimal(task_data["budget"]),
+        deadline=task_data["deadline"],
+    )
+
+    # Remove temporary session data
+    del request.session["pending_task"]
+
+    messages.success(
+        request,
+        "🎉 Payment successful! Your task has been posted."
+    )
+
+    return redirect("task_list")
+
+@login_required
+def freelancer_profile(request, username):
+
+    freelancer = get_object_or_404(
+        User,
+        username=username
+    )
+
+    try:
+
+        profile = freelancer.freelancer_profile
+
+    except FreelancerProfile.DoesNotExist:
+
+        if request.user.is_authenticated and request.user == freelancer:
+
+            messages.info(
+                request,
+                "Please complete your profile."
+            )
+
+            return redirect("edit_profile")
+
+        return render(
+            request,
+            "Sphere/profile_not_found.html",
+            {
+                "freelancer": freelancer
+            }
+        )
+
+    return render(
+        request,
+        "Sphere/freelancer_profile.html",
+        {
+            "freelancer": freelancer,
+            "profile": profile,
+        }
+    )
+
+@login_required
+def edit_profile(request):
+
+    profile, created = FreelancerProfile.objects.get_or_create(
+        user=request.user
+    )
+
+    if request.method == "POST":
+        form = FreelancerProfileForm(
+            request.POST,
+            request.FILES,
+            instance=profile
+        )
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(request, "Your profile has been updated.")
+
+            return redirect(
+                "freelancer_profile",
+                username=request.user.username
+            )
+
+    else:
+        form = FreelancerProfileForm(instance=profile)
+
+    return render(
+        request,
+        "Sphere/edit_profile.html",
+        {
+            "form": form
+        }
+    )
 
 @login_required
 def task_detail(request, task_id):
@@ -278,19 +571,33 @@ def task_detail(request, task_id):
 def place_bid(request, task_id):
     task = get_object_or_404(Task, id=task_id)
 
-    if task.status != 'open':
-        messages.error(request, 'This task is no longer accepting bids.')
+    # Prevent the task owner from bidding on their own task
+    if task.client == request.user:
+        messages.error(request, "You cannot bid on your own task.")
         return redirect('task_detail', task_id=task.id)
 
+    # Only allow bidding on open tasks
+    if task.status != 'open':
+        messages.error(request, "This task is no longer accepting bids.")
+        return redirect('task_detail', task_id=task.id)
+
+    # One bid per worker
     if Bid.objects.filter(task=task, worker=request.user).exists():
-        messages.warning(request, ' You have already placed a bid on this task.')
+        messages.warning(request, "You have already placed a bid on this task.")
         return redirect('task_detail', task_id=task.id)
 
     if request.method == 'POST':
-        amount = request.POST.get('amount')
         message = request.POST.get('message')
-        Bid.objects.create(task=task, worker=request.user, amount=amount, message=message)
-        messages.success(request, ' Bid submitted! You will be notified if selected.')
+        estimated_days = request.POST.get('estimated_days')
+
+        Bid.objects.create(
+            task=task,
+            worker=request.user,
+            message=message,
+            estimated_days=estimated_days
+        )
+
+        messages.success(request, "Your application has been submitted successfully.")
         return redirect('task_detail', task_id=task.id)
 
     return redirect('task_detail', task_id=task.id)

@@ -1,0 +1,235 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ task.title }}  SWAS Tasks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+  :root {
+    --navy: #0a0f1e; --navy2: #111827; --accent: #00c2ff; --accent2: #0077b6;
+    --green: #00e096; --red: #ff5c5c; --yellow: #ffc107;
+    --text: #e2e8f0; --muted: #94a3b8; --card: #161f35; --border: rgba(0,194,255,0.12);
+  }
+   * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--navy); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; }
+  nav { background:rgba(10,15,30,0.97); border-bottom:1px solid var(--border); padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:70px; position:sticky; top:0; z-index:100; backdrop-filter:blur(12px); }
+    .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; color:#fff; text-decoration:none; }
+    .nav-logo span { color:var(--accent); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--accent); }
+    .nav-cta { display:flex; gap:0.75rem; }
+    .btn { padding:0.55rem 1.2rem; border-radius:6px; font-size:0.88rem; font-weight:600; cursor:pointer; text-decoration:none; transition:all 0.2s; font-family:'DM Sans',sans-serif; display:inline-block; border:none; }
+    .btn-primary { background:var(--accent); color:var(--navy); }
+    .btn-primary:hover { background:#00a8e0; }
+    .btn-outline { border:1px solid var(--accent); color:var(--accent); background:transparent; }
+    .btn-outline:hover { background:var(--accent); color:var(--navy); }
+    .btn-green { background:var(--green); color:var(--navy); }
+    .btn-green:hover { background:#00c47e; }
+    .btn-red { background:transparent; border:1px solid var(--red); color:var(--red); }
+    .btn-sm { padding:0.35rem 0.9rem; font-size:0.8rem; }
+    /* USER DROPDOWN COMPONENT */
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+  align-self: center;
+  margin-right: 0.5rem;
+}
+
+.dropdown-trigger {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.2s;
+}
+
+.dropdown-trigger:hover {
+  color: #fff;
+}
+
+.dropdown-trigger .chevron {
+  font-size: 0.6rem;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+
+/* Hover state interaction */
+.user-dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.user-dropdown:hover .dropdown-trigger .chevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu Container */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 160px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0;
+  margin-top: 0.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  z-index: 200;
+  
+  /* Smooth Fade & Slide Animation */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dropdown Items */
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  text-align: left;
+  border: none;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dropdown-item:hover {
+  background: rgba(0, 194, 255, 0.08);
+  color: var(--accent);
+}
+
+.dropdown-item.logout-btn {
+  color: var(--red);
+}
+
+.dropdown-item.logout-btn:hover {
+  background: rgba(255, 92, 92, 0.08);
+  color: var(--red);
+}
+
+.dropdown-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0.4rem 0;
+}
+
+.dropdown-form {
+  margin: 0;
+  padding: 0;
+}
+ 
+
+ /* CONTAINER & CARD */
+  .form-container { max-width: 650px; margin: 3rem auto; padding: 0 5%; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; }
+  
+  .page-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: #fff; margin-bottom: 1.5rem; }
+  
+  /* FORM STYLING PARSING DJANGO'S DEFAULT .as_p STRUCTURE */
+  .edit-profile-form p { margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .edit-profile-form label { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 500; font-family: 'DM Sans', sans-serif; }
+  
+  /* TARGETING FORM FIELDS */
+  .edit-profile-form input[type="text"],
+  .edit-profile-form input[type="url"],
+  .edit-profile-form input[type="number"],
+  .edit-profile-form textarea,
+  .edit-profile-form select {
+    width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 7px; padding: 0.7rem 0.9rem; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+  }
+  .edit-profile-form input:focus, 
+  .edit-profile-form textarea:focus,
+  .edit-profile-form select:focus { border-color: var(--accent); }
+  .edit-profile-form textarea { resize: vertical; min-height: 110px; }
+  
+  /* FILE INPUT OVERRIDES */
+  .edit-profile-form input[type="file"] { padding: 0.5rem; cursor: pointer; color: var(--muted); font-size: 0.88rem; }
+  
+  /* HELP TEXT & ERRORS (IF GENERATED BY DJANGO FORM) */
+  .edit-profile-form .helptext { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; display: block; }
+  .edit-profile-form .errorlist { color: var(--red); font-size: 0.82rem; list-style: none; margin-bottom: 0.5rem; padding: 0; }
+
+  /* ACTIONS */
+  .btn { padding: 0.65rem 1.5rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; font-family: 'DM Sans', sans-serif; display: inline-block; border: none; text-align: center; }
+  .btn-primary { background: var(--accent); color: var(--navy); }
+  .btn-primary:hover { background: #00a8e0; }
+  .btn-outline { border: 1px solid var(--border); color: var(--muted); background: transparent; margin-right: 0.75rem; }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+</style>
+  </style>
+</head>
+<body>
+ 
+
+<nav>
+  <a href="{% url 'homepage' %}" class="nav-logo">Nova<span>Sphere</span></a>
+  
+  <ul class="nav-links">
+    <li><a href="{% url 'homepage' %}">Home</a></li>
+    <li><a href="{% url 'task_list' %}">Tasks</a></li>
+    <li><a href="{% url 'events' %}">Events</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    {% if user.is_authenticated %}
+    <div class="user-dropdown">
+      <button class="dropdown-trigger" type="button">
+        Hi, <strong>{{ user.username }}</strong> <span class="chevron">▼</span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="{% url 'freelancer_profile' user.username %}" class="dropdown-item">👤 View Profile</a>
+        <hr class="dropdown-divider">
+        <form action="{% url 'logout' %}" method="post" class="dropdown-form">
+        {% csrf_token %}
+           <button type="submit" class="dropdown-item logout-btn">🚪 Logout</button>
+        </form>
+      </div>
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="btn btn-outline btn-sm">Dashboard</a>
+    <a href="{% url 'post_task' %}" class="btn btn-primary btn-sm">Post Task</a>
+    {% else %}
+      <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Join Now</a>
+      <a href="{% url 'login' %}" class="btn btn-outline btn-sm">Login</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="form-container">
+  <div class="card">
+    <h2 class="page-title">Edit Freelancer Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="edit-profile-form">
+      {% csrf_token %}
+      
+      {# Renders Django native form wrapped nicely within our dynamic fallback CSS #}
+      {{ form.as_p }}
+
+      <div style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end;">
+        <a href="{% url 'freelancer_profile' user.username %}" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

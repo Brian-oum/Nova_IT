@@ -1,82 +1,52 @@
+{% extends "Sphere/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaSphere IT Solutions Ltd</title>
-  <meta name="description" content="NovaSphere IT Solutions Ltd delivers cutting-edge, futuristic IT services across East Africa — from cloud computing, cybersecurity, and networking to digital transformation. We empower businesses through innovation, integrity, and excellence in every solution." />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Your CSS -->
-  <link rel="stylesheet" href="{% static 'Sphere/css/style.css' %}">
-</head>
-<body>
-<!-- Header with Vertical Dropdown Menu -->
-  <header>
-    <div class="logo"><span>No</span>va<span>Sphere</span></div>
-    <nav>
-      <div class="mobile-menu">
-        <i class="fas fa-bars"></i>
-      </div>
-      <ul>
-        <li><a href="{% url 'homepage' %}">Home</a></li>
-        <li><a href="{% url 'about'%}">About</a></li>
-        <li class="dropdown">Solutions
-          <ul class="dropdown-menu">
-            <li><a href="{% url 'IT_support' %}">IT Support & Consultancy</a></li>
-            <li><a href="{% url 'software' %}">Software & Systems</a></li>
-            <li><a href="{% url 'hardware' %}">Hardware & Iot</a></li>
-            <li><a href="{% url 'networking' %}">Networking & Connectivity</a></li>
-            <li><a href="{%url 'cybersec' %}">Cyber & Physical Security</a></li>
-            <li><a href="{% url 'cloud' %}">Cloud Computing</a></li>
-          </ul>
-        </li>
-        <li><a href="{% url 'events' %}" class="active">Events</a></li>
-        <li><a href="{%url 'contact' %}">Contact Us</a></li>
-      </ul>
-    </nav>
-  </header>
+{% block title %}Verify Payment {% if event %}for {{ event.name }}{% endif %} | NovaSphere IT Solutions Ltd{% endblock %}
+{% block meta_description %}Verify your M-Pesa payment and complete registration for NovaSphere IT Solutions training sessions and enterprise tech events.{% endblock %}
+{% block meta_keywords %}NovaSphere, M-Pesa verification, payment confirmation, IT training Kenya, confirm registration{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke{% url 'verify_payment' event.id|default:0 %}{% endblock %}
 
-  <!-- Hero Section -->
-  <section class="hero-events">
-    <div class="overlay fade-in">
-      <h1>Events</h1>
-      <h3>Training & Events</h3>
-    </div>
-  </section>
+{% block og_title %}Verify Payment | NovaSphere IT Solutions{% endblock %}
+{% block og_description %}Securely verify your M-Pesa transaction code to complete your event registration process.{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke{% url 'verify_payment' event.id|default:0 %}{% endblock %}
+{% block og_image %}https://novasphereitsolutions.co.ke{% static 'Sphere/images/og-event-banner.jpg' %}{% endblock %}
 
+{% block twitter_title %}Verify Payment | NovaSphere IT Solutions{% endblock %}
+{% block twitter_description %}Enter your M-Pesa transaction code to instantly verify your registration status.{% endblock %}
+{% block twitter_image %}https://novasphereitsolutions.co.ke{% static 'Sphere/images/og-event-banner.jpg' %}{% endblock %}
+
+{% block content %}
 <section>
   <div class="verify-container">
-    <h1>Verify Payment{% if event %} for {{ event.name }}{% endif %}</h1>
-    <p>Please enter your details and M-Pesa confirmation code to complete registration.</p>
+    <h1> Register & Verify Payment{% if event %} for {{ event.name }}{% endif %}</h1>
+    <p>Pay via M-Pesa using the details on the left, then enter your details and the M-Pesa confirmation code below to complete registration.</p>
 
     <div class="verify-flex">
-      <!-- LEFT: EVENT DETAILS -->
       <div class="payment-details">
         <h3>Event Details</h3>
+
+
         {% if event %}
-        <div class="detail-item">
-          <span class="detail-label">Event:</span>
-          <span class="detail-value">{{ event.name }}</span>
+        <div class="mpesa-box">
+          <p><strong>Pay to Till Number:</strong> 6954022</p>
+          <p><strong>Account Name:</strong> NovaSphere IT Solutions</p>
         </div>
-        <div class="detail-item">
-          <span class="detail-label">Date:</span>
-          <span class="detail-value">{{ event.event_date }}</span>
+
+        <div class="payment-instructions">
+          <h4>How to Pay via M-Pesa</h4>
+          <ol>
+            <li>Go to your M-Pesa menu and select <strong>Lipa na M-Pesa</strong>.</li>
+            <li>Select <strong>Buy Goods and Services</strong>.</li>
+            <li>Enter Till Number <strong>6954022</strong>.</li>
+            <li>Enter the amount: <strong>KSh {{ event.registration_fee }}</strong>.</li>
+            <li>Enter your M-Pesa PIN and confirm.</li>
+            <li>You'll receive an SMS confirmation from M-Pesa — copy the code into the form.</li>
+          </ol>
         </div>
-        <div class="detail-item">
-          <span class="detail-label">Amount:</span>
-          <span class="detail-value">KSh {{ event.registration_fee }}</span>
-        </div>
-        {% else %}
-        <p>No specific event selected. Please choose one from the form.</p>
         {% endif %}
       </div>
 
-      <!-- RIGHT: FORM -->
       <div class="verify-form">
         {% if messages %}
         <div class="message-popup">
@@ -96,7 +66,6 @@
         <form method="POST">
           {% csrf_token %}
 
-          <!-- NEW FIELD: Select Event -->
           <div class="form-group">
             <label for="id_event">Select Event</label>
             <select name="event_id" id="id_event" required>
@@ -129,7 +98,18 @@
             <input type="text" name="mpesa_code" id="id_mpesa_code" placeholder="Enter M-Pesa confirmation code" required>
           </div>
 
-          <button type="submit" class="btn btn-accent">Submit Payment</button>
+          <div class="form-group terms-group">
+            <label class="round-checkbox">
+              <input type="checkbox" id="agreeTerms" required>
+              <span class="checkmark"></span>
+              <span class="terms-text">
+                I agree to the <a href="#" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+                and confirm that the details I have provided are accurate.
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-accent" id="submitBtn" disabled>Submit Payment</button>
         </form>
       </div>
     </div>
@@ -138,55 +118,12 @@
   </div>
 </section>
 
-<footer class="fade-in delay-3">
-    <div class="footer-container">
-      <div class="footer-column">
-        <h3>About NovaSphere</h3>
-        <p>Leading provider of enterprise IT solutions helping businesses transform and grow through innovative technology.</p>
-        <div class="social-links">
-          <a href="#"><i class="fab fa-twitter"></i></a>
-          <a href="#"><i class="fab fa-linkedin"></i></a>
-          <a href="#"><i class="fab fa-facebook"></i></a>
-          <a href="#"><i class="fab fa-instagram"></i></a>
-        </div>
-      </div>
-      
-      <div class="footer-column">
-        <h3>Quick Links</h3>
-        <ul>
-          <li><a href="{% url 'homepage' %}">Home</a></li>
-          <li><a href="{% url 'about' %}">About Us</a></li>
-          <li><a href="{% url 'contact' %}">Contact</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-column">
-        <h3>Services</h3>
-        <ul>
-          <li><a href="{% url 'IT_support' %}">IT Support & Consultancy</a></li>
-          <li><a href="{% url 'software' %}">Software & Systems</a></li>
-          <li><a href="{% url 'hardware' %}">Hardware & Iot</a></li>
-          <li><a href="{% url 'networking' %}">Networking & Connectivity</a></li>
-          <li><a href="{% url 'cybersec' %}">Cyber & Physical Security</a></li>
-          <li><a href="{% url 'cloud' %}">Cloud Computing</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-column">
-        <h3>Contact Us</h3>
-        <ul class="contact-info">
-          <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Nairobi, Kenya</li>
-          <li><i class="fas fa-phone"></i> +254 700 123456</li>
-          <li><i class="fas fa-envelope"></i> info@novasphere.com</li>
-        </ul>
-      </div>
-    </div>
-    
-    <div class="footer-bottom">
-      <p>&copy; 2025 NovaSphere. All Rights Reserved.</p>
-    </div>
-  </footer>
+<script>
+  const agreeTerms = document.getElementById('agreeTerms');
+  const submitBtn = document.getElementById('submitBtn');
 
-  <script src="{% static 'Sphere/js/main.js' %}"></script>
-</body>
-</html>
+  agreeTerms.addEventListener('change', () => {
+    submitBtn.disabled = !agreeTerms.checked;
+  });
+</script>
+{% endblock %}

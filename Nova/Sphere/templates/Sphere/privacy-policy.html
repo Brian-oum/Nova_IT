@@ -1,0 +1,118 @@
+{% extends "Sphere/base.html" %}
+{% load static %}
+
+{% block title %}Privacy &amp; Cookie Policy | NovaSphere IT Solutions{% endblock %}
+{% block meta_description %}How NovaSphere IT Solutions collects, uses, and protects your data, and how we use cookies across novasphereitsolutions.co.ke.{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/privacy-policy/{% endblock %}
+
+{# No banner here: consent is only ever asked for once, from the homepage. #}
+{# This page only needs the "Manage Preferences" modal, which base.html always includes. #}
+{% block cookie_banner %}{% endblock %}
+
+{% block content %}
+<!-- 🔹 Policy Content -->
+  <main class="legal-page">
+    <div class="container legal-container">
+      <h1>Privacy &amp; Cookie Policy</h1>
+      <p class="legal-updated">Last updated: August 1, 2026</p>
+
+      <p>
+        NovaSphere IT Solutions ("we", "us", "our") respects your privacy. This policy explains what
+        information we collect when you visit <strong>novasphereitsolutions.co.ke</strong>, why we collect it,
+        and the choices you have — including over the cookies we use.
+      </p>
+
+      <h2>1. Information We Collect</h2>
+      <ul>
+        <li><strong>Information you give us</strong> — your name, email, phone number, and message content when you use our contact form, request a quote, or reach us via WhatsApp.</li>
+        <li><strong>Information collected automatically</strong> — IP address, browser and device type, pages visited, and time spent on the site, gathered through cookies and similar technologies.</li>
+      </ul>
+
+      <h2>2. Cookies &amp; Tracking Technologies</h2>
+      <p>We group the cookies on this site into three categories. You choose which of the optional categories to allow via the cookie banner or the "Cookie Settings" link in our footer at any time.</p>
+
+      <table class="legal-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Purpose</th>
+            <th>Can you opt out?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Strictly Necessary</td>
+            <td>Required for the site to function — remembering your cookie choice, security, and basic navigation.</td>
+            <td>No — these are essential.</td>
+          </tr>
+          <tr>
+            <td>Analytics</td>
+            <td>Helps us understand how visitors use the site (pages viewed, general engagement) so we can improve it.</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>Marketing</td>
+            <td>Used by the Meta Pixel to measure ad performance and show more relevant ads on Facebook/Instagram.</td>
+            <td>Yes</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Analytics and Marketing cookies are only set after you actively accept them. If you decline or ignore
+        the banner, only strictly necessary cookies are used, and your choice is remembered for 180 days.
+      </p>
+
+      <h2>3. How We Use Your Information</h2>
+      <ul>
+        <li>To respond to enquiries, quote requests, and support tickets.</li>
+        <li>To operate, secure, and improve the website.</li>
+        <li>To understand site usage trends (if you've allowed Analytics cookies).</li>
+        <li>To measure and personalize ads (if you've allowed Marketing cookies).</li>
+      </ul>
+
+      <h2>4. Sharing Your Information</h2>
+      <p>
+        We do not sell your personal data. We may share limited data with trusted service providers who help us
+        run the site (e.g., hosting, email delivery) and, where you've consented to Marketing cookies, with Meta
+        for ad measurement — each bound by their own privacy obligations.
+      </p>
+
+      <h2>5. Data Retention</h2>
+      <p>
+        Contact form submissions are retained only as long as needed to handle your enquiry and for reasonable
+        record-keeping afterward. Cookie consent preferences are stored for 180 days, after which we'll ask again.
+      </p>
+
+      <h2>6. Your Rights</h2>
+      <p>
+        You can request access to, correction of, or deletion of your personal data by emailing
+        <a href="mailto:info@novasphereitsolutions.co.ke">info@novasphereitsolutions.co.ke</a>. You can also
+        withdraw cookie consent at any time via "Cookie Settings" in the footer.
+      </p>
+
+      <h2>7. Security</h2>
+      <p>
+        We apply reasonable technical and organizational measures to protect your information. No method of
+        transmission over the internet is 100% secure, so we can't guarantee absolute security.
+      </p>
+
+      <h2>8. Children's Privacy</h2>
+      <p>This site is intended for business and general audiences and is not directed at children under 13.</p>
+
+      <h2>9. Changes to This Policy</h2>
+      <p>We may update this policy from time to time. Material changes will be reflected by updating the "Last updated" date above.</p>
+
+      <h2>10. Contact Us</h2>
+      <ul class="legal-contact">
+        <li><i class='bx bx-map'></i> Mpaka Plaza, Mpaka Road, Nairobi, Kenya</li>
+        <li><i class='bx bx-phone'></i> <a href="tel:+254714937625">+254 714 937 625</a></li>
+        <li><i class='bx bx-envelope'></i> <a href="mailto:info@novasphereitsolutions.co.ke">info@novasphereitsolutions.co.ke</a></li>
+      </ul>
+
+      <button type="button" class="btn-accent open-cookie-settings">Manage Cookie Preferences</button>
+    </div>
+  </main>
+
+  <!-- 🔹 Footer -->
+{% endblock %}

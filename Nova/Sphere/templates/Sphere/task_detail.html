@@ -103,6 +103,111 @@
  
     footer { background:var(--navy2); border-top:1px solid var(--border); padding:2rem 5%; text-align:center; color:var(--muted); font-size:0.85rem; margin-top:3rem; }
     footer a { color:var(--accent); text-decoration:none; }
+     /* USER DROPDOWN COMPONENT */
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+  align-self: center;
+  margin-right: 0.5rem;
+}
+
+.dropdown-trigger {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.2s;
+}
+
+.dropdown-trigger:hover {
+  color: #fff;
+}
+
+.dropdown-trigger .chevron {
+  font-size: 0.6rem;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+
+/* Hover state interaction */
+.user-dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.user-dropdown:hover .dropdown-trigger .chevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu Container */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 160px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0;
+  margin-top: 0.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  z-index: 200;
+  
+  /* Smooth Fade & Slide Animation */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dropdown Items */
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  text-align: left;
+  border: none;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dropdown-item:hover {
+  background: rgba(0, 194, 255, 0.08);
+  color: var(--accent);
+}
+
+.dropdown-item.logout-btn {
+  color: var(--red);
+}
+
+.dropdown-item.logout-btn:hover {
+  background: rgba(255, 92, 92, 0.08);
+  color: var(--red);
+}
+
+.dropdown-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0.4rem 0;
+}
+
+.dropdown-form {
+  margin: 0;
+  padding: 0;
+}
   </style>
 </head>
 <body>
@@ -119,17 +224,22 @@
 
   <div class="nav-cta">
     {% if user.is_authenticated %}
-      <span style="color: var(--muted); font-size: 0.8rem; align-self: center; margin-right: 0.5rem;">
-        Hi, <strong>{{ user.username }}</strong>
-      </span>
-
-      <a href="{% url 'dashboard' %}" class="btn btn-outline btn-sm">Dashboard</a>
-      <a href="{% url 'post_task' %}" class="btn btn-primary btn-sm"> Post Task</a>
-
-      <form action="{% url 'logout' %}" method="post" style="display: inline;">
+    <div class="user-dropdown">
+      <button class="dropdown-trigger" type="button">
+        Hi, <strong>{{ user.username }}</strong> <span class="chevron">▼</span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="{% url 'freelancer_profile' user.username %}" class="dropdown-item">👤 View Profile</a>
+        <hr class="dropdown-divider">
+        <form action="{% url 'logout' %}" method="post" class="dropdown-form">
         {% csrf_token %}
-        <button type="submit" class="btn btn-red btn-sm">Logout</button>
-      </form>
+           <button type="submit" class="dropdown-item logout-btn">🚪 Logout</button>
+        </form>
+      </div>
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="btn btn-outline btn-sm">Dashboard</a>
+    <a href="{% url 'post_task' %}" class="btn btn-primary btn-sm">Post Task</a>
       
     {% else %}
       <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Join Now</a>
@@ -167,10 +277,17 @@
       <div class="card">
         <div class="card-title">Task Details</div>
         <div class="meta-grid">
+          {% if user == task.client %}
           <div class="meta-box">
-            <div class="label">Budget</div>
+            <div class="label">Client Budget</div>
             <div class="value green">KES {{ task.budget }}</div>
           </div>
+          {% else %}
+          <div class="meta-box">
+            <div class="label">You'll Earn</div>
+              <div class="value green">KES {{ task.worker_payment }}</div>
+            </div>
+         {% endif %}
           <div class="meta-box">
             <div class="label">Deadline</div>
             <div class="value">{{ task.deadline }}</div>
@@ -198,7 +315,6 @@
         <div class="bid-item {% if bid.is_approved %}approved{% endif %}">
           <div>
             <div class="bid-worker">{{ bid.worker.username }}</div>
-            <div class="bid-amount">KES {{ bid.amount }}</div>
             <div class="bid-message">{{ bid.message }}</div>
             {% if bid.is_approved %}
               <div class="bid-approved-tag"> Selected — Assigned Worker</div>
@@ -279,7 +395,7 @@
             <div class="card-title">Your Bid</div>
             <div class="already-bid">
               <strong style="color:var(--accent);">Bid Submitted</strong>
-              <p>Your bid of <strong style="color:var(--green); display:inline;">KES {{ user_bid.amount }}</strong> is under review. You'll be notified when selected.</p>
+              <p>Your bid of <strong style="color:var(--green); display:inline;">KES {{ user_task.title }}</strong> is under review. You'll be notified when selected.</p>
             </div>
           </div>
  
@@ -289,10 +405,6 @@
             <div class="card-title">Place Your Bid</div>
             <form method="POST" action="{% url 'place_bid' task.id %}">
               {% csrf_token %}
-              <div class="form-group">
-                <label>Your Bid Amount (KES) *</label>
-                <input type="number" name="amount" placeholder="e.g. 1500" min="1" required/>
-              </div>
               <div class="form-group">
                 <label>Why should you be selected? *</label>
                 <textarea name="message" placeholder="Describe your experience and approach..." required></textarea>

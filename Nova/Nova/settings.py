@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+from decouple import config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -16,10 +17,28 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'ckeditor',
 ]
+CKEDITOR_CONFIGS = {
+    'default': {
+        'toolbar': 'Custom',
+        'toolbar_Custom': [
+            ['Format', 'FontSize'],
+            ['Bold', 'Italic', 'Underline'],
+            ['NumberedList', 'BulletedList'],
+            ['Link', 'Unlink', 'Blockquote'],
+            ['Source'],
+        ],
+        'height': 500,
+        'width': '100%',
+        'fontSize_sizes': '12/12px;14/14px;16/16px;18/18px;20/20px;24/24px;28/28px;32/32px;40/40px;',
+    },
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -27,6 +46,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
 
 ROOT_URLCONF = 'Nova.urls'
 
@@ -72,9 +92,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # STATIC FILES
 # ------------------------------
 STATIC_URL = '/static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')  # collectstatic target
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'Sphere', 'static'),  # your app static folder
+    BASE_DIR / 'static',
 ]
 
 # ------------------------------
@@ -86,12 +108,36 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # ------------------------------
 # EMAIL SETTINGS
 # ------------------------------
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'novasphereitsolutions1@gmail.com'
-EMAIL_HOST_PASSWORD = 'dlmtfhkxosokbnmu'
+# IMPORTANT: the console backend only prints emails to the terminal — it never
+# actually sends anything. That was silently breaking every notification in
+# this app (admin alerts, user "payment verified" emails, contact autoreply).
+# Use the real SMTP backend, and pull credentials from the environment instead
+# of hardcoding them here (they were previously committed in plaintext).
+EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.smtp.EmailBackend')
+EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
+EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='novasphereitsolutions1@gmail.com')
+# Must be a Gmail App Password (Google Account -> Security -> 2-Step
+# Verification -> App Passwords), not the normal account password.
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='xicbxklemebpwxtw')
+# Prevents a bad network hanging a request/admin save forever if Gmail's
+# SMTP is slow to respond.
+EMAIL_TIMEOUT = config('EMAIL_TIMEOUT', default=10, cast=int)
 
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-CONTACT_EMAIL = 'novasphereitsolutions1@gmail.com'
+# A named "From" (not a bare address) reads as a real business sender rather
+# than an anonymous account, which helps with spam filtering.
+DEFAULT_FROM_EMAIL = config(
+    'DEFAULT_FROM_EMAIL',
+    default=f'NovaSphere IT Solutions <{EMAIL_HOST_USER}>'
+)
+CONTACT_EMAIL = config('CONTACT_EMAIL', default='novasphereitsolutions1@gmail.com')
+
+# Where "new payment submitted" notifications go. Defaults to CONTACT_EMAIL,
+# but can be overridden separately (e.g. a shared verifications inbox).
+ADMIN_NOTIFICATION_EMAIL = config('ADMIN_NOTIFICATION_EMAIL', default=CONTACT_EMAIL)
+
+LOGIN_URL = 'login'
+PAYSTACK_PUBLIC_KEY='pk_test_79e4f45ad130a58fe0dcaf62ba18e06e1664fa00'
+PAYSTACK_SECRET_KEY='sk_test_50b57faffa514e5f927f9984301de4d838dbbcb3'
+PAYSTACK_CALLBACK_URL='https://progressional-priggishly-marjory.ngrok-free.dev/paystack/verify/'

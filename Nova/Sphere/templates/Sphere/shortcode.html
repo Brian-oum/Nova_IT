@@ -1,307 +1,296 @@
+{% extends "Sphere/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}NovaSphere IT Solutions | Enterprise Short Code Solutions & Mobile PRSP{% endblock %}</title>
 
-  <meta name="description" content="NovaSphere IT Solutions provides enterprise-grade Dedicated and Shared Short Code solutions, Premium Rate Services (PRSP), and seamless mobile integration across Africa.">
-  <meta name="keywords" content="Short codes Kenya, dedicated short code, shared short code, PRSP solutions, mobile marketing, business communications">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="NovaSphere IT Solutions">
-  <link rel="canonical" href="https://novasphereitsolutions.co.ke/">
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+{% block title %}Short Code Solutions Kenya | Dedicated & Shared Short Codes | NovaSphere{% endblock %}
+{% block meta_description %}Get dedicated or shared short codes in Kenya through NovaSphere IT Solutions — ideal for SMS voting, surveys, PRSP revenue share, mobile marketing, and customer engagement campaigns.{% endblock %}
+{% block meta_keywords %}short codes Kenya, dedicated short code Nairobi, shared short code Kenya, PRSP solution Africa, SMS short code mobile marketing{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/short-codes/{% endblock %}
 
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+{% block og_title %}Short Code Solutions Kenya | Dedicated & Shared Short Codes | NovaSphere{% endblock %}
+{% block og_description %}NovaSphere provides enterprise dedicated and shared short code solutions in Kenya — PRSP revenue sharing, SMS voting, surveys, and automated mobile engagement.{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke/short-codes/{% endblock %}
+{% block og_image %}https://novasphereitsolutions.co.ke/static/images/og-shortcode.jpg{% endblock %}
 
-  <!-- Box Icons-->
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+{% block twitter_title %}Short Code Solutions Kenya | Dedicated & Shared Short Codes | NovaSphere{% endblock %}
+{% block twitter_description %}NovaSphere provides enterprise dedicated and shared short code solutions in Kenya — PRSP revenue sharing, SMS voting, surveys, and automated mobile engagement.{% endblock %}
+{% block twitter_image %}https://novasphereitsolutions.co.ke/static/images/og-shortcode.jpg{% endblock %}
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="{% static 'Sphere/css/style1.css' %}" />
-  <link rel="icon" href="{% static 'Sphere/images/logo.jpg' %}" type="image/x-icon" />
-</head>
-<body>
+{% block schema %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Short Code Provisioning",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "NovaSphere IT Solutions",
+    "url": "https://novasphereitsolutions.co.ke/"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Kenya"
+  },
+  "name": "Dedicated & Shared Short Codes",
+  "description": "Dedicated and shared short code provisioning for SMS and USSD services across Kenyan mobile networks.",
+  "url": "https://novasphereitsolutions.co.ke/short-codes/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://novasphereitsolutions.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Solutions",
+      "item": "https://novasphereitsolutions.co.ke/solutions/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ShortCodes",
+      "item": "https://novasphereitsolutions.co.ke/short-codes/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What's the real difference between a dedicated and a shared short code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A dedicated short code (a 5-digit number such as 22384) is reserved exclusively for your business \u2014 you control the entire messaging flow and it's better suited to high-volume, premium or brand-sensitive services. A shared short code is more affordable and faster to launch, but the number is shared with other businesses, each using a distinct keyword to route traffic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does short code approval take with Kenyan telcos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The application is submitted through your network operator (Safaricom, Airtel or Telkom) and then forwarded to the Communications Authority of Kenya (CAK) for licensing. Shared codes can sometimes be activated within days; dedicated codes typically take a few weeks because each operator reviews and provisions the code independently, and it must then be activated separately on every network you want to reach."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can one short code handle both SMS and USSD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In many cases, yes \u2014 a licensed short code can be configured to support two-way SMS (customers text a keyword and receive a reply) as well as an interactive USSD session, depending on each operator's provisioning rules. We'll confirm exactly what's supported on your target networks during the application process."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there legal requirements for premium or charged short code services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Kenyan law requires that any premium short code service clearly display its cost to the user before they are charged, and provide a straightforward opt-out \u2014 usually by texting STOP to the same code \u2014 which must be honoured permanently. CAK actively monitors complaints about undisclosed charges, so getting this right protects both your customers and your license."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What support do you provide once the short code is live?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We provide ongoing monitoring for uptime and delivery issues, configuration changes as your campaigns or keyword structure evolve, and a support line for troubleshooting \u2014 so a short code that starts as a single campaign can keep expanding into new use cases without needing a new application."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
 
+{% block content %}
+<!-- 🔹 Hero Section -->
+<section class="about-hero" id="solution-hero">
+    <img src="{% static 'images/optimized/shortcode.webp' %}" loading="lazy" alt="Short Code Solutions" class="about-hero-bg">
+    <div class="about-hero-overlay"></div>
 
-  <!-- 🔹 Subheader -->
-  <div class="subheader">
-    <div class="container subheader-content">
-      <div class="left-info">
-        <span>
-          <i class='bx bx-phone'></i> 
-          <a href="tel:+254714937625">+254 714 937 625</a> |
-          <a href="tel:+254 718 040 905">+254 718 040 905</a>
-        </span>
-        <span>
-          <i class='bx bx-envelope'></i> 
-          <a href="mailto:info@novasphereitsolutions.co.ke">info@novasphereitsolutions.co.ke</a>
-        </span>
-        <span>
-          <i class='bx bx-map'></i> 
-          <a href="https://www.google.com/maps?q=Nairobi,Kenya" target="_blank">Nairobi, Kenya</a>
-        </span>
+    <div class="container about-hero-top" data-animate>
+      <span class="about-hero-eyebrow">/ ShortCodes /</span>
+    </div>
+
+    <div class="container about-hero-bottom" data-animate>
+      <div class="about-hero-left">
+        <div class="about-hero-mv">
+          <h1 class="about-hero-title">Short Code Solutions & Mobile Services</h1>
+          <p class="about-hero-desc">
+            NovaSphere IT Solutions provides end-to-end short code solutions designed to simplify corporate mobile interactions. We bridge your back-end workflows directly to primary mobile network operators via specialized short digit sequences, for bulk interaction, voting, feedback, and premium billing.
+          </p>
+        </div>
+
+        <div class="about-hero-mv">
+          <h2 class="about-hero-subtitle">How We Deliver It</h2>
+          <p class="about-hero-desc">
+            Whether your roadmap demands a fully dedicated short code for total brand ownership or a cost-effective shared short code using keyword routing, our infrastructure handles the heavy lifting, multi-operator setup, and API configuration for you.
+          </p>
+        </div>
       </div>
-      <div class="right-socials">
-        <a href="#"><i class='bx bxl-facebook'></i></a>
-        <a href="#"><i class='bx bxl-twitter'></i></a>
-        <a href="#"><i class='bx bxl-instagram'></i></a>
-        <a href="#"><i class='bx bxl-linkedin'></i></a>
+
+      <div class="about-hero-right">
+        <div class="about-hero-item">Builds a memorable, brand-owned mobile touchpoint</div>
+        <div class="about-hero-item">Opens a new revenue stream through premium billing</div>
+        <div class="about-hero-item">Handles two-way messaging at national carrier scale</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 🔹 Main Header -->
-  <header class="main-header">
-    <div class="container header-content">
-      <div class="logo">
-        <a href="{% url 'homepage' %}">
-          <img src="{% static 'Sphere/images/logo.jpg' %}" alt="NovaSphere IT Solutions">
-          <span class="logo-text">NovaSphere</span>
+  <!-- 🔹 What This Solution Covers -->
+  <section class="values-section" id="solution-coverage">
+    <div class="container">
+      <div class="values-header" data-animate>
+        <span class="values-overline">/ What We Cover /</span>
+        <h2 class="values-title">Where our short code expertise applies.</h2>
+      </div>
+
+      <div class="values-grid" data-animate>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-star'></i></div>
+          <h3>Dedicated Short Codes</h3>
+          <p>Get exclusive, unlimited use of a unique 4 or 5-digit number across all mobile networks for unrestricted keywords and apps.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-pie-chart-alt-2'></i></div>
+          <h3>Shared Short Codes</h3>
+          <p>A cost-effective model where multiple brands use the same root number, routing incoming data via unique starting keywords.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-coin-stack'></i></div>
+          <h3>Premium Rate Billing (PRSP)</h3>
+          <p>Monetize content effortlessly via premium rated SMS or USSD channels, with configurations built for transparent revenue share.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-git-pull-request'></i></div>
+          <h3>Bi-Directional Messaging</h3>
+          <p>Support seamless two-way mobile threads, allowing your application servers to instantly reply to incoming user prompts.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-file'></i></div>
+          <h3>Regulatory & Telco Licensing</h3>
+          <p>We manage CAK licensing and multi-operator provisioning so your code is compliant and live on every network.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-key'></i></div>
+          <h3>Campaign & Keyword Management</h3>
+          <p>Configure and evolve keyword routing and campaign structures as your short code use cases expand over time.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Call To Action -->
+  <section id="cta-section" class="cta-section">
+    <div class="cta-banner">
+      <img src="{% static 'images/optimized/shortcode.webp' %}"
+           loading="lazy" alt="Short Code Solutions" class="cta-bg">
+      <div class="cta-overlay"></div>
+
+      <div class="container cta-top" data-animate="fade-up">
+        <span class="cta-overline">/ Get In Touch /</span>
+        <h2 class="cta-title">Monetize your audience with premium rated SMS.</h2>
+        <a href="{% url 'contact' %}" class="cta-btn">
+          Get In Touch <i class='bx bx-right-arrow-alt'></i>
         </a>
       </div>
-      <!-- 🔹 Mobile Hamburger Menu -->
-      <div class="menu-toggle" id="menu-toggle">
-        <i class='bx bx-menu'></i>
-      </div>
 
-      <!-- 🔹 Navigation Menu -->
-      <nav class="navbar" id="navbar">
-        <ul>
-          <li><a href="{% url 'homepage' %}">Home</a></li>
-          <li><a href="{% url 'about' %}">About Us</a></li>
-          <li class="dropdown">
-            <a href="#">Solutions<i class='bx bx-chevron-down'></i></a>
-            <div class="mega-menu">
-              <div class="mega-column">
-                <h4>Our Solutions</h4>
-                  <a href="{% url 'IT_support' %}">ICT Consultancy</a>
-                  <a href="{% url 'software' %}">Software & Systems</a>
-                  <a href="{% url 'ussd' %}">USSD Solutions</a>
-                  <a href="{% url 'SMS' %}">Bulk SMS Solutions</a>
-                  <a href="{%url 'shortcode' %}">ShortCodes</a>
-                  <a href="{% url 'AI' %}">AI & Machine Learning Development</a>
-                  <a href="{% url 'IOT' %}">IoT Integration</a>
-              </div>
-            </div>
-          </li>
-          <li><a href="{% url 'events' %}">ICT Events</a></li>
-          <li><a href="{% url 'contact' %}">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- 🔹 Hero Section -->
-  <section class="hzn-info" id="hzn-intro">
-    <div class="hzn-bg-layer"></div>
-    <div class="hzn-container">
-      <div class="hzn-header" data-animate>
-        <h2 class="hzn-title"><i class='bx bx-hash'></i> Short Code Solutions & Mobile Services</h2>
-        <p class="hzn-subtitle">
-          Empower your enterprise with memorable 4 to 5-digit mobile numbers tailored for bulk interaction, voting, customer feedback, and premium billing.
+      <div class="container cta-bottom" data-animate="fade-up" data-delay="200">
+        <p class="cta-subtitle">
+          Set up flexible billing rates and access transparent, automated payout models across all major carriers. Partner with NovaSphere for seamless Premium Rate Service Provider (PRSP) systems.
         </p>
-        <span class="hzn-line"></span>
-      </div>
-
-      <div class="hzn-content-grid" data-animate>
-        <div class="hzn-text">
-          <p>
-            <strong>NovaSphere IT Solutions</strong> provides end-to-end <strong>Short Code solutions</strong> designed to simplify corporate mobile interactions. We bridge your back-end workflows directly to primary mobile network operators via specialized short digit sequences.
-          </p>
-          <p>
-            Whether your roadmap demands a fully **Dedicated Short Code** for total brand ownership or a cost-effective **Shared Short Code** utilizing keyword routing, our infrastructure handles the heavy lifting, multi-operator setup, and API configurations effortlessly.
-          </p>
-        </div>
-
-        <div class="hzn-image">
-          <img src="{% static 'Sphere/images/shortcode.webp' %}" alt="Short Code Solutions">
-        </div>
-      </div>
-
-      <div class="hzn-divider" data-animate>
-        <i class='bx bx-dots-horizontal-rounded'></i>
-      </div>
-
-      <div class="hzn-choose" id="hzn-why" data-animate>
-        <h3><i class='bx bx-dialpad'></i> Why Choose Our Short Code Services</h3>
-        <p class="hzn-lead">
-          Streamlined telco licensing, dynamic keyword classification, and robust fallback gateways optimized for heavy traffic demands.
-        </p>
-
-        <div class="hzn-features">
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-star'></i>
-            <h4>Dedicated Short Codes</h4>
-            <p>Get exclusive, unlimited use of a unique 4 or 5-digit number across all mobile networks for unrestricted keywords and apps.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-pie-chart-alt-2'></i>
-            <h4>Shared Short Codes</h4>
-            <p>A cost-effective model where multiple brands use the same root number, routing incoming data via unique starting keywords.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-coin-stack'></i>
-            <h4>Premium Rate Billing (PRSP)</h4>
-            <p>Monetize content effortlessly via Premium Rated SMS or USSD channels, featuring configured configurations for revenue share.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-git-pull-request'></i>
-            <h4>Bi-Directional Messaging</h4>
-            <p>Support seamless two-way mobile threads, allowing your application servers to instantly reply to incoming user prompts.</p>
-          </div>
+        <div class="cta-socials">
+          <a href="https://www.facebook.com/share/183QdjAYZs/" target="_blank" class="cta-social-btn">Facebook</a>
+          <a href="https://x.com/Novasphereit1" target="_blank" class="cta-social-btn">X (Twitter)</a>
+          <a href="https://www.linkedin.com/company/novasphere-it-solutions-ltd/" target="_blank" class="cta-social-btn">LinkedIn</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="hzn-cta-section" data-animate>
-  <div class="container hzn-cta-container">
-    <h3 style="color: #ffffff; font-size: 2.2rem; font-weight: 700; margin-bottom: 15px; letter-spacing: -0.5px;">
-      Monetize Your Audience with Premium Rated SMS
-    </h3>
-    <p style="color: #94a3b8; font-size: 1.15rem; max-width: 650px; margin: 0 auto 35px auto; line-height: 1.6;">
-      Set up flexible billing rates and access transparent, automated payout models across all major carriers. Partner with NovaSphere for seamless Premium Rate Service Provider (PRSP) systems.
-    </p>
-    <a href="{% url 'contact' %}" class="hzn-cta-btn">
-      <i class='bx bx-coin-stack'></i> Request a Revenue Share Quote
-    </a>
-  </div>
-</section>
-
-  <!-- 🔹 Implementation Framework -->
-  <section class="hzn-telematics" id="hzn-telematics">
-    <div class="telematics-bg"></div>
-
-    <div class="container" data-animate>
-      <h2 class="telematics-title">
-        <i class='bx bx-git-branch'></i> Our Short Code Deployment Process <i class='bx bx-slider-alt'></i>
-      </h2>
-
-      <div class="telematics-grid">
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-file'></i></div>
-          <h3>Acquisition & Compliance</h3>
-          <ul>
-            <li><strong>Regulatory Filing:</strong> Managing local Communications Authority (CA) registration requirements and compliance mapping.</li>
-            <li><strong>Telco Whitelisting:</strong> Securing network allocations across major national mobile carriers simultaneously.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-code-alt'></i></div>
-          <h3>API Endpoint Webhooks</h3>
-          <ul>
-            <li><strong>Route Configuration:</strong> Deploying real-time webhooks that route inbound SMS text streams directly onto your servers.</li>
-            <li><strong>Keyword Mapping:</strong> Configuring parsing configurations to segregate specific text payloads dynamically.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-shield-check'></i></div>
-          <h3>Capacity & Stress Testing</h3>
-          <ul>
-            <li><strong>Throughput Audits:</strong> Simulating high concurrent messaging spikes to guarantee structural endpoint reliability.</li>
-            <li><strong>Cross-Network Validation:</strong> Testing verification triggers from different carrier SIM cards for uniformity.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-line-chart'></i></div>
-          <h3>Analytics & Reporting</h3>
-          <ul>
-            <li><strong>Traffic Insights:</strong> View and filter total incoming messaging volumes and interaction histories.</li>
-            <li><strong>Payout Accounting:</strong> Transparent ledger tracking for premium metrics and shared revenue reporting models.</li>
-          </ul>
-        </div>
+  <!-- 🔹 FAQs -->
+  <section id="faqs" class="faq-section">
+    <div class="container faq-container">
+      <div class="faq-header" data-animate="fade-up">
+        <span class="faq-overline">/ FAQs /</span>
+        <h2 class="faq-title">ShortCode questions, answered.</h2>
       </div>
-    </div>
-  </section>
 
- <footer id="footer" class="footer-section">
-    <div class="footer-overlay"></div>
-    <div class="footer-glow"></div>
+      <div class="faq-list" data-animate="fade-up" data-delay="200">
 
-    <div class="container footer-container">
-      <div class="footer-grid">
-        
-        <!-- Column 1: Logo & About -->
-        <div class="footer-about" data-animate="fade-up">
-          <h2 class="footer-logo">
-            <span class="highlight">NovaSphere</span> IT Solutions
-          </h2>
-          <p class="footer-desc">
-            Your trusted partner for comprehensive enterprise IT services, digital transformation, 
-            and technology innovation. We deliver solutions that drive business growth and operational excellence.
-          </p>
-          <div class="footer-social">
-            <a href="#" class="social-link"><i class="bx bxl-linkedin"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-twitter"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-facebook"></i></a>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">01.</span>
+            <span class="faq-question-text">What's the real difference between a dedicated and a shared short code?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>A dedicated short code (a 5-digit number such as 22384) is reserved exclusively for your business — you control the entire messaging flow and it's better suited to high-volume, premium or brand-sensitive services. A shared short code is more affordable and faster to launch, but the number is shared with other businesses, each using a distinct keyword to route traffic.</p>
           </div>
         </div>
 
-        <!-- Column 2: Quick Links -->
-        <div class="footer-links" data-animate="fade-up" data-delay="200">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="{% url 'homepage' %}">Home</a></li>
-            <li><a href="{% url 'about' %}">About Us</a></li>
-            <li><a href="#how-we-do-it">Our Methodology</a></li>
-            <li><a href="#why-novasphere">Why Choose Us</a></li>
-            <li><a href="{% url 'contact' %}">Contact</a></li>
-          </ul>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">02.</span>
+            <span class="faq-question-text">How long does short code approval take with Kenyan telcos?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>The application is submitted through your network operator (Safaricom, Airtel or Telkom) and then forwarded to the Communications Authority of Kenya (CAK) for licensing. Shared codes can sometimes be activated within days; dedicated codes typically take a few weeks because each operator reviews and provisions the code independently, and it must then be activated separately on every network you want to reach.</p>
+          </div>
         </div>
 
-        <!-- Column 3: Services -->
-        <div class="footer-links" data-animate="fade-up" data-delay="400">
-          <h3>Our Services</h3>
-          <ul>
-            <li><a href="{% url 'IT_support' %}">ICT Consultancy</a></li>
-            <li><a href="{% url 'software' %}">Software & Systems</a></li>
-            <li><a href="{% url 'ussd' %}">USSD Solutions</a></li>
-            <li><a href="{% url 'SMS' %}">Bulk SMS Solutions</a></li>
-            <li><a href="{%url 'shortcode' %}">ShortCodes</a></li>
-            <li><a href="{% url 'IOT' %}">IoT Integration</a></li>
-          </ul>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">03.</span>
+            <span class="faq-question-text">Can one short code handle both SMS and USSD?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>In many cases, yes — a licensed short code can be configured to support two-way SMS (customers text a keyword and receive a reply) as well as an interactive USSD session, depending on each operator's provisioning rules. We'll confirm exactly what's supported on your target networks during the application process.</p>
+          </div>
         </div>
 
-        <!-- Column 4: Contact -->
-        <div class="footer-contact" data-animate="fade-up" data-delay="600">
-          <h3>Contact Info</h3>
-          <p><i class="bx bx-map"></i> Mpaka Plaza, Mpaka Road, Nairobi, Kenya</p>
-          <p><i class="bx bx-phone"></i> +254 714 937 625</p>
-          <p><i class="bx bx-phone"></i> +254 718 040 905</p>
-          <p><i class="bx bx-envelope"></i> info@novasphereitsolutions.co.ke</p>
-          <p><i class="bx bx-time-five"></i> Mon - Fri: 8:00am – 6:00pm</p>
-          <p><i class="bx bx-time-five"></i> Sat: 9:00am – 1:00pm</p>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">04.</span>
+            <span class="faq-question-text">Are there legal requirements for premium or charged short code services?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Kenyan law requires that any premium short code service clearly display its cost to the user before they are charged, and provide a straightforward opt-out — usually by texting STOP to the same code — which must be honoured permanently. CAK actively monitors complaints about undisclosed charges, so getting this right protects both your customers and your license.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">05.</span>
+            <span class="faq-question-text">What support do you provide once the short code is live?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>We provide ongoing monitoring for uptime and delivery issues, configuration changes as your campaigns or keyword structure evolve, and a support line for troubleshooting — so a short code that starts as a single campaign can keep expanding into new use cases without needing a new application.</p>
+          </div>
         </div>
 
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <p>© {% now "Y" %} NovaSphere IT Solutions. All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Icon (Bottom Left) -->
-  <a href="https://wa.me/254714937625" target="_blank" 
-     id="whatsapp-float" 
-     class="floating-icon whatsapp">
-    <i class='bx bxl-whatsapp'></i>
-  </a>
-
-
-
-  <!-- JavaScript -->
-  <script src="{% static 'Sphere/js/main1.js' %}"></script>
-</body>
-</html>
+  </section>
+{% endblock %}

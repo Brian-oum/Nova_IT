@@ -1,317 +1,296 @@
+{% extends "Sphere/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}NovaSphere IT Solutions | Enterprise IT Services & Digital Transformation{% endblock %}</title>
 
-  <meta name="description" content="NovaSphere IT Solutions provides comprehensive enterprise IT services, cybersecurity, cloud solutions, and digital transformation across Africa.">
-  <meta name="keywords" content="IT services, cybersecurity, cloud computing, enterprise software, networking, digital transformation">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="NovaSphere IT Solutions">
-  <link rel="canonical" href="https://novasphereitsolutions.co.ke/">
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+{% block title %}IoT Integration Services Kenya | Smart Devices & Sensor Networks | NovaSphere{% endblock %}
+{% block meta_description %}NovaSphere IT Solutions integrates IoT ecosystems for Kenyan enterprises — multi-protocol sensor networks, real-time cloud sync, analytics dashboards, and cross-platform device management.{% endblock %}
+{% block meta_keywords %}IoT integration Kenya, smart device network Nairobi, sensor integration Africa, IoT platform Kenya, MQTT IoT solutions{% endblock %}
+{% block canonical_url %}https://novasphereitsolutions.co.ke/iot-integration/{% endblock %}
 
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+{% block og_title %}IoT Integration Services Kenya | Smart Devices & Sensor Networks | NovaSphere{% endblock %}
+{% block og_description %}NovaSphere connects smart sensors, controllers, and devices across your enterprise — MQTT/HTTP/TCP-IP protocols, cloud sync, analytics, and secure cross-platform access.{% endblock %}
+{% block og_url %}https://novasphereitsolutions.co.ke/iot-integration/{% endblock %}
+{% block og_image %}https://novasphereitsolutions.co.ke/static/images/og-iot.jpg{% endblock %}
 
-  <!-- Box Icons-->
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+{% block twitter_title %}IoT Integration Services Kenya | Smart Devices & Sensor Networks | NovaSphere{% endblock %}
+{% block twitter_description %}NovaSphere connects smart sensors, controllers, and devices across your enterprise — MQTT/HTTP/TCP-IP protocols, cloud sync, analytics, and secure cross-platform access.{% endblock %}
+{% block twitter_image %}https://novasphereitsolutions.co.ke/static/images/og-iot.jpg{% endblock %}
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="{% static 'Sphere/css/style1.css' %}" />
-  <link rel="icon" href="{% static 'Sphere/images/logo.jpg' %}" type="image/x-icon" />
-</head>
-<body>
+{% block schema %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "IoT Integration",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "NovaSphere IT Solutions",
+    "url": "https://novasphereitsolutions.co.ke/"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Kenya"
+  },
+  "name": "IoT Integration & Smart Device Solutions",
+  "description": "IoT integration services including smart devices and sensor networks for Kenyan businesses.",
+  "url": "https://novasphereitsolutions.co.ke/iot-integration/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://novasphereitsolutions.co.ke/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Solutions",
+      "item": "https://novasphereitsolutions.co.ke/solutions/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "IoT Integration",
+      "item": "https://novasphereitsolutions.co.ke/iot-integration/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which industries in Kenya are getting the most value from IoT today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agriculture, water utilities, logistics and facilities management currently show some of the most mature IoT adoption in Kenya \u2014 from smart water metering that detects leaks and unusual usage patterns, to soil-moisture-driven irrigation scheduling, to cold-chain and asset tracking for goods in transit. We prioritise use cases with a clear, measurable payback rather than sensors for their own sake."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you supply the hardware and sensors, or just the software integration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both are available. We can source and configure sensors and gateways for you, or integrate with hardware you already own \u2014 our core strength is the software layer: dashboards, alerting rules and analytics that turn raw sensor readings into decisions your team can act on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does IoT work reliably where internet or cellular coverage is patchy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We design connectivity around what's actually available at your site: standard cellular (3G/4G) where signal is strong, lower-power wide-area connectivity for large rural sites with weak cellular coverage, and SMS or USSD fallback for critical alerts so essential notifications still reach you even if a primary data link drops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the data from IoT devices kept secure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We apply encrypted transport for data in transit, role-based access controls on the dashboard, and network segmentation to keep device traffic isolated from your core business systems \u2014 protecting sensor and operational data both in transit and at rest, in line with data protection best practice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What kind of results can well-scoped IoT projects realistically deliver?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Results vary by use case, but comparable smart-irrigation deployments in Kenyan agriculture have reported significantly reduced water consumption alongside improved yields once farmers moved from fixed watering schedules to sensor-driven, real-time decisions. We scope each project around a specific, measurable outcome like this rather than a vague 'go digital' goal."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
 
+{% block content %}
+<!-- 🔹 Hero Section -->
+<section class="about-hero" id="solution-hero">
+    <img src="{% static 'images/optimized/94170.webp' %}" loading="lazy" alt="IoT Integration Solutions" class="about-hero-bg">
+    <div class="about-hero-overlay"></div>
 
-  <!-- 🔹 Subheader -->
-  <div class="subheader">
-    <div class="container subheader-content">
-      <div class="left-info">
-        <span>
-          <i class='bx bx-phone'></i> 
-          <a href="tel:+254714937625">+254 714 937 625</a> |
-          <a href="tel:+254 718 040 905">+254 718 040 905</a>
-        </span>
-        <span>
-          <i class='bx bx-envelope'></i> 
-          <a href="mailto:info@novasphereitsolutions.co.ke">info@novasphereitsolutions.co.ke</a>
-        </span>
-        <span>
-          <i class='bx bx-map'></i> 
-          <a href="https://www.google.com/maps?q=Nairobi,Kenya" target="_blank">Nairobi, Kenya</a>
-        </span>
+    <div class="container about-hero-top" data-animate>
+      <span class="about-hero-eyebrow">/ IoT Integration /</span>
+    </div>
+
+    <div class="container about-hero-bottom" data-animate>
+      <div class="about-hero-left">
+        <div class="about-hero-mv">
+          <h1 class="about-hero-title">IoT Integration</h1>
+          <p class="about-hero-desc">
+            NovaSphere IT Solutions delivers comprehensive IoT integration that unifies diverse devices, sensors, and systems into one connected network. Our platform enables real-time communication, secure data exchange, and automated decision-making across multiple IoT environments — from telematics and fuel sensors to e-locks, cameras, and software platforms.
+          </p>
+        </div>
+
+        <div class="about-hero-mv">
+          <h2 class="about-hero-subtitle">How We Deliver It</h2>
+          <p class="about-hero-desc">
+            We help organizations connect hardware with digital intelligence, integrating standardized communication protocols, cloud-based dashboards, and encrypted APIs so devices in the field and systems in the office stay in sync at all times.
+          </p>
+        </div>
       </div>
-      <div class="right-socials">
-        <a href="#"><i class='bx bxl-facebook'></i></a>
-        <a href="#"><i class='bx bxl-twitter'></i></a>
-        <a href="#"><i class='bx bxl-instagram'></i></a>
-        <a href="#"><i class='bx bxl-linkedin'></i></a>
+
+      <div class="about-hero-right">
+        <div class="about-hero-item">Gives real-time visibility into assets and operations</div>
+        <div class="about-hero-item">Cuts downtime with early, automated alerts</div>
+        <div class="about-hero-item">Unifies scattered hardware into one connected ecosystem</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 🔹 Main Header -->
-  <header class="main-header">
-    <div class="container header-content">
-      <div class="logo">
-        <a href="{% url 'homepage' %}">
-          <img src="{% static 'Sphere/images/logo.jpg' %}" alt="NovaSphere IT Solutions">
-          <span class="logo-text">NovaSphere</span>
+  <!-- 🔹 What This Solution Covers -->
+  <section class="values-section" id="solution-coverage">
+    <div class="container">
+      <div class="values-header" data-animate>
+        <span class="values-overline">/ What We Cover /</span>
+        <h2 class="values-title">Where our IoT integration expertise applies.</h2>
+      </div>
+
+      <div class="values-grid" data-animate>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-map-alt'></i></div>
+          <h3>Seamless Device Connectivity</h3>
+          <p>Integrate sensors, trackers, and controllers across multiple networks with standardized communication protocols.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-video-recording'></i></div>
+          <h3>Real-time Data Synchronization</h3>
+          <p>Enable continuous data exchange between field devices and cloud systems for real-time insights and automation.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-gas-pump'></i></div>
+          <h3>Secure API Integration</h3>
+          <p>Connect your existing ERP, CRM, or fleet management software securely through encrypted APIs and SDKs.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-cog'></i></div>
+          <h3>Cloud-based Architecture</h3>
+          <p>Access and manage connected devices from a centralized cloud dashboard with automated analytics and control.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-bell'></i></div>
+          <h3>Remote Monitoring & Alerts</h3>
+          <p>Get instant automated alerts on anomalies, thresholds, or failures so issues are caught before they escalate.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon"><i class='bx bx-car'></i></div>
+          <h3>Fleet & Asset Tracking</h3>
+          <p>Track vehicles, equipment, and shipments in real time with telematics built for logistics and field operations.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Call To Action -->
+  <section id="cta-section" class="cta-section">
+    <div class="cta-banner">
+      <img src="{% static 'images/optimized/94170.webp' %}"
+           loading="lazy" alt="IoT Integration Solutions" class="cta-bg">
+      <div class="cta-overlay"></div>
+
+      <div class="container cta-top" data-animate="fade-up">
+        <span class="cta-overline">/ Get In Touch /</span>
+        <h2 class="cta-title">Ready to unify your smart hardware infrastructure?</h2>
+        <a href="{% url 'contact' %}" class="cta-btn">
+          Get In Touch <i class='bx bx-right-arrow-alt'></i>
         </a>
       </div>
-      <!-- 🔹 Mobile Hamburger Menu -->
-      <div class="menu-toggle" id="menu-toggle">
-        <i class='bx bx-menu'></i>
-      </div>
 
-      <!-- 🔹 Navigation Menu -->
-      <nav class="navbar" id="navbar">
-        <ul>
-          <li><a href="{% url 'homepage' %}">Home</a></li>
-          <li><a href="{% url 'about' %}">About Us</a></li>
-          <li class="dropdown">
-            <a href="#">Solutions<i class='bx bx-chevron-down'></i></a>
-            <div class="mega-menu">
-              <div class="mega-column">
-                <h4>Our Solutions</h4>
-                  <a href="{% url 'IT_support' %}">ICT Consultancy</a>
-                  <a href="{% url 'software' %}">Software & Systems</a>
-                  <a href="{% url 'ussd' %}">USSD Solutions</a>
-                  <a href="{% url 'SMS' %}">Bulk SMS Solutions</a>
-                  <a href="{%url 'shortcode' %}">ShortCodes</a>
-                  <a href="{% url 'AI' %}">AI & Machine Learning Development</a>
-                  <a href="{% url 'IOT' %}">IoT Integration</a>
-              </div>
-            </div>
-          </li>
-          <li><a href="{% url 'events' %}">ICT Events</a></li>
-          <li><a href="{% url 'contact' %}">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- 🔹 Hero Section -->
-  <section class="hzn-info" id="hzn-intro">
-    <div class="hzn-bg-layer"></div>
-    <div class="hzn-container">
-      <div class="hzn-header" data-animate>
-        <h2 class="hzn-title">
-          <i class='bx bx-building-house'></i>IoT Integration
-        </h2>
-        <p class="hzn-subtitle">
-          Connect sensors, devices, and enterprise platforms into one unified ecosystem. Achieve seamless communication between hardware, applications, and the cloud.
+      <div class="container cta-bottom" data-animate="fade-up" data-delay="200">
+        <p class="cta-subtitle">
+          Stop managing disconnected silos. Bring your sensors, telemetry hardware, and central applications into a single, high-performance IoT ecosystem with NovaSphere.
         </p>
-        <span class="hzn-line"></span>
-      </div>
-
-      <div class="hzn-content-grid" data-animate>
-        <div class="hzn-text">
-          <p>
-            <strong>NovaSphere IT Solutions</strong> delivers comprehensive <strong>IoT Integration Solutions</strong> that unify diverse devices, sensors, and systems into one connected network. Our platform enables real-time communication, secure data exchange, and automated decision-making across multiple IoT environments.
-          </p>
-          <p>
-            We help organizations connect hardware with digital intelligence — integrating telematics systems, fuel sensors, e-locks, cameras, and software platforms to create scalable, interoperable IoT ecosystems for smarter operations.
-          </p>
-        </div>
-
-        <div class="hzn-image">
-          <img src="{% static 'Sphere/images/94170.webp' %}" alt="IoT Devices">
-        </div>
-      </div>
-
-      <div class="hzn-divider" data-animate>
-        <i class='bx bx-dots-horizontal-rounded'></i>
-      </div>
-
-      <div class="hzn-choose" id="hzn-why" data-animate>
-        <h3><i class='bx bx-trophy'></i> Why Choose Our IoT Integration Service</h3>
-        <p class="hzn-lead">
-          Our IoT integration framework ensures interoperability, data visibility, and scalability across your connected operations.
-        </p>
-
-        <div class="hzn-features">
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-map-alt'></i>
-            <h4>Seamless Device Connectivity</h4>
-              <p>Integrate sensors, trackers, and controllers across multiple networks with standardized communication protocols.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-video-recording'></i>
-            <h4>Real-time Data Synchronization</h4>
-              <p>Enable continuous data exchange between field devices and cloud systems for real-time insights and automation.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-gas-pump'></i>
-            <h4>Secure API Integration</h4>
-              <p>Connect your existing ERP, CRM, or fleet management software securely through encrypted APIs and SDKs.</p>
-          </div>
-
-          <div class="hzn-feature-box" data-animate>
-            <i class='bx bx-cog'></i>
-            <h4>Cloud-based Architecture</h4>
-              <p>Access and manage connected devices from a centralized cloud dashboard with automated analytics and control.</p>
-          </div>
+        <div class="cta-socials">
+          <a href="https://www.facebook.com/share/183QdjAYZs/" target="_blank" class="cta-social-btn">Facebook</a>
+          <a href="https://x.com/Novasphereit1" target="_blank" class="cta-social-btn">X (Twitter)</a>
+          <a href="https://www.linkedin.com/company/novasphere-it-solutions-ltd/" target="_blank" class="cta-social-btn">LinkedIn</a>
         </div>
       </div>
     </div>
   </section>
 
-
-  <!-- 🔹 Telematics Section -->
-  <section class="hzn-telematics" id="hzn-telematics">
-    <div class="telematics-bg"></div>
-
-    <div class="container" data-animate>
-      <h2 class="telematics-title">
-        <i class='bx bx-cog'></i>
-        How Our IoT Integration Works
-        <i class='bx bx-network-chart'></i>
-      </h2>
-
-      <div class="telematics-grid">
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-plug'></i></div>
-          <h3>Device Integration</h3>
-          <ul>
-            <li><strong>Multi-Protocol Support:</strong> Connects sensors, trackers, and controllers via MQTT, HTTP, or TCP/IP.</li>
-            <li><strong>Hardware Compatibility:</strong> Works with telematics devices, e-locks, cameras, and industrial IoT equipment.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-transfer-alt'></i></div>
-          <h3>Data Flow & Mapping</h3>
-          <ul>
-            <li><strong>Real-Time Streams:</strong> Collect and route IoT data to analytics engines or third-party platforms.</li>
-            <li><strong>Data Normalization:</strong> Convert raw device signals into readable insights for consistent reporting.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-cloud-upload'></i></div>
-          <h3>Cloud Synchronization</h3>
-          <ul>
-            <li><strong>Unified Cloud Platform:</strong> Sync all connected assets to a single cloud infrastructure.</li>
-            <li><strong>Scalable Infrastructure:</strong> Supports large-scale deployments and cross-platform connectivity.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-analyse'></i></div>
-          <h3>Analytics & Visualization</h3>
-          <ul>
-            <li><strong>Interactive Dashboards:</strong> Visualize live sensor readings, performance metrics, and alerts.</li>
-            <li><strong>Custom Reports:</strong> Generate data-driven insights for predictive maintenance and optimization.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-lock-alt'></i></div>
-          <h3>Security & Compliance</h3>
-          <ul>
-            <li><strong>End-to-End Encryption:</strong> Protects communication between devices, gateways, and cloud endpoints.</li>
-            <li><strong>Role-Based Access:</strong> Manage permissions for users, admins, and integrated systems.</li>
-          </ul>
-        </div>
-
-        <div class="telematics-card" data-animate>
-          <div class="card-icon"><i class='bx bx-globe'></i></div>
-          <h3>Cross-Platform Access</h3>
-          <ul>
-            <li><strong>Anywhere Connectivity:</strong> Monitor and manage your integrated systems from any device.</li>
-            <li><strong>Open API Ecosystem:</strong> Integrates easily with third-party applications and industry platforms.</li>
-          </ul>
-        </div>
+  <!-- 🔹 FAQs -->
+  <section id="faqs" class="faq-section">
+    <div class="container faq-container">
+      <div class="faq-header" data-animate="fade-up">
+        <span class="faq-overline">/ FAQs /</span>
+        <h2 class="faq-title">IoT Integration questions, answered.</h2>
       </div>
-    </div>
-  </section>
 
+      <div class="faq-list" data-animate="fade-up" data-delay="200">
 
- <footer id="footer" class="footer-section">
-    <div class="footer-overlay"></div>
-    <div class="footer-glow"></div>
-
-    <div class="container footer-container">
-      <div class="footer-grid">
-        
-        <!-- Column 1: Logo & About -->
-        <div class="footer-about" data-animate="fade-up">
-          <h2 class="footer-logo">
-            <span class="highlight">NovaSphere</span> IT Solutions
-          </h2>
-          <p class="footer-desc">
-            Your trusted partner for comprehensive enterprise IT services, digital transformation, 
-            and technology innovation. We deliver solutions that drive business growth and operational excellence.
-          </p>
-          <div class="footer-social">
-            <a href="#" class="social-link"><i class="bx bxl-linkedin"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-twitter"></i></a>
-            <a href="#" class="social-link"><i class="bx bxl-facebook"></i></a>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">01.</span>
+            <span class="faq-question-text">Which industries in Kenya are getting the most value from IoT today?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Agriculture, water utilities, logistics and facilities management currently show some of the most mature IoT adoption in Kenya — from smart water metering that detects leaks and unusual usage patterns, to soil-moisture-driven irrigation scheduling, to cold-chain and asset tracking for goods in transit. We prioritise use cases with a clear, measurable payback rather than sensors for their own sake.</p>
           </div>
         </div>
 
-        <!-- Column 2: Quick Links -->
-        <div class="footer-links" data-animate="fade-up" data-delay="200">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="{% url 'homepage' %}">Home</a></li>
-            <li><a href="{% url 'about' %}">About Us</a></li>
-            <li><a href="#how-we-do-it">Our Methodology</a></li>
-            <li><a href="#why-novasphere">Why Choose Us</a></li>
-            <li><a href="{% url 'contact' %}">Contact</a></li>
-          </ul>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">02.</span>
+            <span class="faq-question-text">Do you supply the hardware and sensors, or just the software integration?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Both are available. We can source and configure sensors and gateways for you, or integrate with hardware you already own — our core strength is the software layer: dashboards, alerting rules and analytics that turn raw sensor readings into decisions your team can act on.</p>
+          </div>
         </div>
 
-        <!-- Column 3: Services -->
-        <div class="footer-links" data-animate="fade-up" data-delay="400">
-          <h3>Our Services</h3>
-          <ul>
-            <li><a href="{% url 'IT_support' %}">ICT Consultancy</a></li>
-            <li><a href="{% url 'software' %}">Software & Systems</a></li>
-            <li><a href="{% url 'ussd' %}">USSD Solutions</a></li>
-            <li><a href="{% url 'SMS' %}">Bulk SMS Solutions</a></li>
-            <li><a href="{%url 'shortcode' %}">ShortCodes</a></li>
-            <li><a href="{% url 'IOT' %}">IoT Integration</a></li>
-          </ul>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">03.</span>
+            <span class="faq-question-text">How does IoT work reliably where internet or cellular coverage is patchy?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>We design connectivity around what's actually available at your site: standard cellular (3G/4G) where signal is strong, lower-power wide-area connectivity for large rural sites with weak cellular coverage, and SMS or USSD fallback for critical alerts so essential notifications still reach you even if a primary data link drops.</p>
+          </div>
         </div>
 
-        <!-- Column 4: Contact -->
-        <div class="footer-contact" data-animate="fade-up" data-delay="600">
-          <h3>Contact Info</h3>
-          <p><i class="bx bx-map"></i> Mpaka Plaza, Mpaka Road, Nairobi, Kenya</p>
-          <p><i class="bx bx-phone"></i> +254 714 937 625</p>
-          <p><i class="bx bx-phone"></i> +254 718 040 905</p>
-          <p><i class="bx bx-envelope"></i> info@novasphereitsolutions.co.ke</p>
-          <p><i class="bx bx-time-five"></i> Mon - Fri: 8:00am – 6:00pm</p>
-          <p><i class="bx bx-time-five"></i> Sat: 9:00am – 1:00pm</p>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">04.</span>
+            <span class="faq-question-text">How is the data from IoT devices kept secure?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>We apply encrypted transport for data in transit, role-based access controls on the dashboard, and network segmentation to keep device traffic isolated from your core business systems — protecting sensor and operational data both in transit and at rest, in line with data protection best practice.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-number">05.</span>
+            <span class="faq-question-text">What kind of results can well-scoped IoT projects realistically deliver?</span>
+            <span class="faq-toggle"><i class='bx bx-chevron-right'></i></span>
+          </button>
+          <div class="faq-answer">
+            <p>Results vary by use case, but comparable smart-irrigation deployments in Kenyan agriculture have reported significantly reduced water consumption alongside improved yields once farmers moved from fixed watering schedules to sensor-driven, real-time decisions. We scope each project around a specific, measurable outcome like this rather than a vague 'go digital' goal.</p>
+          </div>
         </div>
 
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <p>© {% now "Y" %} NovaSphere IT Solutions. All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Icon (Bottom Left) -->
-  <a href="https://wa.me/254714937625" target="_blank" 
-     id="whatsapp-float" 
-     class="floating-icon whatsapp">
-    <i class='bx bxl-whatsapp'></i>
-  </a>
-
-
-
-  <!-- JavaScript -->
-  <script src="{% static 'Sphere/js/main1.js' %}"></script>
-</body>
-</html>
+  </section>
+{% endblock %}

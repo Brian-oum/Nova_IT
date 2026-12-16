@@ -1,0 +1,451 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>{% block title %}NovaSphere IT Solutions | Enterprise IT Services in Kenya & Africa{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}NovaSphere IT Solutions delivers enterprise IT consultancy, custom software, USSD, Bulk SMS, AI/ML, and IoT integration services across Kenya and Africa.{% endblock %}">
+<meta name="keywords" content="{% block meta_keywords %}IT services Kenya, enterprise IT solutions Nairobi, digital transformation Africa, IT consultancy Kenya, USSD development, bulk SMS Kenya{% endblock %}">
+<meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}">
+<meta name="author" content="NovaSphere IT Solutions">
+<link rel="canonical" href="{% block canonical_url %}https://novasphereitsolutions.co.ke/{% endblock %}">
+
+<!-- Open Graph -->
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:title" content="{% block og_title %}NovaSphere IT Solutions | Enterprise IT Services in Kenya & Africa{% endblock %}">
+<meta property="og:description" content="{% block og_description %}Enterprise IT services, digital transformation, custom software, USSD, Bulk SMS, AI/ML and IoT integration across Kenya and Africa.{% endblock %}">
+<meta property="og:url" content="{% block og_url %}https://novasphereitsolutions.co.ke/{% endblock %}">
+<meta property="og:image" content="{% block og_image %}https://novasphereitsolutions.co.ke{% static 'images/og-homepage.jpg' %}{% endblock %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="NovaSphere IT Solutions">
+<meta property="og:locale" content="en_KE">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@NovaSphereKE">
+<meta name="twitter:title" content="{% block twitter_title %}NovaSphere IT Solutions{% endblock %}">
+<meta name="twitter:description" content="{% block twitter_description %}Enterprise IT services and digital transformation across Kenya and Africa.{% endblock %}">
+<meta name="twitter:image" content="{% block twitter_image %}https://novasphereitsolutions.co.ke{% static 'images/og-homepage.jpg' %}{% endblock %}">
+
+<!-- JSON-LD: Organization + LocalBusiness -->
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://novasphereitsolutions.co.ke/#organization",
+      "name": "NovaSphere IT Solutions",
+      "url": "https://novasphereitsolutions.co.ke/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://novasphereitsolutions.co.ke/static/images/logo.jpg"
+      },
+      "sameAs": [
+        "https://x.com/Novasphereit1",
+        "https://www.facebook.com/share/183QdjAYZs/",
+        "https://www.linkedin.com/company/novasphere-it-solutions-ltd/",
+        "https://www.instagram.com/novasphereitsolutions?igsh=dHk3YzQ4eXAyYWp2"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+254-714-937-625",
+        "contactType": "customer service",
+        "areaServed": ["KE", "Africa"],
+        "availableLanguage": ["English", "Swahili"]
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://novasphereitsolutions.co.ke/#localbusiness",
+      "name": "NovaSphere IT Solutions",
+      "image": "https://novasphereitsolutions.co.ke/static/images/logo.jpg",
+      "url": "https://novasphereitsolutions.co.ke/",
+      "telephone": "+254-714-937-625",
+      "email": "info@novasphereitsolutions.co.ke",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Mpaka Plaza, Mpaka Road",
+        "addressLocality": "Nairobi",
+        "addressCountry": "KE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -1.2921,
+        "longitude": 36.8219
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday"],
+          "opens": "09:00",
+          "closes": "13:00"
+        }
+      ],
+      "priceRange": "$$",
+      "currenciesAccepted": "KES",
+      "paymentAccepted": "Cash, Mobile Money, Bank Transfer",
+      "areaServed": "Kenya"
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+<!-- Google tag (gtag.js) — deferred until analytics consent is granted (see main1.js applyConsent). Saves ~65 KiB of unused JS on first load for visitors who haven't opted in yet. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  window.__loadAnalytics = function () {
+    if (window.__analyticsLoaded) return;
+    window.__analyticsLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-XMWML4V55T';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-XMWML4V55T');
+  };
+</script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome removed: audit showed 100% unused (18.3 KiB) — this site uses Boxicons exclusively.
+     If you confirm a fa-icon is used somewhere else in the codebase, re-add it scoped to just that page using the existing extra-head block instead of globally. -->
+
+<!-- Box Icons -->
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<!-- Stylesheet: loaded render-blocking on purpose. It was previously loaded async
+     (preload+swap) to shave a little off FCP, but that caused the page to paint
+     once unstyled and then reflow into its real layout once the CSS arrived —
+     which was producing a CLS score of ~0.96 (body + header snapping into place).
+     Now that caching is fixed (repeat visits won't even re-fetch this) and images
+     are being shrunk significantly, blocking on ~22 KiB of CSS is a much smaller
+     cost than a near-total CLS failure. -->
+<link rel="stylesheet" href="{% static 'css/style1.css' %}">
+
+<!-- ============ Favicons for all screens/devices ============ -->
+<link rel="icon" href="{% static 'images/nova_logo.png' %}" type="image/x-icon" />
+<link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon-16x16.png' %}">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32x32.png' %}">
+<link rel="icon" type="image/png" sizes="48x48" href="{% static 'images/favicon-48x48.png' %}">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/android-chrome-192x192.png' %}">
+<link rel="icon" type="image/png" sizes="512x512" href="{% static 'images/android-chrome-512x512.png' %}">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}">
+<link rel="mask-icon" href="{% static 'images/safari-pinned-tab.svg' %}" color="#0d1b2a">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="manifest" href="{% static 'site.webmanifest' %}">
+<link rel="preload" as="image" fetchpriority="high"
+      imagesrcset="{% static 'images/optimized/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai-800.webp' %} 800w,
+                   {% static 'images/optimized/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai-1200.webp' %} 1200w,
+                   {% static 'images/optimized/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai-1600.webp' %} 1600w,
+                   {% static 'images/optimized/server-racks-computer-network-security-server-room-data-center-dark-blue-generative-ai.webp' %} 1920w"
+      imagesizes="100vw">
+{# NOTE: drop the actual PNG/SVG files above into your static/images folder — #}
+{# {% static 'images/logo.jpg' %} is used as the safe fallback so nothing breaks until you do. #}
+
+<!-- Meta Pixel Code — deferred until marketing consent is granted (see main1.js applyConsent, which already calls window.__loadMetaPixel). Saves ~40 KiB of unused JS on first load for visitors who haven't opted in yet. -->
+<script>
+window.__loadMetaPixel = function () {
+  if (window.__metaPixelLoaded) return;
+  window.__metaPixelLoaded = true;
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1032876939197671');
+  fbq('track', 'PageView');
+};
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1032876939197671&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+{% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+{% block preloader %}{% endblock %}
+
+<!-- ============ TOPBAR ============ -->
+<div class="subheader">
+  <div class="container subheader-content">
+    <div class="left-info">
+      <span>
+        <i class='bx bx-phone'></i>
+        <a href="tel:+254714937625">+254 714 937 625</a> |
+        <a href="tel:+254718040905">+254 718 040 905</a>
+      </span>
+      <span>
+        <i class='bx bx-envelope'></i>
+        <a href="mailto:info@novasphereitsolutions.co.ke">info@novasphereitsolutions.co.ke</a>
+      </span>
+      <span>
+        <i class='bx bx-map'></i>
+        <a href="https://www.google.com/maps?q=Nairobi,Kenya" target="_blank">Nairobi, Kenya</a>
+      </span>
+    </div>
+    <div class="right-socials">
+      <a href="https://www.facebook.com/share/183QdjAYZs/"><i class='bx bxl-facebook'></i></a>
+      <a href="https://x.com/Novasphereit1"><i class='bx bxl-twitter'></i></a>
+      <a href="https://www.instagram.com/novasphereitsolutions?igsh=dHk3YzQ4eXAyYWp2"><i class='bx bxl-instagram'></i></a>
+      <a href="https://www.linkedin.com/company/novasphere-it-solutions-ltd/"><i class='bx bxl-linkedin'></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN HEADER / NAVBAR ============ -->
+<header class="main-header">
+  <div class="container header-content">
+    <div class="logo">
+      <a href="{% url 'homepage' %}" class="logo-link">
+        <img src="{% static 'images/optimized/nova_logo.webp' %}" loading="lazy" alt="" width="65" height="72" class="logo-mark">
+        <span class="logo-text">
+          <span class="logo-title">
+            <span class="logo-title--accent">Nova</span><span class="logo-title--dark">Sphere IT</span>
+          </span>
+          <span class="logo-title logo-title--sub">Solutions</span>
+          <span class="logo-tagline">
+            <span class="logo-tagline--accent">Your World</span>
+            <span class="logo-tagline--dark">Class IT Solutions Partner</span>
+          </span>
+        </span>
+      </a>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <i class='bx bx-menu'></i>
+    </div>
+
+    <nav class="navbar" id="navbar">
+      <ul>
+        <li><a href="{% url 'homepage' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li class="dropdown">
+          <a href="#">Solutions<i class='bx bx-chevron-down'></i></a>
+          <div class="mega-menu">
+            <div class="mega-column">
+              <h4>Our Solutions</h4>
+                <a href="{% url 'IT_support' %}">ICT Consultancy</a>
+                <a href="{% url 'software' %}">Software & Systems</a>
+                <a href="{% url 'ussd' %}">USSD Solutions</a>
+                <a href="{% url 'SMS' %}">Bulk SMS Solutions</a>
+                <a href="{% url 'shortcode' %}">ShortCodes</a>
+                <a href="{% url 'AI' %}">AI & Machine Learning Development</a>
+                <a href="{% url 'IOT' %}">IoT Integration</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="{% url 'events' %}">ICT Events</a></li>
+        <li><a href="{% url 'blog_list' %}">Blog</a></li>
+        <li class="dropdown">
+          <a href="#">Tasks<i class='bx bx-chevron-down'></i></a>
+          <div class="mega-menu">
+            <div class="mega-column">
+              <h4>Tasks</h4>
+                <a href="{% url 'task_list' %}">Browse Tasks</a>
+                <a href="{% url 'post_task' %}">Post a Task</a>
+                {% if user.is_authenticated %}
+                  <a href="{% url 'dashboard' %}">My Dashboard</a>
+                {% endif %}
+            </div>
+          </div>
+        </li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ PAGE CONTENT ============ -->
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" class="footer-section">
+  <div class="footer-overlay"></div>
+  <div class="footer-glow"></div>
+
+  <div class="container footer-container">
+    <div class="footer-top">
+
+      <div class="footer-about" data-animate="fade-up">
+        <h2 class="footer-logo">
+          <span class="highlight">NovaSphere</span> IT Solutions
+        </h2>
+        <p class="footer-desc">
+          Your trusted partner for comprehensive enterprise IT services, digital transformation,
+          and technology innovation. We deliver solutions that drive business growth and operational excellence.
+        </p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/share/183QdjAYZs/" class="footer-social-btn">Facebook</a>
+          <a href="https://x.com/Novasphereit1" class="footer-social-btn">X (Twitter)</a>
+          <a href="https://www.instagram.com/novasphereitsolutions?igsh=dHk3YzQ4eXAyYWp2" class="footer-social-btn">Instagram</a>
+          <a href="https://www.linkedin.com/company/novasphere-it-solutions-ltd/" class="footer-social-btn">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="footer-right" data-animate="fade-up" data-delay="200">
+        <a href="mailto:info@novasphereitsolutions.co.ke" class="footer-email">info@novasphereitsolutions.co.ke</a>
+
+        <div class="footer-links-grid">
+          <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="{% url 'homepage' %}">Home</a></li>
+              <li><a href="{% url 'about' %}">About Us</a></li>
+              <li><a href="{% url 'events' %}">ICT Events</a></li>
+              <li><a href="{% url 'blog_list' %}">Blog</a></li>
+              <li><a href="{% url 'contact' %}">Contact</a></li>
+              <li><a href="{% url 'privacy_policy' %}">Privacy Policy</a></li>
+              <li><a href="#" class="open-cookie-settings">Cookie Settings</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h3>Our Services</h3>
+            <ul>
+              <li><a href="{% url 'IT_support' %}">ICT Consultancy</a></li>
+              <li><a href="{% url 'software' %}">Software & Systems</a></li>
+              <li><a href="{% url 'ussd' %}">USSD Solutions</a></li>
+              <li><a href="{% url 'SMS' %}">Bulk SMS Solutions</a></li>
+              <li><a href="{% url 'shortcode' %}">ShortCodes</a></li>
+              <li><a href="{% url 'IOT' %}">IoT Integration</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links footer-contact">
+            <h3>Contact Info</h3>
+            <ul>
+              <li><i class="bx bx-map"></i> Mpaka Plaza, Mpaka Road, Nairobi, Kenya</li>
+              <li><i class="bx bx-phone"></i> +254 714 937 625</li>
+              <li><i class="bx bx-phone"></i> +254 718 040 905</li>
+              <li><i class="bx bx-envelope"></i> info@novasphereitsolutions.co.ke</li>
+              <li><i class="bx bx-time-five"></i> Mon - Fri: 8:00am – 6:00pm</li>
+              <li><i class="bx bx-time-five"></i> Sat: 9:00am – 1:00pm</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>&copy; {% now "Y" %} NovaSphere IT Solutions. All Rights Reserved.</p>
+      <p class="footer-bottom-credit">Powered by <span>NovaSphere IT Solutions</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FLOAT ============ -->
+<a href="https://wa.me/254714937625" target="_blank"
+   id="whatsapp-float"
+   class="floating-icon whatsapp"
+   aria-label="Chat on WhatsApp">
+  <i class='bx bxl-whatsapp'></i>
+</a>
+
+<!-- ============ COOKIE CONSENT ============ -->
+{% block cookie_banner %}
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="cookie-banner-text">
+    <p>
+      We use cookies to keep the site running smoothly, understand how it's used, and, or with your permission.
+      Read our<a href="{% url 'privacy_policy' %}">Privacy &amp; Cookie Policy</a> to learn more.
+    </p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button type="button" id="cookie-manage" class="cookie-btn cookie-btn-ghost">Manage Preferences</button>
+    <button type="button" id="cookie-reject" class="cookie-btn cookie-btn-outline">Reject Non-Essential</button>
+    <button type="button" id="cookie-accept-all" class="cookie-btn cookie-btn-primary">Accept All</button>
+  </div>
+</div>
+{% endblock %}
+
+<div id="cookie-modal" class="cookie-modal">
+  <div class="cookie-modal-content">
+    <button type="button" id="cookie-modal-close" class="cookie-modal-close" aria-label="Close">&times;</button>
+    <h3>Cookie Preferences</h3>
+    <p class="cookie-modal-intro">
+      Choose which categories of cookies we can use on this site. You can change this at any time from the
+      "Cookie settings" link in the footer.
+    </p>
+
+    <div class="cookie-category">
+      <div class="cookie-category-header">
+        <span>Strictly Necessary</span>
+        <label class="cookie-switch cookie-switch-disabled">
+          <input type="checkbox" checked disabled>
+          <span class="cookie-slider"></span>
+        </label>
+      </div>
+      <p>Required for core site features like navigation and forms. Always on.</p>
+    </div>
+
+    <div class="cookie-category">
+      <div class="cookie-category-header">
+        <span>Analytics</span>
+        <label class="cookie-switch">
+          <input type="checkbox" id="consent-analytics">
+          <span class="cookie-slider"></span>
+        </label>
+      </div>
+      <p>Helps us understand how visitors use the site so we can improve it.</p>
+    </div>
+
+    <div class="cookie-category">
+      <div class="cookie-category-header">
+        <span>Marketing</span>
+        <label class="cookie-switch">
+          <input type="checkbox" id="consent-marketing">
+          <span class="cookie-slider"></span>
+        </label>
+      </div>
+      <p>Used by services like Meta Pixel to measure and personalize ads.</p>
+    </div>
+
+    <div class="cookie-modal-actions">
+      <button type="button" id="cookie-modal-cancel" class="cookie-btn cookie-btn-outline">Cancel</button>
+      <button type="button" id="cookie-modal-save" class="cookie-btn cookie-btn-primary">Save Preferences</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script src="{% static 'js/main1.js' %}"></script>
+
+<script>
+  {% if csrf_token %}const csrftoken = "{{ csrf_token }}";{% endif %}
+  const staticUrl = "{% static '' %}";
+  const urls = {
+    contact: "{% url 'contact' %}",
+    homepage: "{% url 'homepage' %}"
+  };
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

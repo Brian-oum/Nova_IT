@@ -1,0 +1,21 @@
+# NovaSphere IT Solutions — robots.txt
+# Generated as part of the SEO audit fix pass, 24 July 2026.
+# Addresses: Critical Issue #3 "No XML Sitemap Submitted" (NS-SEO-2026-001)
+#
+# NOTE: The Disallow paths below are best-guess based on the page names in the
+# templates (dashboard.html, login.html, register.html, edit_profile.html,
+# pay_event.html, verify_payment.html). Confirm the exact resolved URL paths
+# against urls.py and correct any that differ before deploying.
+
+User-agent: *
+Allow: /
+
+# Private / account pages — no SEO value, keep out of the index
+Disallow: /dashboard/
+Disallow: /login/
+Disallow: /register/
+Disallow: /edit-profile/
+Disallow: /pay/
+Disallow: /verify-payment/
+
+Sitemap: https://novasphereitsolutions.co.ke/sitemap.xml
